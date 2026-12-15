@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta content="Farmacias de Guardia - COF Granada" name="title" />
+<meta name="description" content="Página oficial del Ilustre Colegio Oficial de Farmacéuticos de Granada" />
+<meta name="keywords" content="cof granada, colegio, farmaceuticos, granada, andalucia, farmacia ,españa,spain, circulares, farmacias guardia, boletines, vacuna, medicamento, salud " />
+<meta content="Veridata" name="author" />
+<meta content="30 days" name="Revisit" />
+<meta content="30 days" name="REVISIT-AFTER" />
+<meta content="all" name="robots" />
+<meta content="global" name="distribution" />
+<meta content="document" name="resource-type" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmacias de Guardia - COF Granada</title>
+<link rel="Shortcut Icon" href="../Favicon.ico" type="image/x-icon" />
+<!-- JQuery -->
+<script src="../js/jQuery-3.js"></script>
+<div class="modal" id="ModalP" tabindex="-1" aria-labelledby="ModalTitulo" aria-hidden="true">
+    <div class="modal-dialog" id="ModalTama">
+        <div class="modal-content">
+            <div class="modal-header Negrita" id="ModalCabecera">
+                <h5 class="modal-title" id="ModalTitulo"></h5>
+                <button id="ModalCerrar2" type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="ModalTexto">
+            </div>
+            <div class="modal-footer">
+                <button id="ModalCerrar" type="button" class="btn btn-lg btn-dark" data-bs-dismiss="modal"></button>
+                <a id="ModalURL" role="button" class="btn btn-lg" href=""></a>
+                <a id="ModalURL2" role="button" class="btn btn-lg" href=""></a>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $("#ModalCerrar").hide();
+    $("#ModalCerrar2").hide();
+    function ModalP(Tama,BotonCerrar,Titulo,Texto,textoBoton,URL,EstiloBoton,textoBoton2,URL2,Estiloboton2,CierraAuto,Milisegundos){
+        if (Texto.indexOf("Acceso incorrecto") >= 0) {
+            URL="../Index.asp"
+        }
+		if (Tama){
+			$('#ModalTama').addClass(Tama);
+		}
+        if (BotonCerrar=='no') {
+            $("#ModalCerrar").hide();
+            $("#ModalCerrar2").hide();
+		} else if (BotonCerrar=='si') {
+            $("#ModalCerrar").show();
+            $("#ModalCerrar2").show();
+            $("#ModalCerrar").text('Cerrar');
+        } else {
+			$("#ModalCerrar").show();
+            $("#ModalCerrar2").show();
+            $("#ModalCerrar").text(BotonCerrar);
+        }
+        if (Titulo.indexOf("Error:") >= 0) {
+            Titulo=Titulo.replace("Error:","")
+            $('#ModalCabecera').removeClass("bg-success");
+            $('#ModalCabecera').removeClass("bg-warning");
+            $('#ModalCabecera').addClass("bg-danger text-white");
+        } else if (Titulo.indexOf("OK:") >= 0) {
+            $('#ModalCabecera').removeClass("bg-warning text-white");
+            $('#ModalCabecera').removeClass("bg-danger");
+            $("#ModalCabecera").addClass("bg-success");
+        } else {
+            $('#ModalCabecera').removeClass("bg-success");
+            $('#ModalCabecera').removeClass("bg-danger text-white");
+            $("#ModalCabecera").addClass("bg-warning");
+        }
+        $('#ModalTitulo').html(Titulo);
+        $('#ModalTexto').html(Texto);
+        if (URL){
+            $("#ModalURL").show();
+            $("#ModalURL").attr("href", URL);
+            $("#ModalURL").text(textoBoton);
+            $("#ModalURL").addClass(EstiloBoton);
+        } else {
+            $("#ModalURL").hide();
+        }
+        if (URL2){
+            $("#ModalURL2").show();
+            $("#ModalURL2").attr("href", URL2);
+            $("#ModalURL2").text(textoBoton2);
+            $("#ModalURL2").addClass(Estiloboton2);
+        } else {
+            $("#ModalURL2").hide();
+        }
+        //var myModal = new bootstrap.Modal(document.getElementById('ModalP'))
+        var myModalEl = document.querySelector('#ModalP');
+        var myModal = bootstrap.Modal.getOrCreateInstance(myModalEl);
+        myModal.show();
+        
+        if (CierraAuto=='si'){
+           setTimeout(function(){$('#ModalP').hide();}, Milisegundos);
+        }
+    }
+</script>
+<div class="modal" id="ModalIFrame" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" id="ModalIFrameTama">
+        <div class="modal-content" id="ModalIFrameContenido">
+        </div>
+    </div>
+</div>
+<script>
+    $("#ModalCerrar").hide();
+    $("#ModalCerrar2").hide();
+    function ModalIFrame(Tama,Titulo,Ajax,CierraAuto,Milisegundos){
+		if (Tama){
+			$('#ModalIFrameTama').addClass(Tama);
+		}
+        if (Ajax) {
+            $.when($.ajax({
+                url: Ajax,
+                type: 'POST',
+                data: {},
+                success: function(msg){
+                    $('#ModalIFrameContenido').html(msg);
+                }
+            })).then(function () {
+                $('#ModalIFrameTitulo').html(Titulo);
+                if (Titulo.indexOf("Error:") >= 0) {
+                    Titulo=Titulo.replace("Error:","")
+                    $('#ModalIFrameCabecera').removeClass("bg-success");
+                    $('#ModalIFrameCabecera').removeClass("bg-warning");
+                    $('#ModalIFrameCabecera').addClass("bg-danger text-white");
+                } else if (Titulo.indexOf("OK:") >= 0) {
+                    $('#ModalIFrameCabecera').removeClass("bg-warning text-white");
+                    $('#ModalIFrameCabecera').removeClass("bg-danger");
+                    $("#ModalIFrameCabecera").addClass("bg-success");
+                } else {
+                    $('#ModalIFrameCabecera').removeClass("bg-success");
+                    $('#ModalIFrameCabecera').removeClass("bg-danger text-white");
+                    $("#ModalIFrameCabecera").addClass("bg-warning");
+                }
+            });
+        }       
+        
+        var myModalIFrame = new bootstrap.Modal(document.getElementById('ModalIFrame'))
+        myModalIFrame.show()
+        //$('#ModalIFrame').show();
+        if (CierraAuto=='si'){
+           setTimeout(function(){$('#ModalIFrame').hide();}, Milisegundos);
+        }
+    }
+</script>
+<!-- Bootstrap -->
+<link href="../js/BootStrap/css/bootstrap.min.css" rel="stylesheet"  media="all" />
+<script src="../js/BootStrap/js/popper.min.js"></script>
+<script src="../js/BootStrap/js/bootstrap.min.js"></script>
+<!-- Estilos -->
+<link rel='stylesheet' id='mec-google-fonts-css'  href='//fonts.googleapis.com/css?family=Montserrat%3A400%2C700%7CRoboto%3A100%2C300%2C400%2C700&#038;ver=5.8.1' type='text/css' media='all' />
+<link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+<link href="../css/estilos.css" rel="stylesheet" type="text/css" media="all" />
+<link href="../css/inicio.css" rel="stylesheet" type="text/css" media="all" />
+<link href="../css/Interior.css" rel="stylesheet" type="text/css" media="all" />
+<link href="../css/Impresion.css" rel="stylesheet" type="text/css" media="print" />
+<!-- OWLCarousel -->
+<link rel="stylesheet" href="../js/OwlCarousel/assets/owl.carousel.min.css" />
+<script src="../js/OwlCarousel/owl.carousel.min.js"></script>
+<!-- Iconos Google -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<!-- font-awesome -->
+<link href="../js/font-awesome/css/all.min.css" rel="stylesheet preload" as="style" type="text/css">
+<!-- datepicker -->
+<link rel="stylesheet" href="../js/GIJGO/css/gijgo.min.css">
+<script src="../js/GIJGO/js/gijgo.min.js"></script>
+<script src="../js/GIJGO/js/messages/messages.es-es.js" type="text/javascript"></script>
+<!-- ColorBox -->
+<script src="../js/colorbox/jquery.colorbox-min.js"></script>
+<link rel="stylesheet" href="../js/colorbox/colorbox.css" />
+<script>
+    $(document).ready(function(){
+        $(".CBImagenes").colorbox({maxWidth:"95%", maxHeight:"95%",rel:'group', transition:"fade"});
+        $(".CBPorcentaje").colorbox({width:"95%", height:"95%", iframe:true});
+        $(".CBPorcentajeSin").colorbox({width:"95%", height:"95%", closeButton: false, iframe:true});
+    });
+</script>
+<script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "Organization",
+    "name" : "Ilustre Colegio Oficial de Farmacéuticos de Granada",
+    "image" : "	",
+    "telephone" : "958 80 66 20",
+    "email" : "info@cofgranada.com",
+    "address" : {
+        "@type" : "PostalAddress",
+        "streetAddress" : "C/San Jerónimo nº 16",
+        "addressLocality" : "Granada",
+        "addressCountry" : "EspaÃ±a",
+        "postalCode" : "18001"
+    }
+}
+</script>
+</head>
+<body>
+    
+    	<!-- Cabecera -->
+        <header>
+            <a href="#main" id="jump" title="Atajo:Contenido p&aacute;gina" hidden>Contenido</a>
+            <!-- Cabecera -->
+            <div id="Cabecera">
+            
+            </div>
+        </header>
+        <!-- Contenido -->
+        <main id="main">
+            <div id="Contenido">
+            </div>
+        </main>
+        <footer>
+            <div id="Pie_Pagina">
+            </div>
+        </footer>
+        <script>
+            function Cabecera(){
+                $.ajax({
+                    type: "POST",
+                    url: "Cabecera.asp",
+                    data: {Ubicacion: 'Paginas',pagina_actual:'Farmacias_Guardia.asp',MenuActivo:'Servicios_Ciudadanos'},
+                    success: function(msg){
+                        $('#Cabecera').html(msg);
+                        $('[data-bs-toggle="tooltip"]').tooltip();
+                        Contenido();
+                    }
+                });
+            }
+            function Contenido(){
+                var AnchoFotoCabecera = $(window).width();
+                $.ajax({
+                    type: "POST",
+                    url: "Farmacias_Guardia-Contenido.asp",
+                    data: {Ubicacion: 'Paginas',AnchoFotoCabecera:AnchoFotoCabecera, Pruebas:''},
+                    success: function(msg){
+                        $('#Contenido').html(msg);
+                        $('[data-bs-toggle="tooltip"]').tooltip();
+                        Pie_Pagina();
+                    }
+                });
+            }
+            function Pie_Pagina(){
+                $.ajax({
+                    type: "POST",
+                    url: "Pie.asp",
+                    data: {Ubicacion: 'Paginas'},
+                    success: function(msg){
+                        $('#Pie_Pagina').html(msg);
+                        $('[data-bs-toggle="tooltip"]').tooltip();
+                    }
+                });
+            }
+            $(document).ready(function(){
+                Cabecera();
+            });
+        </script>
+	
+</body>
+</html>
