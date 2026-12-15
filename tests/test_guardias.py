@@ -213,5 +213,12 @@ def test_hhmm(texto, esperado):
     assert comun.hhmm(texto) == esperado
 
 
+def test_coincide_por_palabras():
+    assert comun.coincide("Toledo", "TOLEDO (PALOMAREJOS)")
+    assert comun.coincide("Santa María de Benquerencia", "TOLEDO-STA Mª BENQUERENCIA") is False
+    assert not comun.coincide("Siero", "SIEROSA")
+    assert not comun.coincide("", "OVIEDO")
+
+
 def test_norm_articulos():
     assert comun.norm("ACEBRON, EL") == comun.norm("El Acebrón")

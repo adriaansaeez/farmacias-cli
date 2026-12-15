@@ -36,7 +36,7 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
         elif el.name == "h6" and "LocalidadGuardias" in clases:
             localidad = " ".join(el.get_text().split())
         elif el.name == "li" and el.find_parent("ul", class_="ListadoResultados") and el.find(class_="TituloResultado"):
-            def campo(cls: str) -> str | None:
+            def campo(cls: str, el: Any = el) -> str | None:
                 s = el.find(class_=cls)
                 return s.get_text().split(":", 1)[-1].replace("\xa0", " ").strip() if s else None
             direccion = campo("ico-localizacion") or ""

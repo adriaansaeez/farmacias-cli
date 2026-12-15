@@ -29,7 +29,8 @@ def norm(s: str | None) -> str:
 
 def coincide(municipio: str, candidato: str) -> bool:
     a, b = norm(municipio), norm(candidato)
-    return bool(a) and (a == b or b.startswith(a + " ") or a in b.split(" - ")[0])
+    # Por palabras completas: "Toledo" casa con "TOLEDO (PALOMAREJOS)", pero "Siero" no con "Sierosa".
+    return bool(a) and f" {a} " in f" {b} "
 
 
 _HORA = re.compile(r"(\d{1,2})(?:[:.,h](\d{2}))?")

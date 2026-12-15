@@ -12,7 +12,7 @@ from typing import Any
 import httpx
 
 from ..http import client, get_json
-from .comun import coincide, farmacia, norm, tramo
+from .comun import coincide, farmacia
 
 API = "https://farmaciasdeguardia.cofcam.es/api.php"
 FUENTE = "Colegios de Farmacéuticos de Castilla-La Mancha (COFCAM)"
@@ -42,8 +42,8 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
     filas = data.get("data") or []
     if municipio:
         # La API filtra por subcadena ("Toledo" trae también sus barrios); quitamos lo que no es del municipio.
-        filas = [d for d in filas if coincide(municipio, d.get("localidad") or "") or
-                 coincide(municipio, d.get("zona") or "") or norm(municipio) in norm(d.get("localidad"))]
+        filas = [d for d in filas if coincide(municipio, d.get("localidad") or "")
+                 or coincide(municipio, d.get("zona") or "")]
     farmacias = sorted((convertir(d) for d in filas), key=lambda f: f["horario"]["inicio"] or "")
     return {
         "farmacias": farmacias,
