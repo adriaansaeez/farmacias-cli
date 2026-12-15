@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="ca" class="h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="TOKEN_OMITIDO">
+    <title>Farmaguia — Farmàcies de Barcelona</title>
+
+    <link rel="icon" type="image/svg+xml" href="https://www.farmaguia.net/desktop/favicon.svg?v=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.farmaguia.net/desktop/favicon-32.png?v=1">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://www.farmaguia.net/desktop/favicon-16.png?v=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.farmaguia.net/desktop/apple-touch-icon.png?v=1">
+    <link rel="manifest" href="https://www.farmaguia.net/desktop/site.webmanifest?v=1">
+    <meta name="theme-color" content="#006c49">
+    <script>
+        window.APP_BASE   = "\/desktop";
+        window.APP_LOCALE = "ca";
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="preload" href="https://www.farmaguia.net/desktop/build/assets/material-symbols-subset-Cwsev7JI.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="https://xarxacd.cofb.net/cookie-plugin/dist/ccookie.min.css?v=1.1.0" rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-family: 'Material Symbols Outlined';
+            font-feature-settings: 'liga';
+            font-style: normal;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+    </style>
+
+    
+
+    <link rel="preload" as="style" href="https://www.farmaguia.net/desktop/build/assets/app-h8LsiKnC.css" /><link rel="preload" as="style" href="https://www.farmaguia.net/desktop/build/assets/app-BkLr0edC.css" /><link rel="modulepreload" as="script" href="https://www.farmaguia.net/desktop/build/assets/app-vKV7OUlq.js" /><link rel="stylesheet" href="https://www.farmaguia.net/desktop/build/assets/app-h8LsiKnC.css" /><link rel="stylesheet" href="https://www.farmaguia.net/desktop/build/assets/app-BkLr0edC.css" /><script type="module" src="https://www.farmaguia.net/desktop/build/assets/app-vKV7OUlq.js"></script>
+    </head>
+<body class="h-full bg-surface font-body-md text-on-surface antialiased">
+
+    
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-3 focus:left-3 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        Salta al contingut principal
+    </a>
+
+
+    
+        <header class="fixed top-0 left-0 right-0 z-30 bg-white border-b border-outline-variant shadow-sm">
+        
+        <div class="flex items-center justify-between px-4 h-14 gap-3">
+            
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="https://www.farmaguia.net/desktop/ca" class="flex items-center" aria-label="Farmaguia — Farmàcies de Barcelona">
+                    <img src="https://www.farmaguia.net/desktop/storage/logo-trimmed.png" alt="" aria-hidden="true" width="1530" height="380" class="h-7 w-auto">
+                </a>
+                <span class="h-6 w-px bg-outline-variant" aria-hidden="true"></span>
+                
+                <picture class="shrink-0 flex items-center">
+                    <source srcset="https://www.farmaguia.net/desktop/storage/cropped-Logotip-COFB.png" media="(min-width: 640px)" width="500" height="105">
+                    <img src="https://www.farmaguia.net/desktop/storage/logo_v.gif" alt="Col·legi de Farmacèutics de Barcelona" width="203" height="236" class="h-6 w-auto">
+                </picture>
+            </div>
+
+            
+            <div
+                class="hidden md:flex flex-1 justify-center"
+                x-data="headerSearch()"
+                @click.outside="open = false"
+                @keydown.escape.window="open = false"
+            >
+                <div class="relative w-full max-w-md">
+                    
+                    <span
+                        x-show="!loading"
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none"
+                        aria-hidden="true"
+                    >search</span>
+                    <svg x-show="loading" style="display:none" class="absolute left-3 top-1/2 -translate-y-1/2 animate-spin w-4 h-4 text-primary pointer-events-none" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                    </svg>
+                    <input
+                        type="text"
+                        id="header-search-input"
+                        x-model="query"
+                        @input="onInput()"
+                        @keydown.enter.prevent="suggestions.length > 0 && select(suggestions[0])"
+                        @keydown.arrow-down.prevent="$refs.headerSuggestions?.querySelector('[role=option]')?.focus()"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        :aria-expanded="open"
+                        aria-controls="header-search-suggestions"
+                        aria-haspopup="listbox"
+                        placeholder="Buscar per adreça..."
+                        aria-label="Buscar per adreça..."
+                        class="w-full pl-9 pr-36 py-2 text-sm bg-surface-container-lowest border border-outline-variant rounded-full
+                               focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm transition-all"
+                        autocomplete="off"
+                    >
+                    <div class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
+                        <button x-show="query" x-cloak type="button" @click="clear()" class="p-2 hover:bg-surface-container rounded-full transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Netejar filtres">
+                            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">close</span>
+                        </button>
+                        <button type="button" @click="locateMe()" class="p-2 hover:bg-surface-container rounded-full transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="La meva ubicació">
+                            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">my_location</span>
+                        </button>
+                        <button type="button" @click="$dispatch('open-advanced-search')" class="p-2 hover:bg-surface-container rounded-full transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="Cerca avançada">
+                            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">tune</span>
+                        </button>
+                    </div>
+
+                    
+                    <div
+                        id="header-search-suggestions"
+                        role="listbox"
+                        aria-label="Buscar per adreça..."
+                        x-show="open"
+                        x-ref="headerSuggestions"
+                        class="absolute left-0 right-0 top-full mt-1 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg z-50 overflow-hidden"
+                    >
+                        <template x-for="(s, i) in suggestions" :key="i">
+                            <button
+                                type="button"
+                                role="option"
+                                aria-selected="false"
+                                @click="select(s)"
+                                @keydown.arrow-down.prevent="$el.nextElementSibling?.focus()"
+                                @keydown.arrow-up.prevent="$el.previousElementSibling ? $el.previousElementSibling.focus() : document.getElementById('header-search-input')?.focus()"
+                                @keydown.escape="open = false; document.getElementById('header-search-input')?.focus()"
+                                class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-surface-container focus:bg-surface-container outline-none transition-colors border-t border-outline-variant first:border-0"
+                            >
+                                <span class="material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">location_on</span>
+                                <span class="text-sm text-on-surface truncate" x-text="s.label"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            
+            <nav aria-label="Canvia l&#039;idioma" class="flex items-center gap-1 text-xs">
+                    <a
+            href="https://www.farmaguia.net/desktop/ca/mapa"
+            class="px-2 py-1 rounded font-medium transition-colors min-h-[44px] flex items-center
+                   bg-primary text-white"
+            aria-label="Canvia l&#039;idioma: Català"
+            aria-current=&quot;true&quot;
+        >
+            CA
+        </a>
+                    <a
+            href="https://www.farmaguia.net/desktop/es/mapa"
+            class="px-2 py-1 rounded font-medium transition-colors min-h-[44px] flex items-center
+                   text-on-surface-variant hover:bg-surface-container"
+            aria-label="Canvia l&#039;idioma: Castellà"
+            
+        >
+            ES
+        </a>
+                    <a
+            href="https://www.farmaguia.net/desktop/en/mapa"
+            class="px-2 py-1 rounded font-medium transition-colors min-h-[44px] flex items-center
+                   text-on-surface-variant hover:bg-surface-container"
+            aria-label="Canvia l&#039;idioma: Anglès"
+            
+        >
+            EN
+        </a>
+    </nav>
+        </div>
+
+        
+            </header>
+
+    
+    <main id="main-content" tabindex="-1" class="pt-14 h-full">
+        <div
+    id="pharmacy-app"
+    class="flex flex-col md:flex-row h-full"
+    :data-print-mode="_printMode"
+    @zoom-to-pharmacy.window="window._mapManager?.zoomToPharmacy($event.detail, 17); activeTab = 'map'"
+    @open-advanced-search.window="advancedOpen = true"
+    x-data="{
+        pharmacies:       [],
+        selectedPharmacy: null,
+        panelOpen:        false,
+        filterOpen:       true,
+        filterGuardia:    false,
+        selectedServices: [],
+        sbQuery:          '',
+        sbSuggestions:    [],
+        sbLoading:        false,
+        sbOpen:           false,
+        _sbTimer:         null,
+        advancedOpen:     false,
+        advancedName:     '',
+        advancedDate:     '',
+        advancedTime:     '',
+        _defaultDate:     '',
+        _defaultTime:     '',
+        loading:          false,
+        initialized:      false,
+        mapZoom:          14,
+        // CAPs i hospitals: capa de context, apagada per defecte (ADR-035)
+        showHealthCenters:   false,
+        healthCentersMinZoom: 15,
+        healthCenters:       [],   // només per a la llista de lectors de pantalla
+        isMobile:         window.innerWidth < 768,
+        activeTab:        'map',
+        _lastFocused:     null,
+        _printDate:       '',
+        _printMode:       '',
+
+        init() {
+            const onResize = () => { this.isMobile = window.innerWidth < 768; };
+            window.addEventListener('resize', onResize);
+
+            // Compute current date+time in Europe/Madrid timezone
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Europe/Madrid',
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', hour12: false,
+            }).formatToParts(new Date()).reduce((acc, p) => { acc[p.type] = p.value; return acc; }, {});
+            this._defaultDate = `${parts.year}-${parts.month}-${parts.day}`;
+            this._defaultTime = `${parts.hour}:${parts.minute}`;
+            if (!this.advancedDate) this.advancedDate = this._defaultDate;
+            if (!this.advancedTime) this.advancedTime = this._defaultTime;
+        },
+
+        printPharmacy(ph) {
+            this._printMode = 'pharmacy';
+            this.selectedPharmacy = ph;
+            this._printDate = new Date().toLocaleDateString(document.documentElement.lang || 'ca');
+            this.$nextTick(() => window.print());
+            window.addEventListener('afterprint', () => { this._printMode = ''; }, { once: true });
+        },
+
+        printList() {
+            console.log('[printList] start');
+            this._printMode = 'list';
+            this._printDate = new Date().toLocaleDateString(document.documentElement.lang || 'ca');
+            this.$nextTick(() => {
+                console.log('[printList] calling window.print()');
+                window.print();
+            });
+            window.addEventListener('afterprint', () => { this._printMode = ''; }, { once: true });
+        },
+
+        isOpenAt(horari, timeStr) {
+            if (!horari || !timeStr) return false;
+            const match = horari.match(/^(\d{2}:\d{2})-(\d{2}:\d{2})$/);
+            if (!match) return false;
+            const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+            const openMin = toMin(match[1]), closeMin = toMin(match[2]), checkMin = toMin(timeStr);
+            if (closeMin < openMin) return checkMin >= openMin || checkMin <= closeMin;
+            return checkMin >= openMin && checkMin <= closeMin;
+        },
+
+        hasCustomDateTime() {
+            const customDate = this.advancedDate && this.advancedDate !== this._defaultDate;
+            const customTime = this.advancedTime && this.advancedTime !== this._defaultTime;
+            return customDate || customTime;
+        },
+
+        formatDate(ymd) {
+            if (!ymd) return '';
+            const [y, m, d] = ymd.split('-');
+            return `${d}/${m}/${y}`;
+        },
+
+        datetimeChipLabel() {
+            const d = this.formatDate(this.advancedDate);
+            const t = this.advancedTime || '';
+            return d && t ? `${d} · ${t}` : (d || t);
+        },
+
+        clearDateTime() {
+            this.advancedDate = this._defaultDate;
+            this.advancedTime = this._defaultTime;
+            this.refreshMap();
+        },
+
+        cardSRLabel(pharmacy) {
+            const estat = pharmacy.guardia
+                ? 'De guàrdia'
+                : pharmacy.oberta
+                    ? 'Oberta'
+                    : 'Tancada';
+            const parts = [pharmacy.nom, estat, 'Adreça: ' + pharmacy.adreca];
+            if (pharmacy.horari)    parts.push('Horari: ' + pharmacy.horari);
+            if (pharmacy.distancia) parts.push(fmt.formatDistance(pharmacy.distancia));
+            if (this.hasCustomDateTime() && this.advancedTime && !pharmacy.guardia && pharmacy.horari) {
+                parts.push(this.isOpenAt(pharmacy.horari, this.advancedTime)
+                    ? 'Oberta a l\u0027horari seleccionat'                    : 'Tancada a l\u0027horari seleccionat');
+            }
+            return parts.join('. ');
+        },
+
+        openPharmacy(pharmacy) {
+            this._lastFocused = document.activeElement;
+            this.selectedPharmacy = pharmacy;
+            this.panelOpen = true;
+            this.$nextTick(() => {
+                document.getElementById('pharmacy-popup-title')?.focus();
+            });
+        },
+
+        closePanel() {
+            this.panelOpen = false;
+            this.selectedPharmacy = null;
+            this.$nextTick(() => {
+                this._lastFocused?.focus();
+                this._lastFocused = null;
+            });
+        },
+
+        selectPharmacy(pharmacy) {
+            if (this.selectedPharmacy?.numeroFarmacia === pharmacy.numeroFarmacia) {
+                this.selectedPharmacy = null;
+            } else {
+                this.selectedPharmacy = pharmacy;
+                if (!this.isMobile) {
+                    window._mapManager?.panToPharmacy(pharmacy);
+                }
+                this.$nextTick(() => {
+                    const el = document.querySelector(`[data-farmacia-id='${pharmacy.numeroFarmacia}']`);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                });
+            }
+        },
+
+        isExpanded(pharmacy) {
+            return this.selectedPharmacy?.numeroFarmacia === pharmacy.numeroFarmacia;
+        },
+
+        filteredPharmacies() {
+            let list = this.pharmacies;
+            if (this.sbQuery) {
+                const q = this.sbQuery.toLowerCase();
+                list = list.filter(p =>
+                    (p.nom    && p.nom.toLowerCase().includes(q)) ||
+                    (p.adreca && p.adreca.toLowerCase().includes(q))
+                );
+            }
+            if (this.advancedName) {
+                const n = this.advancedName.toLowerCase();
+                list = list.filter(p => p.nom && p.nom.toLowerCase().includes(n));
+            }
+            // Open/schedule filtering is handled server-side (oberta flag + `h` param);
+            // re-filtering here dropped split-schedule / guard / null-horari pharmacies
+            // from the list while they still showed on the map.
+            return list;
+        },
+
+        refreshMap() {
+            if (window._mapManager) window._mapManager.refreshAndFit();
+        },
+
+        showMap() {
+            this.activeTab = 'map';
+            this.$nextTick(() => {
+                window._mapManager?.invalidateSize();
+                // A11y: el mapa no és accessible per teclat. En obrir-lo (mòbil) portem
+                // el focus al botó de tornar al llistat, descrit pel motiu (map-sr-hint),
+                // perquè l'usuari de lector de pantalla tingui una sortida clara.
+                if (this.isMobile) {
+                    document.getElementById('back-to-list-fab')?.focus();
+                }
+            });
+        },
+
+        // ── Sidebar address search (Photon geocoder) ──────────────────────
+        sbOnInput() {
+            clearTimeout(this._sbTimer);
+            const q = this.sbQuery.trim();
+            if (q.length < 2) { this.sbSuggestions = []; this.sbOpen = false; return; }
+            this._sbTimer = setTimeout(() => this._sbFetch(q), 280);
+        },
+
+        async _sbFetch(q) {
+            this.sbLoading = true;
+            try {
+                const params = new URLSearchParams({ q, limit: 5, lang: 'en', bbox: '1.40,41.00,2.70,41.75' });
+                const res    = await fetch('https://photon.komoot.io/api/?' + params);
+                const json   = await res.json();
+                this.sbSuggestions = (json.features ?? []).map(f => {
+                    const p = f.properties;
+                    const parts = [];
+                    if (p.name) parts.push(p.name);
+                    if (p.street) parts.push(p.housenumber ? p.street + ' ' + p.housenumber : p.street);
+                    else if (p.housenumber) parts.push(p.housenumber);
+                    if (p.city && p.city !== p.name) parts.push(p.city);
+                    return { label: parts.length ? parts.join(', ') : (p.display_name ?? ''), lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
+                });
+                this.sbOpen = this.sbSuggestions.length > 0;
+            } catch {
+                this.sbSuggestions = []; this.sbOpen = false;
+            } finally {
+                this.sbLoading = false;
+            }
+        },
+
+        sbSelect(suggestion) {
+            this.sbQuery       = '';
+            this.sbOpen        = false;
+            this.sbSuggestions = [];
+            window._mapManager?.setReferenceMarker(suggestion.lat, suggestion.lng, suggestion.label);
+            window._mapManager?.moveTo(suggestion.lat, suggestion.lng, 16);
+        },
+
+        sbLocateMe() {
+            if (!navigator.geolocation) return;
+            this.sbLoading = true;
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    this.sbLoading = false;
+                    window._mapManager?.setReferenceMarker(pos.coords.latitude, pos.coords.longitude, 'La meva ubicació');
+                    window._mapManager?.moveTo(pos.coords.latitude, pos.coords.longitude, 16);
+                },
+                () => { this.sbLoading = false; },
+                { timeout: 8000 }
+            );
+        },
+    }"
+>
+    
+    <h1 class="sr-only">Farmaguia — Farmàcies de Barcelona</h1>
+
+    
+    
+    <aside
+        class="relative z-10 flex flex-col bg-surface-container-low border-r border-outline-variant
+               w-full md:w-80 md:shrink-0 h-full"
+        x-show="!isMobile || activeTab === 'list'"
+        aria-labelledby="sidebar-heading"
+    >
+        
+        <h2 id="sidebar-heading" class="sr-only">Llistat de farmàcies</h2>
+
+        
+        <div class="p-3 border-b border-outline-variant bg-white space-y-2.5">
+            
+            <div
+                class="relative group md:hidden"
+                @keydown.escape="sbOpen = false"
+                @click.outside="sbOpen = false"
+            >
+                
+                <span
+                    x-show="!sbLoading"
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none group-focus-within:text-primary transition-colors"
+                    aria-hidden="true"
+                >search</span>
+                <svg
+                    x-show="sbLoading"
+                    style="display:none"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 animate-spin w-4 h-4 text-primary pointer-events-none"
+                    viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                >
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+
+                <input
+                    type="text"
+                    id="sidebar-search-input"
+                    x-model="sbQuery"
+                    @input="sbOnInput()"
+                    @keydown.enter.prevent="sbSuggestions.length > 0 && sbSelect(sbSuggestions[0])"
+                    @keydown.arrow-down.prevent="$refs.sbSuggestions?.querySelector('[role=option]')?.focus()"
+                    @keydown.escape="sbOpen = false"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    :aria-expanded="sbOpen"
+                    aria-controls="sidebar-search-suggestions"
+                    aria-haspopup="listbox"
+                    placeholder="Buscar per adreça..."
+                    aria-label="Buscar per adreça..."
+                    class="w-full pl-9 pr-24 py-2.5 text-sm bg-surface-container-lowest border border-outline-variant rounded-xl
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm transition-all"
+                    autocomplete="off"
+                >
+
+                
+                <div class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
+                    <button
+                        type="button"
+                        @click="sbLocateMe()"
+                        class="p-2 hover:bg-surface-container rounded-full transition-colors flex items-center justify-center min-h-[44px] min-w-[44px]"
+                        aria-label="La meva ubicació"
+                    >
+                        <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">my_location</span>
+                    </button>
+                    <button
+                        @click="sbQuery ? sbQuery = '' : advancedOpen = true"
+                        type="button"
+                        class="p-2 hover:bg-surface-container rounded-full transition-colors flex items-center justify-center min-h-[44px] min-w-[44px]"
+                        :aria-label="sbQuery ? 'Netejar filtres' : 'Cerca avançada'"
+                    >
+                        <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true" x-text="sbQuery ? 'close' : 'tune'"></span>
+                    </button>
+                </div>
+
+                
+                <div
+                    id="sidebar-search-suggestions"
+                    role="listbox"
+                    :aria-label="'Buscar per adreça...'"
+                    x-show="sbOpen"
+                    x-ref="sbSuggestions"
+                    class="absolute left-0 right-0 top-full mt-1 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg z-50 overflow-hidden"
+                >
+                    <template x-for="(s, i) in sbSuggestions" :key="i">
+                        <button
+                            type="button"
+                            role="option"
+                            aria-selected="false"
+                            @click="sbSelect(s)"
+                            @keydown.arrow-down.prevent="$el.nextElementSibling?.focus()"
+                            @keydown.arrow-up.prevent="$el.previousElementSibling ? $el.previousElementSibling.focus() : document.getElementById('sidebar-search-input')?.focus()"
+                            @keydown.escape="sbOpen = false; document.getElementById('sidebar-search-input')?.focus()"
+                            class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-surface-container focus:bg-surface-container outline-none transition-colors border-t border-outline-variant first:border-0"
+                        >
+                            <span class="material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">location_on</span>
+                            <span class="text-sm text-on-surface truncate" x-text="s.label"></span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <button
+                    @click="filterOpen = !filterOpen; refreshMap()"
+                    type="button"
+                    :aria-pressed="filterOpen"
+                    class="text-xs font-medium px-3 py-2.5 md:py-1 rounded-full border transition-colors whitespace-nowrap min-h-[44px] md:min-h-0 flex items-center"
+                    :class="filterOpen
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-surface-container border-outline-variant text-on-surface-variant hover:bg-surface-container-high'"
+                >
+                    <span x-text="advancedTime
+                        ? 'Oberta en horari: ' + advancedTime
+                        : 'Oberta'">
+                    </span>
+                </button>
+
+                <button
+                    @click="filterGuardia = !filterGuardia; refreshMap()"
+                    type="button"
+                    :aria-pressed="filterGuardia"
+                    class="text-xs font-medium px-3 py-2.5 md:py-1 rounded-full border transition-colors whitespace-nowrap min-h-[44px] md:min-h-0 flex items-center"
+                    :class="filterGuardia
+                        ? 'bg-duty text-white border-duty'
+                        : 'bg-surface-container border-outline-variant text-on-surface-variant hover:bg-surface-container-high'"
+                >Guàrdia 24h</button>
+
+                <div x-data="{ open: false }" class="relative">
+    <button
+        @click="open = !open"
+        type="button"
+        :aria-expanded="open"
+        aria-controls="services-filter-dropdown"
+        aria-haspopup="listbox"
+        :aria-pressed="selectedServices.length > 0"
+        class="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors min-h-[44px] md:min-h-0"
+        :class="selectedServices.length > 0
+            ? 'bg-primary text-white border-primary'
+            : 'border-outline-variant text-on-surface-variant hover:bg-surface-container'"
+    >
+        Serveis
+        <span x-show="selectedServices.length > 0" class="bg-white text-primary text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" aria-hidden="true" x-text="selectedServices.length"></span>
+        <svg class="w-3 h-3 transition-transform" :class="open ? 'rotate-180' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+        </svg>
+    </button>
+
+    
+    <div
+        id="services-filter-dropdown"
+        role="listbox"
+        x-show="open"
+        @click.outside="open = false"
+        @keydown.escape="open = false"
+        x-transition:enter="transition ease-out duration-100"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="absolute top-full left-0 mt-1 w-64 bg-white border border-outline-variant rounded-xl shadow-lg z-40 p-2 max-h-64 overflow-y-auto"
+    >
+        
+        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value=""
+                :checked="selectedServices.length === 0"
+                @change="selectedServices = []; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="text-xs text-on-surface-variant italic">Filtra per: Tots</span>
+        </label>
+
+        <div class="border-t border-outline-variant my-1"></div>
+
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="29"
+                :checked="selectedServices.includes('29')"
+                @change="selectedServices = ['29']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">water_drop</span>
+            <span class="text-xs text-on-surface">Equitat Menstrual</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="30"
+                :checked="selectedServices.includes('30')"
+                @change="selectedServices = ['30']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">psychology</span>
+            <span class="text-xs text-on-surface">MHDA</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="4"
+                :checked="selectedServices.includes('4')"
+                @change="selectedServices = ['4']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">smoking_rooms</span>
+            <span class="text-xs text-on-surface">Programa de cessació tabàquica</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="31"
+                :checked="selectedServices.includes('31')"
+                @change="selectedServices = ['31']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">female</span>
+            <span class="text-xs text-on-surface">Programa de detecció precoç de càncer de coll uterí PDPCCU</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="24"
+                :checked="selectedServices.includes('24')"
+                @change="selectedServices = ['24']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">radar</span>
+            <span class="text-xs text-on-surface">Projecte RADARS</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="6"
+                :checked="selectedServices.includes('6')"
+                @change="selectedServices = ['6']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">biotech</span>
+            <span class="text-xs text-on-surface">Prova ràpida de VIH</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="1"
+                :checked="selectedServices.includes('1')"
+                @change="selectedServices = ['1']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">medication</span>
+            <span class="text-xs text-on-surface">Seguiment farmacoterapèutic amb SPD</span>
+        </label>
+                        <label class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-surface-container cursor-pointer">
+            <input
+                type="radio"
+                name="service-filter"
+                value="28"
+                :checked="selectedServices.includes('28')"
+                @change="selectedServices = ['28']; refreshMap(); open = false"
+                class="w-4 h-4 border-outline text-primary focus:ring-primary focus:ring-offset-0"
+            >
+            <span class="material-symbols-outlined text-primary text-[16px] shrink-0" aria-hidden="true">badge</span>
+            <span class="text-xs text-on-surface">Targeta cuidadora</span>
+        </label>
+            </div>
+</div>
+
+                
+                <button
+                    x-show="hasCustomDateTime()"
+                    x-cloak
+                    type="button"
+                    @click="clearDateTime()"
+                    class="inline-flex items-center gap-1 text-xs font-medium px-3 py-2.5 md:py-1 rounded-full
+                           bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors whitespace-nowrap min-h-[44px] md:min-h-0"
+                    :aria-label="'Esborra el filtre de data i hora'"
+                >
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span x-text="datetimeChipLabel()"></span>
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            
+            <div class="flex items-center justify-between gap-2" x-show="pharmacies.length > 0">
+                <p
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    class="text-xs text-on-surface-variant"
+                >
+                    <span x-text="filteredPharmacies().length"></span> resultats
+                </p>
+                <button
+                    type="button"
+                    @click="printList()"
+                    class="print-list-button inline-flex items-center gap-1 text-xs font-medium text-primary hover:bg-surface-container px-2 py-1 rounded transition-colors min-h-[44px] md:min-h-0"
+                    aria-label="Imprimir llistat"
+                >
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
+                    <span class="hidden md:inline">Imprimir llistat</span>
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="flex-1 overflow-y-auto p-3">
+
+            
+            <div x-show="loading || !initialized" role="status" aria-live="polite" class="flex items-center justify-center py-8 text-on-surface-variant text-sm">
+                <svg class="animate-spin w-5 h-5 mr-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+                Carregant farmàcies...
+            </div>
+
+            
+            <div
+                x-show="initialized && !loading && filteredPharmacies().length === 0"
+                role="status"
+                aria-live="polite"
+                class="flex flex-col items-center justify-center py-12 text-center text-on-surface-variant"
+            >
+                <svg class="w-10 h-10 mb-3 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                </svg>
+                <p class="text-sm">No s&#039;han trobat farmàcies en aquesta zona</p>
+            </div>
+
+            
+            <div x-show="initialized && !loading && pharmacies.length > 0" class="flex flex-col gap-2.5 md:gap-3">
+                <template x-for="pharmacy in filteredPharmacies()" :key="pharmacy.numeroFarmacia">
+    <article
+        :data-farmacia-id="pharmacy.numeroFarmacia"
+        @mouseenter="window._mapManager?.highlight(pharmacy.numeroFarmacia)"
+        @mouseleave="window._mapManager?.unhighlight()"
+        class="bg-white border border-outline-variant rounded-xl overflow-hidden
+               hover:border-primary hover:shadow-md transition-all duration-150"
+        :class="selectedPharmacy?.numeroFarmacia === pharmacy.numeroFarmacia
+            ? 'ring-2 ring-primary border-primary shadow-md'
+            : ''"
+    >
+        <div class="flex items-stretch">
+
+            
+            <div class="flex-1 min-w-0 flex flex-col">
+
+                
+                <button
+                    type="button"
+                    @click="selectPharmacy(pharmacy)"
+                    :aria-expanded="isExpanded(pharmacy)"
+                    :aria-controls="'detail-' + pharmacy.numeroFarmacia"
+                    :aria-label="cardSRLabel(pharmacy)"
+                    class="text-left px-4 pt-4 pb-1 select-none cursor-pointer"
+                >
+                    
+                    <div class="flex items-start gap-2">
+                        <div
+                            class="mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center shadow-sm"
+                            aria-hidden="true"
+                            :style="{
+                                background: pharmacy.guardia ? '#c2410c'
+                                          : pharmacy.oberta  ? '#16a34a'
+                                          :                    '#6b7280'
+                            }"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="10" height="10" aria-hidden="true">
+                                <rect x="7.5" y="3"   width="5"  height="14" rx="1.2" fill="white"/>
+                                <rect x="3"   y="7.5" width="14" height="5"  rx="1.2" fill="white"/>
+                            </svg>
+                        </div>
+                        <h3 class="flex-1 text-sm font-semibold text-on-surface leading-snug" x-text="pharmacy.nom"></h3>
+                        <span
+                            x-show="isMobile"
+                            class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 transition-transform duration-200"
+                            :class="isExpanded(pharmacy) ? 'rotate-180' : ''"
+                            aria-hidden="true"
+                        >expand_more</span>
+                    </div>
+                </button>
+
+                
+                <div @click="selectPharmacy(pharmacy)" class="px-4 pb-3 cursor-pointer" aria-hidden="true">
+
+                
+                <div class="mb-2 flex flex-wrap gap-1" aria-hidden="true">
+                    <span
+                        class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full"
+                        :class="pharmacy.oberta ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'"
+                    >
+                        <span class="w-1.5 h-1.5 rounded-full" :class="pharmacy.oberta ? 'bg-green-500' : 'bg-gray-400'"></span>
+                        <span x-text="pharmacy.oberta ? 'Oberta' : 'Tancada'"></span>
+                    </span>
+                    <span x-show="pharmacy.guardia" class="inline-flex items-center gap-1 text-xs font-semibold text-duty-strong bg-duty-soft px-2 py-1 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-duty" aria-hidden="true"></span>
+                        De guàrdia
+                    </span>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="flex items-start gap-1 text-xs text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[13px] leading-none shrink-0 mt-px" aria-hidden="true">location_on</span>
+                        <span x-text="pharmacy.adreca"></span>
+                    </div>
+
+                    <div x-show="pharmacy.horari" class="flex items-center gap-1 text-xs text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[13px] leading-none shrink-0" aria-hidden="true">schedule</span>
+                        <span x-text="pharmacy.horari"></span>
+                        <template x-if="fmt.closingAlert(pharmacy.horari, pharmacy.oberta)">
+                            <span class="ml-1 flex items-center gap-0.5 text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-full font-semibold whitespace-nowrap">
+                                <span class="material-symbols-outlined text-[11px]" aria-hidden="true">timer</span>
+                                <span x-text="fmt.closingAlert(pharmacy.horari, pharmacy.oberta).minutes + ' min'"></span>
+                            </span>
+                        </template>
+                    </div>
+
+                    <div x-show="pharmacy.distancia" class="flex items-center gap-1 text-xs text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[13px] leading-none shrink-0" aria-hidden="true">near_me</span>
+                        <span x-text="fmt.formatDistance(pharmacy.distancia)"></span>
+                    </div>
+
+                    <div x-show="pharmacy.serveis" class="flex flex-wrap gap-1 pt-0.5">
+                        <template x-for="servei in (pharmacy.serveis?.split(',').slice(0,3) ?? [])" :key="servei">
+                            <span
+                                x-show="servei.trim()"
+                                x-text="servei.trim()"
+                                class="text-[9px] bg-green-50 text-green-700 px-1.5 py-0.5 rounded-full"
+                            ></span>
+                        </template>
+                    </div>
+                </div>
+                </div>
+
+            </div>
+
+            
+            <button
+                type="button"
+                @click.stop="$store.favorites.isSaved(pharmacy.numeroFarmacia)
+                    ? confirm('Segur que vols treure aquesta farmàcia de les teves farmàcies?') && $store.favorites.toggle(pharmacy)
+                    : $store.favorites.toggle(pharmacy)"
+                :aria-label="$store.favorites.isSaved(pharmacy.numeroFarmacia)
+                    ? 'Treure de preferits'
+                    : 'Afegir a preferits'"
+                :aria-pressed="$store.favorites.isSaved(pharmacy.numeroFarmacia)"
+                class="shrink-0 flex items-start pt-4 pr-3 pl-1 text-on-surface-variant hover:text-red-500 transition-colors min-w-[44px]"
+            >
+                <span
+                    class="material-symbols-outlined text-[22px] transition-colors"
+                    :style="$store.favorites.isSaved(pharmacy.numeroFarmacia)
+                        ? 'font-variation-settings:\'FILL\' 1; color:#ef4444'
+                        : ''"
+                    aria-hidden="true"
+                >favorite</span>
+            </button>
+
+        </div>
+
+        
+        <div
+            :id="'detail-' + pharmacy.numeroFarmacia"
+            role="region"
+            :aria-label="pharmacy.nom"
+            x-show="isExpanded(pharmacy)"
+            x-collapse
+        >
+            <div class="px-4 pb-4 pt-3 border-t border-outline-variant space-y-1.5">
+
+                
+                
+                <div class="grid grid-cols-4 gap-1.5">
+                    <template x-if="pharmacy.telefon">
+                        <a :href="'tel:' + pharmacy.telefon" :aria-label="'Telèfon: ' + pharmacy.telefon + ', toca dues vegades per trucar'" class="w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+                            <span class="text-[9px] leading-tight text-center">Trucar</span>
+                        </a>
+                    </template>
+
+                    <template x-if="pharmacy.mobile && pharmacy.mobile !== pharmacy.telefon">
+                        <a :href="'tel:' + pharmacy.mobile" :aria-label="'Mòbil: ' + pharmacy.mobile + ', toca dues vegades per trucar'" class="w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smartphone</span>
+                            <span class="text-[9px] leading-tight text-center">Mòbil</span>
+                        </a>
+                    </template>
+
+                    <template x-if="pharmacy.whatsapp">
+                        <a :href="'https://wa.me/' + pharmacy.whatsapp.replace(/\D/g,'')" target="_blank" rel="noopener" :aria-label="'WhatsApp: ' + pharmacy.whatsapp" class="w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                            <span class="text-[9px] leading-tight text-center">WhatsApp</span>
+                        </a>
+                    </template>
+
+                    <template x-if="pharmacy.webAddress">
+                        <a :href="pharmacy.webAddress.startsWith('http') ? pharmacy.webAddress : 'https://' + pharmacy.webAddress" target="_blank" rel="noopener" :aria-label="'Web: ' + pharmacy.webAddress" class="w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">language</span>
+                            <span class="text-[9px] leading-tight text-center">Web</span>
+                        </a>
+                    </template>
+                </div>
+
+                
+                <div class="grid grid-cols-4 gap-1.5">
+                    <a :href="'https://www.google.com/maps/dir/?api=1&destination=' + pharmacy.latitud + ',' + pharmacy.longitud" target="_blank" rel="noopener" :aria-label="'Com arribar-hi: ' + pharmacy.nom" class="w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+                        <span class="text-[9px] leading-tight text-center">Com arribar-hi</span>
+                    </a>
+
+                    <template x-if="pharmacy.latitud && pharmacy.longitud">
+                        <a :href="'https://www.google.com/maps?q=&layer=c&cbll=' + pharmacy.latitud + ',' + pharmacy.longitud" target="_blank" rel="noopener" aria-label="Street View" class="360-link w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">360</span>
+                            <span class="text-[9px] leading-tight text-center">Street View</span>
+                        </a>
+                    </template>
+
+                    <template x-if="mapZoom < 16">
+                        <button type="button" @click.stop="$dispatch('zoom-to-pharmacy', pharmacy)" :aria-label="'Veure al mapa: ' + pharmacy.nom" class="w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_in</span>
+                            <span class="text-[9px] leading-tight text-center">Veure al mapa</span>
+                        </button>
+                    </template>
+
+                    <button type="button" @click.stop="printPharmacy(pharmacy)" :aria-label="'Imprimir fitxa: ' + pharmacy.nom" class="print-button w-full flex flex-col items-center justify-center gap-0.5 aspect-square rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-container transition-colors p-1 min-h-[44px]">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+                        <span class="text-[9px] leading-tight text-center">Imprimir fitxa</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </article>
+</template>
+            </div>
+
+            
+            <button
+                type="button"
+                class="md:hidden mt-5 mb-20 rounded-2xl overflow-hidden border border-outline-variant h-32 relative group cursor-pointer w-full text-left"
+                @click="showMap()"
+                x-show="initialized && !loading"
+                aria-label="Veure mapa"
+            >
+                <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
+                    <svg viewBox="0 0 200 80" class="w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="200" height="80" fill="#e5eeff"/>
+                        <line x1="0" y1="20" x2="200" y2="20" stroke="#bbcabf" stroke-width="1"/>
+                        <line x1="0" y1="40" x2="200" y2="40" stroke="#bbcabf" stroke-width="1"/>
+                        <line x1="0" y1="60" x2="200" y2="60" stroke="#bbcabf" stroke-width="1"/>
+                        <line x1="50" y1="0" x2="50" y2="80" stroke="#bbcabf" stroke-width="1"/>
+                        <line x1="100" y1="0" x2="100" y2="80" stroke="#bbcabf" stroke-width="1"/>
+                        <line x1="150" y1="0" x2="150" y2="80" stroke="#bbcabf" stroke-width="1"/>
+                        <circle cx="80" cy="35" r="5" fill="#16a34a"/>
+                        <circle cx="120" cy="25" r="5" fill="#16a34a"/>
+                        <circle cx="60" cy="55" r="5" fill="#16a34a"/>
+                        <circle cx="145" cy="50" r="5" fill="#c2410c"/>
+                    </svg>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center bg-on-background/10 group-hover:bg-on-background/20 transition-colors">
+                    <span class="bg-surface/90 backdrop-blur-sm px-5 py-2 rounded-full font-semibold text-sm text-on-surface flex items-center gap-2 shadow-sm">
+                        <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">map</span>
+                        Explorar l&#039;àrea
+                    </span>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    
+    
+    <section
+        class="relative isolate flex-1 h-full"
+        x-show="!isMobile || activeTab === 'map'"
+        aria-label="Mapa de farmàcies"
+    >
+        <p id="map-sr-hint" class="sr-only">Els marcadors del mapa són accessibles amb tabulador i s&#039;obren amb Enter. Per recórrer totes les farmàcies de cop, el llistat és més ràpid.</p>
+
+        
+        <a
+            href="#after-map"
+            class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:top-3 focus:left-3 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+        >Salta el mapa</a>
+
+        <div id="map" class="isolate w-full h-full"></div>
+
+<style>
+/* Leaflet popup overrides — fg-popup class set in LeafletProvider.openPopup() */
+.fg-popup .leaflet-popup-content-wrapper {
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.fg-popup .leaflet-popup-content {
+    margin: 16px;
+}
+.fg-popup .leaflet-popup-tip-container {
+    margin-top: -1px;
+}
+.fg-popup .leaflet-popup-tip {
+    box-shadow: none;
+}
+/* 44x44 en los botones de cerrar y en el zoom de Leaflet: es la regla del
+   proyecto (AgentAccessibility §13). Leaflet los deja en 24 y 26 px. */
+.fg-popup .leaflet-popup-close-button {
+    top: 2px;
+    right: 2px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    line-height: 44px;
+    color: #79747e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.fg-popup .leaflet-popup-close-button:hover {
+    background: #f3f4f6;
+    color: #1c1b1f;
+}
+
+/* Mapbox — mismo aspecto de popup que en Leaflet (ADR-036: paridad).
+   La clase fg-popup se aplica en MapboxProvider._openDialogPopup(). */
+
+/* Los marcadores de Mapbox llevan z-index propio (hasta 1000 el resaltado y
+   2000 el de referencia) y el popup no lleva ninguno, así que sin esto los
+   marcadores se pintan por encima del popup y lo tapan. Va acotado a
+   .mapboxgl-popup para no tocar los popups de Leaflet ni de Google, que
+   resuelven el orden por su cuenta. */
+.mapboxgl-popup.fg-popup {
+    z-index: 3000;
+}
+
+.fg-popup .mapboxgl-popup-content {
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.fg-popup .mapboxgl-popup-close-button {
+    top: 2px;
+    right: 2px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    line-height: 44px;
+    color: #79747e;
+    border-radius: 50%;
+}
+.fg-popup .mapboxgl-popup-close-button:hover {
+    background: #f3f4f6;
+    color: #1c1b1f;
+}
+
+/* Google — el InfoWindow trae su propio chrome; solo se ajusta el radio y se
+   asegura que el foco del diálogo sea visible (WCAG 2.4.7). */
+.gm-style-iw.gm-style-iw-c {
+    border-radius: 16px;
+    padding: 12px;
+}
+.gm-style-iw [role="dialog"]:focus-visible,
+.fg-popup [role="dialog"]:focus-visible,
+.leaflet-popup-content[role="dialog"]:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+/* Control de zoom de Leaflet. Google y Mapbox usan MapContent.buildZoomControl(),
+   que ya sale a 44x44; Leaflet usa el suyo, que se queda en 26 px (30 con
+   .leaflet-touch). Se iguala aquí en vez de sustituir el control porque el
+   nativo ya trae los títulos traducidos y el aria-label. */
+.leaflet-control-zoom a.leaflet-control-zoom-in,
+.leaflet-control-zoom a.leaflet-control-zoom-out {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+}
+</style>
+
+        
+        <details class="absolute bottom-10 left-4 z-30 max-w-[90vw]">
+    <summary
+        class="flex items-center gap-2 min-h-[44px] pl-3 pr-4 rounded-full border border-[#79747e] bg-surface-container-lowest/95 backdrop-blur-sm shadow-lg cursor-pointer text-sm font-medium text-on-surface marker:content-['']"
+    >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+        Llegenda del mapa
+    </summary>
+
+    <ul class="mt-2 bg-surface-container-lowest/95 backdrop-blur-sm border border-[#79747e] rounded-xl shadow-lg p-3 flex flex-col gap-2 text-sm text-on-surface">
+        
+                    <li class="flex items-center gap-2.5">
+                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" class="shrink-0">
+                    <circle cx="10" cy="10" r="9" fill="#c2410c" stroke="white" stroke-width="1.5"/>
+                    <rect x="8.6" y="5" width="2.8" height="10" rx="1" fill="white"/>
+                    <rect x="5" y="8.6" width="10" height="2.8" rx="1" fill="white"/>
+                </svg>
+                Farmàcia de guàrdia
+            </li>
+                    <li class="flex items-center gap-2.5">
+                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" class="shrink-0">
+                    <circle cx="10" cy="10" r="9" fill="#15803d" stroke="white" stroke-width="1.5"/>
+                    <rect x="8.6" y="5" width="2.8" height="10" rx="1" fill="white"/>
+                    <rect x="5" y="8.6" width="10" height="2.8" rx="1" fill="white"/>
+                </svg>
+                Farmàcia oberta
+            </li>
+                    <li class="flex items-center gap-2.5">
+                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" class="shrink-0">
+                    <circle cx="10" cy="10" r="9" fill="#6b7280" stroke="white" stroke-width="1.5"/>
+                    <rect x="8.6" y="5" width="2.8" height="10" rx="1" fill="white"/>
+                    <rect x="5" y="8.6" width="10" height="2.8" rx="1" fill="white"/>
+                </svg>
+                Farmàcia tancada
+            </li>
+        
+        <li class="flex items-center gap-2.5">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" class="shrink-0">
+                <rect x="1" y="1" width="18" height="18" rx="5" fill="#1d4ed8"/>
+                <rect x="8.6" y="4.5" width="2.8" height="11" rx="1" fill="white"/>
+                <rect x="4.5" y="8.6" width="11" height="2.8" rx="1" fill="white"/>
+            </svg>
+            CAP
+        </li>
+
+        <li class="flex items-center gap-2.5">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" class="shrink-0">
+                <rect x="1" y="1" width="18" height="18" rx="5" fill="#7c3aed"/>
+                <rect x="5.2" y="4.8" width="2.6" height="10.4" rx="1" fill="white"/>
+                <rect x="12.2" y="4.8" width="2.6" height="10.4" rx="1" fill="white"/>
+                <rect x="5.2" y="8.7" width="9.6" height="2.6" fill="white"/>
+            </svg>
+            Hospital
+        </li>
+    </ul>
+</details>
+
+        
+        <div
+    class="absolute bottom-24 md:bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 w-max max-w-[90vw] pointer-events-none"
+>
+    
+    <p
+        id="health-centers-hint"
+        x-show="showHealthCenters && mapZoom < healthCentersMinZoom"
+        x-cloak
+        role="status"
+        aria-live="polite"
+        class="pointer-events-auto text-xs text-on-surface bg-surface-container-lowest/95 backdrop-blur-sm border border-outline-variant rounded-lg px-3 py-2 shadow-md text-center"
+    >Apropa el mapa per veure els CAPs i hospitals</p>
+
+    <button
+        type="button"
+        @click="showHealthCenters = !showHealthCenters; window._mapManager?.setHealthCentersVisible(showHealthCenters)"
+        :aria-pressed="showHealthCenters"
+        
+        class="pointer-events-auto flex items-center gap-2.5 min-h-[44px] pl-3 pr-4 rounded-full border shadow-lg transition-colors backdrop-blur-sm"
+        
+        :class="showHealthCenters
+            ? 'bg-[#dbeafe] text-[#1e40af] border-[#1d4ed8]'
+            : 'bg-surface-container-lowest/95 text-on-surface border-[#79747e] hover:bg-surface-container'"
+    >
+        
+        <span class="flex items-center gap-1 shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16">
+                <rect x="1" y="1" width="18" height="18" rx="5" fill="#1d4ed8"/>
+                <rect x="8.6" y="4.5" width="2.8" height="11" rx="1" fill="white"/>
+                <rect x="4.5" y="8.6" width="11" height="2.8" rx="1" fill="white"/>
+            </svg>
+            <svg viewBox="0 0 20 20" width="16" height="16">
+                <rect x="1" y="1" width="18" height="18" rx="5" fill="#7c3aed"/>
+                <rect x="5.2" y="4.8" width="2.6" height="10.4" rx="1" fill="white"/>
+                <rect x="12.2" y="4.8" width="2.6" height="10.4" rx="1" fill="white"/>
+                <rect x="5.2" y="8.7" width="9.6" height="2.6" fill="white"/>
+            </svg>
+        </span>
+
+        <span class="text-sm font-medium whitespace-nowrap">CAPs i hospitals</span>
+
+        
+        <svg
+            x-show="showHealthCenters"
+            x-cloak
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            class="shrink-0"
+        >
+            <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+</div>
+
+        
+        <section
+    
+    x-show="showHealthCenters"
+    x-cloak
+    class="sr-only"
+    aria-labelledby="health-centers-sr-title"
+>
+    <h2 id="health-centers-sr-title">Llista de CAPs i hospitals visibles al mapa</h2>
+
+    <p x-show="healthCenters.length === 0">No hi ha cap CAP ni hospital a la vista actual del mapa.</p>
+
+    <ul x-show="healthCenters.length > 0">
+        <template x-for="center in healthCenters" :key="center.id">
+            <li>
+                
+                
+                <span x-text="(center.type === 'hospital'
+                        ? 'Hospital'                        : 'Centre d\u0027Atenció Primària') + ': ' + center.nom"></span>
+
+                
+                <template x-if="center.adreca || center.municipi">
+                    <span x-text="'. ' + 'Adreça' + ': ' + [center.adreca, center.municipi].filter(Boolean).join(', ')"></span>
+                </template>
+
+                <template x-if="center.horari">
+                    <span x-text="'. ' + 'Horari' + ': ' + center.horari"></span>
+                </template>
+
+                
+                <template x-if="center.telefon">
+                    <span x-text="'. ' + 'Telèfon' + ': ' + center.telefon"></span>
+                </template>
+            </li>
+        </template>
+    </ul>
+
+    <p x-show="healthCenters.length > 0">Font de les dades: Dades Obertes Generalitat de Catalunya</p>
+</section>
+
+
+        
+        <div
+    role="complementary"
+    aria-label="Detall de la farmàcia"
+    x-show="panelOpen && selectedPharmacy && !isMobile"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 translate-y-2"
+    class="absolute bottom-0 left-0 right-0 md:bottom-auto md:top-0 md:left-0 md:w-96
+           bg-white border-t md:border-r border-outline-variant shadow-lg z-[1001]
+           md:h-full overflow-y-auto p-4"
+>
+    
+    <div class="flex items-start justify-between mb-3">
+        <h2
+            id="pharmacy-popup-title"
+            tabindex="-1"
+            class="text-base font-semibold text-on-surface leading-tight pr-2"
+            x-text="selectedPharmacy?.nom"
+        ></h2>
+        <div class="flex items-center shrink-0 gap-0.5">
+            
+            <button
+                type="button"
+                @click="$store.favorites.isSaved(selectedPharmacy?.numeroFarmacia)
+                    ? confirm('Segur que vols treure aquesta farmàcia de les teves farmàcies?') && $store.favorites.toggle(selectedPharmacy)
+                    : $store.favorites.toggle(selectedPharmacy)"
+                :aria-label="$store.favorites.isSaved(selectedPharmacy?.numeroFarmacia)
+                    ? 'Treure de preferits'
+                    : 'Afegir a preferits'"
+                :aria-pressed="$store.favorites.isSaved(selectedPharmacy?.numeroFarmacia)"
+                class="text-on-surface-variant hover:text-red-500 transition-colors p-2 rounded min-h-[44px] min-w-[44px] flex items-center justify-center"
+            >
+                <span
+                    class="material-symbols-outlined text-[22px]"
+                    :style="$store.favorites.isSaved(selectedPharmacy?.numeroFarmacia)
+                        ? 'font-variation-settings:\'FILL\' 1; color:#ef4444'
+                        : ''"
+                    aria-hidden="true"
+                >favorite</span>
+            </button>
+            
+            <button
+                type="button"
+                @click="printPharmacy(selectedPharmacy)"
+                :aria-label="'Imprimir fitxa: ' + selectedPharmacy?.nom"
+                class="print-button text-on-surface-variant hover:text-on-surface transition-colors p-2 rounded min-h-[44px] min-w-[44px] flex items-center justify-center"
+            >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+            </button>
+            
+            <button
+                type="button"
+                @click="closePanel()"
+                class="text-on-surface-variant hover:text-on-surface p-2 rounded min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="Tanca"
+            >
+                <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    
+    <div class="mb-3 flex flex-wrap gap-1">
+        <span
+            class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full"
+            :class="selectedPharmacy?.oberta ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'"
+        >
+            <span class="w-1.5 h-1.5 rounded-full" :class="selectedPharmacy?.oberta ? 'bg-green-500' : 'bg-gray-400'"></span>
+            <span x-text="selectedPharmacy?.oberta ? 'Oberta' : 'Tancada'"></span>
+        </span>
+        <span x-show="selectedPharmacy?.guardia" class="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-1 rounded-full">
+            De guàrdia
+        </span>
+        
+        <template x-if="hasCustomDateTime() && advancedTime && !selectedPharmacy?.guardia && selectedPharmacy?.horari">
+            <span
+                class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-full"
+                :class="isOpenAt(selectedPharmacy.horari, advancedTime)
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'bg-gray-100 text-gray-600'"
+            >
+                <span class="material-symbols-outlined text-[11px]" aria-hidden="true">schedule</span>
+                <span x-text="isOpenAt(selectedPharmacy.horari, advancedTime)
+                    ? 'Oberta a l\u0027horari seleccionat'                    : 'Tancada a l\u0027horari seleccionat'"></span>
+            </span>
+        </template>
+    </div>
+
+    
+    <div class="space-y-1.5 mb-4">
+        <div class="flex items-start gap-1 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[13px] leading-none shrink-0 mt-px" aria-hidden="true">location_on</span>
+            <span x-text="selectedPharmacy?.adreca"></span>
+        </div>
+
+        <div x-show="selectedPharmacy?.horari" class="flex items-center gap-1 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[13px] leading-none shrink-0" aria-hidden="true">schedule</span>
+            <span x-text="selectedPharmacy?.horari"></span>
+        </div>
+
+        <div x-show="selectedPharmacy?.distancia" class="flex items-center gap-1 text-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-[13px] leading-none shrink-0" aria-hidden="true">near_me</span>
+            <span x-text="fmt.formatDistance(selectedPharmacy?.distancia)"></span>
+        </div>
+    </div>
+
+    
+    <div class="mt-4 flex flex-wrap gap-2">
+        <template x-if="selectedPharmacy?.telefon">
+            <a
+                :href="'tel:' + selectedPharmacy.telefon"
+                :aria-label="'Telèfon: ' + selectedPharmacy.telefon"
+                class="flex items-center gap-1.5 text-sm text-primary border border-primary rounded-lg px-3 py-1.5 hover:bg-primary hover:text-white transition-colors min-h-[44px]"
+            >
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+                <span x-text="selectedPharmacy.telefon"></span>
+            </a>
+        </template>
+
+        <template x-if="selectedPharmacy?.whatsapp">
+            <a
+                :href="'https://wa.me/' + selectedPharmacy.whatsapp.replace(/\D/g,'')"
+                target="_blank"
+                rel="noopener"
+                :aria-label="'WhatsApp: ' + selectedPharmacy.whatsapp"
+                class="flex items-center gap-1.5 text-sm text-emerald-600 border border-emerald-300 rounded-lg px-3 py-1.5 hover:bg-emerald-50 transition-colors min-h-[44px]"
+            >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.124 1.533 5.858L.043 23.502a.5.5 0 00.621.601l5.83-1.53A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.892 0-3.667-.524-5.188-1.437l-.37-.221-3.834 1.006 1.023-3.735-.243-.386A9.946 9.946 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                WhatsApp
+            </a>
+        </template>
+
+        <template x-if="selectedPharmacy?.webAddress">
+            <a
+                :href="selectedPharmacy.webAddress.startsWith('http') ? selectedPharmacy.webAddress : 'https://' + selectedPharmacy.webAddress"
+                target="_blank"
+                rel="noopener"
+                :aria-label="'Web: ' + selectedPharmacy.webAddress"
+                class="flex items-center gap-1.5 text-sm text-on-surface-variant border border-outline-variant rounded-lg px-3 py-1.5 hover:bg-surface-container transition-colors min-h-[44px]"
+            >
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.083 9h1.946c.089-1.546.383-2.97.837-4.118A6.004 6.004 0 004.083 9zM10 2a8 8 0 100 16A8 8 0 0010 2zm0 2c-.076 0-.232.032-.465.262-.238.234-.497.623-.737 1.182-.389.907-.673 2.142-.766 3.556h3.936c-.093-1.414-.377-2.649-.766-3.556-.24-.56-.5-.948-.737-1.182C10.232 4.032 10.076 4 10 4zm3.971 5c-.089-1.546-.383-2.97-.837-4.118A6.004 6.004 0 0115.917 9h-1.946zm-2.003 2H8.032c.093 1.414.377 2.649.766 3.556.24.56.5.948.737 1.182.233.23.389.262.465.262.076 0 .232-.032.465-.262.238-.234.498-.623.737-1.182.389-.907.673-2.142.766-3.556zm1.166 4.118c.454-1.147.748-2.572.837-4.118h1.946a6.004 6.004 0 01-2.783 4.118zm-6.268 0C6.412 13.97 6.118 12.546 6.03 11H4.083a6.004 6.004 0 002.783 4.118z" clip-rule="evenodd"/></svg>
+                Web
+            </a>
+        </template>
+
+        <template x-if="selectedPharmacy?.latitud && selectedPharmacy?.longitud">
+            <a
+                :href="'https://www.google.com/maps?q=&layer=c&cbll=' + selectedPharmacy.latitud + ',' + selectedPharmacy.longitud"
+                target="_blank"
+                rel="noopener"
+                class="360-link flex items-center gap-1.5 text-sm text-on-surface-variant border border-outline-variant rounded-lg px-3 py-1.5 hover:bg-surface-container transition-colors min-h-[44px]"
+                aria-label="Street View"
+            >
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">360</span>
+                Street View
+            </a>
+        </template>
+    </div>
+
+    
+    <div x-show="selectedPharmacy?.serveis" class="mt-4">
+        <p class="text-xs font-medium text-on-surface-variant uppercase tracking-wide mb-2"><span aria-hidden="true">Serveis</span><span class="sr-only normal-case">Serveis</span>
+</p>
+        <div class="flex flex-wrap gap-1.5">
+            <template x-for="servei in (selectedPharmacy?.serveis?.split(',') ?? [])" :key="servei">
+                <span
+                    x-show="servei.trim()"
+                    x-text="servei.trim()"
+                    class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-full"
+                ></span>
+            </template>
+        </div>
+    </div>
+</div>
+
+        
+        <span id="after-map" tabindex="-1" class="sr-only">Final del mapa</span>
+    </section>
+
+    
+    
+    <button
+        type="button"
+        id="back-to-list-fab"
+        @click="activeTab = 'list'"
+        x-show="isMobile && activeTab === 'map'"
+        aria-describedby="map-sr-hint"
+        class="fixed bottom-6 z-40 flex items-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-full shadow-lg font-semibold text-sm active:scale-95 transition-transform left-4"
+    >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        Tornar al llistat
+    </button>
+
+    <button
+        type="button"
+        @click="showMap()"
+        x-show="isMobile && activeTab === 'list'"
+        class="fixed bottom-6 z-40 flex items-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-full shadow-lg font-semibold text-sm active:scale-95 transition-transform right-4"
+    >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+        Veure mapa
+    </button>
+
+    
+    <div
+    x-show="advancedOpen"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    @click="advancedOpen = false"
+    class="fixed inset-0 bg-black/30 z-[1010]"
+    style="display:none"
+></div>
+
+
+<div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="advanced-search-title"
+    x-show="advancedOpen"
+    x-trap.inert.noscroll="advancedOpen"
+    @keydown.escape.window="advancedOpen = false"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0 translate-y-full md:translate-y-0 md:translate-x-full"
+    x-transition:enter-end="opacity-100 translate-y-0 md:translate-x-0"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100 translate-y-0 md:translate-x-0"
+    x-transition:leave-end="opacity-0 translate-y-full md:translate-y-0 md:translate-x-full"
+    class="fixed bottom-0 left-0 right-0 md:bottom-auto md:top-0 md:left-auto md:right-0
+           md:w-96 bg-surface z-[1011] rounded-t-2xl md:rounded-none md:rounded-l-2xl
+           shadow-2xl overflow-y-auto max-h-[92dvh] md:max-h-screen md:h-full"
+    style="display:none"
+    @click.stop
+>
+    
+    <div class="md:hidden flex justify-center pt-3 pb-1">
+        <div class="w-10 h-1 bg-outline-variant rounded-full"></div>
+    </div>
+
+    
+    <div class="flex items-center justify-between px-4 py-3 border-b border-outline-variant">
+        <h2 id="advanced-search-title" class="text-base font-bold text-on-surface">Cerca avançada</h2>
+        <div class="flex items-center gap-2">
+            <button
+                @click="advancedName = ''; filterOpen = false; filterGuardia = false; selectedServices = []; advancedOpen = false; refreshMap()"
+                type="button"
+                class="text-xs font-semibold text-primary hover:underline"
+            >Netejar filtres</button>
+            <button
+                @click="advancedOpen = false"
+                type="button"
+                aria-label="Tanca"
+                class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant min-h-[44px] min-w-[44px] flex items-center justify-center"
+            >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="p-4 space-y-6">
+
+        
+        <section aria-label="Cerca per nom" class="space-y-2">
+            <label for="advanced-search-name" class="text-xs font-bold uppercase tracking-wider text-on-surface-variant"><span aria-hidden="true">Cerca per nom</span><span class="sr-only normal-case">Cerca per nom</span>
+</label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none" aria-hidden="true">search</span>
+                <input
+                    type="text"
+                    id="advanced-search-name"
+                    x-model.debounce.400ms="advancedName"
+                    @keydown.enter.prevent="advancedOpen = false; refreshMap()"
+                    placeholder="Cerca per nom de farmàcia"
+                    class="w-full pl-10 pr-4 py-3 bg-white border-2 border-outline-variant rounded-xl
+                           focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm transition-all min-h-[44px]"
+                >
+            </div>
+        </section>
+
+        
+        <section aria-label="Disponibilitat" class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant"><span aria-hidden="true">Disponibilitat</span><span class="sr-only normal-case">Disponibilitat</span>
+</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button
+                    @click="filterOpen = !filterOpen"
+                    type="button"
+                    :aria-pressed="filterOpen"
+                    class="flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-semibold text-sm transition-all min-h-[44px]"
+                    :class="filterOpen
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-white border-outline-variant text-on-surface hover:border-primary'"
+                >
+                    <span x-text="advancedTime
+                        ? 'Oberta en horari: ' + advancedTime
+                        : 'Oberta'">
+                    </span>
+                </button>
+                <button
+                    @click="filterGuardia = !filterGuardia"
+                    type="button"
+                    :aria-pressed="filterGuardia"
+                    class="flex items-center justify-center gap-2 py-3 rounded-xl border-2 font-semibold text-sm transition-all min-h-[44px]"
+                    :class="filterGuardia
+                        ? 'bg-duty text-white border-duty'
+                        : 'bg-white border-outline-variant text-on-surface hover:border-duty'"
+                >
+                    Guàrdia 24h
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-3">
+                <div class="space-y-1">
+                    <label for="advanced-date" class="text-xs text-on-surface-variant block ml-1">Data</label>
+                    <input
+                        type="date"
+                        id="advanced-date"
+                        x-model="advancedDate"
+                        @change="refreshMap()"
+                        class="w-full px-3 py-2.5 bg-white border-2 border-outline-variant rounded-xl
+                               focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm min-h-[44px]"
+                    >
+                </div>
+                <div class="space-y-1">
+                    <label for="advanced-time" class="text-xs text-on-surface-variant block ml-1">Hora</label>
+                    <input
+                        type="time"
+                        id="advanced-time"
+                        x-model="advancedTime"
+                        @change="refreshMap()"
+                        lang="es-ES"
+                        step="60"
+                        class="w-full px-3 py-2.5 bg-white border-2 border-outline-variant rounded-xl
+                               focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-sm min-h-[44px]"
+                    >
+                </div>
+            </div>
+        </section>
+
+        
+                <section aria-label="Serveis" class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant"><span aria-hidden="true">Serveis</span><span class="sr-only normal-case">Serveis</span>
+</p>
+            <div class="bg-white border-2 border-outline-variant rounded-xl divide-y divide-outline-variant overflow-hidden">
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Equitat Menstrual</span>
+                    <input
+                        type="checkbox"
+                        value="29"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">MHDA</span>
+                    <input
+                        type="checkbox"
+                        value="30"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Programa de cessació tabàquica</span>
+                    <input
+                        type="checkbox"
+                        value="4"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Programa de detecció precoç de càncer de coll uterí PDPCCU</span>
+                    <input
+                        type="checkbox"
+                        value="31"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Projecte RADARS</span>
+                    <input
+                        type="checkbox"
+                        value="24"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Prova ràpida de VIH</span>
+                    <input
+                        type="checkbox"
+                        value="6"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Seguiment farmacoterapèutic amb SPD</span>
+                    <input
+                        type="checkbox"
+                        value="1"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                                <label class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-surface-container-low transition-colors min-h-[52px]">
+                    <span class="text-sm text-on-surface">Targeta cuidadora</span>
+                    <input
+                        type="checkbox"
+                        value="28"
+                        x-model="selectedServices"
+                        class="w-5 h-5 rounded border-outline text-primary focus:ring-primary accent-primary"
+                    >
+                </label>
+                            </div>
+        </section>
+        
+    </div>
+
+    
+    <div class="sticky bottom-0 p-4 bg-surface border-t border-outline-variant">
+        <button
+            @click="advancedOpen = false; refreshMap()"
+            type="button"
+            class="w-full h-14 bg-primary text-on-primary font-bold rounded-2xl shadow-lg
+                   hover:bg-primary/90 active:scale-[0.98] transition-all duration-100
+                   flex items-center justify-center gap-2 text-base"
+        >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">filter_list</span>
+            Aplicar filtres
+        </button>
+    </div>
+</div>
+
+    
+    <div id="print-area" class="hidden" aria-hidden="true">
+        <div class="print-header">
+            <span>Farmaguia &mdash; farmaguia.net</span>
+            <span x-text="_printDate"></span>
+        </div>
+
+        <h2 x-text="selectedPharmacy?.nom"></h2>
+
+        <p class="print-status" x-text="
+            selectedPharmacy?.guardia ? 'De guàrdia'
+            : selectedPharmacy?.oberta ? 'Oberta'
+            : 'Tancada'
+        "></p>
+
+        <dl>
+            <div>
+                <dt>Adreça</dt>
+                <dd x-text="selectedPharmacy?.adreca"></dd>
+            </div>
+            <template x-if="selectedPharmacy?.horari">
+                <div>
+                    <dt>Horari</dt>
+                    <dd x-text="selectedPharmacy?.horari"></dd>
+                </div>
+            </template>
+            <template x-if="selectedPharmacy?.telefon">
+                <div>
+                    <dt>Telèfon</dt>
+                    <dd x-text="selectedPharmacy?.telefon"></dd>
+                </div>
+            </template>
+            <template x-if="selectedPharmacy?.mobile && selectedPharmacy?.mobile !== selectedPharmacy?.telefon">
+                <div>
+                    <dt>Mòbil</dt>
+                    <dd x-text="selectedPharmacy?.mobile"></dd>
+                </div>
+            </template>
+            <template x-if="selectedPharmacy?.whatsapp">
+                <div>
+                    <dt>WhatsApp</dt>
+                    <dd x-text="selectedPharmacy?.whatsapp"></dd>
+                </div>
+            </template>
+            <template x-if="selectedPharmacy?.webAddress">
+                <div>
+                    <dt>Web</dt>
+                    <dd x-text="selectedPharmacy?.webAddress"></dd>
+                </div>
+            </template>
+            <template x-if="selectedPharmacy?.serveis">
+                <div>
+                    <dt>Serveis</dt>
+                    <dd x-text="selectedPharmacy?.serveis"></dd>
+                </div>
+            </template>
+        </dl>
+
+        <div class="print-footer">Farmaguia &mdash; farmaguia.net</div>
+    </div>
+
+    
+    <div id="print-list-area" class="hidden" aria-hidden="true">
+        <div class="print-header">
+            <span>Farmaguia &mdash; farmaguia.net</span>
+            <span x-text="_printDate"></span>
+        </div>
+
+        <h2>Llistat de farmàcies</h2>
+
+        <p class="print-meta">
+            <strong>Farmàcies visibles:</strong>
+            <span x-text="filteredPharmacies().length"></span>
+        </p>
+        <p class="print-meta" x-show="filterOpen || filterGuardia || (selectedServices && selectedServices.length)">
+            <strong>Filtres actius:</strong>
+            <span x-show="filterOpen">Oberta<template x-if="advancedTime"><span> (<span x-text="advancedTime"></span>)</span></template></span>
+            <span x-show="filterGuardia"> · Guàrdia 24h</span>
+            <span x-show="selectedServices && selectedServices.length"> · <span x-text="selectedServices.length"></span> Serveis</span>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:6%">#</th>
+                    <th style="width:32%">Adreça</th>
+                    <th style="width:18%">Horari</th>
+                    <th style="width:14%">Telèfon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template x-for="(p, i) in filteredPharmacies()" :key="p.numeroFarmacia">
+                    <tr>
+                        <td x-text="i + 1"></td>
+                        <td>
+                            <strong x-text="p.nom"></strong><br>
+                            <span x-text="p.adreca"></span>
+                        </td>
+                        <td x-text="p.horari || '—'"></td>
+                        <td x-text="p.telefon || '—'"></td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+        <p class="print-legend">
+            <span class="dot dot-open"></span> Oberta &nbsp;
+            <span class="dot dot-duty"></span> De guàrdia &nbsp;
+            <span class="dot dot-closed"></span> Tancada
+        </p>
+
+        <div id="print-map-area" class="print-map">
+            <p class="print-map-fallback">Vista del mapa al moment de la consulta</p>
+        </div>
+
+        <div class="print-footer">Farmaguia &mdash; farmaguia.net</div>
+    </div>
+</div>
+    </main>
+
+    <script>
+        window.MAP_CONFIG = {"provider":"leaflet","tileUrl":"https:\/\/{s}.basemaps.cartocdn.com\/light_all\/{z}\/{x}\/{y}{r}.png?key=CLAVE_OMITIDA","attribution":"\u0026copy; \u003Ca href=\u0022https:\/\/www.openstreetmap.org\/copyright\u0022\u003EOpenStreetMap\u003C\/a\u003E contributors \u0026copy; \u003Ca href=\u0022https:\/\/carto.com\/attributions\u0022\u003ECARTO\u003C\/a\u003E","subdomains":"abcd","lat":41.3874,"lng":2.1686,"zoom":14,"minZoom":9,"bounds":[[40.5,0.1],[42.9,3.6]],"detailPanel":false,"fetchMode":"bounds","healthCentersMinZoom":15,"positionLimit":5};
+        window.PHARMACY_LANG = {
+            open_now:      "Oberta",
+            closed:        "Tancada",
+            on_duty:       "De gu\u00e0rdia",
+            services:      "Serveis",
+            call:          "Trucar",
+            directions:    "Com arribar-hi",
+            locate_me:     "La meva ubicaci\u00f3",
+            // Etiquetas de campo y pistas para lectores de pantalla (marcadors i popups)
+            pharmacy_word: "Farm\u00e0cia",
+            address:       "Adre\u00e7a",
+            schedule:      "Horari",
+            distance:      "Dist\u00e0ncia",
+            phone:         "Tel\u00e8fon",
+            mobile:        "M\u00f2bil",
+            web:           "Web",
+            whatsapp:      "WhatsApp",
+            call_hint:        "toca dues vegades per trucar",
+            open_detail_hint: "toca dues vegades per obrir el detall",
+            close:            "Tanca",
+            map_cluster:      "Grup de :count farm\u00e0cies, toca dues vegades per ampliar",
+            zoom_in:          "Apropa el mapa",
+            zoom_out:         "Allunya el mapa",
+            cap_word:           "CAP",
+            cap_full:           "Centre d\u0027Atenci\u00f3 Prim\u00e0ria",
+            hospital_word:      "Hospital",
+            health_center_hint: "Centre sanitari. Obre la fitxa amb horari i tel\u00e8fon",
+            health_centers:     "CAPs i hospitals",
+            data_source:        "Font de les dades: Dades Obertes Generalitat de Catalunya",
+        };
+    </script>
+        <script type="text/javascript" src="https://xarxacd.cofb.net/cookie-plugin/dist/ccookie.standalone.min.js?v=1797348618"></script>
+    <script type="text/javascript" src="https://xarxacd.cofb.net/cookie-plugin/domain.config.js?domain=farmaguia.net&lang=ca"></script>
+    </body>
+</html>

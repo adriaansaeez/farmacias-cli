@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 15:27:46 GMT
+Server: Apache
+Last-Modified: Wed, 11 Nov 2026 12:52:33 GMT
+ETag: "1cc50-65fffab27dc7d-gzip"
+Accept-Ranges: bytes
+Vary: Accept-Encoding
+Content-Encoding: gzip
+Content-Length: 19689
+Content-Type: text/javascript
+

@@ -1,0 +1,21 @@
+HTTP/2 200 
+date: Tue, 15 Dec 2026 15:32:06 GMT
+content-type: text/html; charset=UTF-8
+vary: Accept-Encoding
+pragma: no-cache
+set-cookie: CAKEPHP=OMITIDO; path=/
+p3p: CP="NOI ADM DEV PSAi COM NAV OUR OTRo STP IND DEM"
+content-encoding: gzip
+x-xss-protection: 1; mode=block
+x-content-type-options: nosniff
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+content-security-policy: upgrade-insecure-requests
+server: Wafly/1.5
+wafly-cache-type: Hybrid
+cache-control: public, max-age=60, must-revalidate
+alt-svc: h3=":443"; ma=86400
+wafly-request-id: 0b2c09c4dbdc49cbe87cead397076a4c
+wafly-no-cache: 0
+wafly-cache-date: Tue, 15 Dec 2026 15:32:06 GMT
+wafly-upstream-response-time: -
+

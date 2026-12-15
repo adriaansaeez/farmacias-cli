@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="TOKEN_OMITIDO">
+    <title>Farmaguia — Farmàcies de Barcelona</title>
+
+    <link rel="icon" type="image/svg+xml" href="https://www.farmaguia.net/desktop/favicon.svg?v=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.farmaguia.net/desktop/favicon-32.png?v=1">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://www.farmaguia.net/desktop/favicon-16.png?v=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.farmaguia.net/desktop/apple-touch-icon.png?v=1">
+    <link rel="manifest" href="https://www.farmaguia.net/desktop/site.webmanifest?v=1">
+    <meta name="theme-color" content="#006c49">
+    <script>
+        window.APP_BASE   = "\/desktop";
+        window.APP_LOCALE = "ca";
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="preload" href="https://www.farmaguia.net/desktop/build/assets/material-symbols-subset-Cwsev7JI.woff2" as="font" type="font/woff2" crossorigin>
+        <link href="https://xarxacd.cofb.net/cookie-plugin/dist/ccookie.min.css?v=1.1.0" rel="stylesheet">
+    
+    <link rel="preload" as="style" href="https://www.farmaguia.net/desktop/build/assets/app-h8LsiKnC.css" /><link rel="preload" as="style" href="https://www.farmaguia.net/desktop/build/assets/app-BkLr0edC.css" /><link rel="modulepreload" as="script" href="https://www.farmaguia.net/desktop/build/assets/app-vKV7OUlq.js" /><link rel="stylesheet" href="https://www.farmaguia.net/desktop/build/assets/app-h8LsiKnC.css" /><link rel="stylesheet" href="https://www.farmaguia.net/desktop/build/assets/app-BkLr0edC.css" /><script type="module" src="https://www.farmaguia.net/desktop/build/assets/app-vKV7OUlq.js"></script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-family: 'Material Symbols Outlined';
+            font-feature-settings: 'liga';
+            font-style: normal;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+            user-select: none;
+        }
+        .bg-mesh {
+            background-color: #f8f9ff;
+            background-image:
+                radial-gradient(at 0% 0%,   rgba(16,185,129,.06) 0px, transparent 55%),
+                radial-gradient(at 100% 100%, rgba(0,108,73,.05)  0px, transparent 55%);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+
+    
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-3 focus:left-3 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+        Salta al contingut principal
+    </a>
+
+
+    
+    <header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-4 md:px-12 h-16 sticky top-0 z-50">
+        
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <a href="https://www.farmaguia.net/desktop/ca" class="flex items-center shrink-0" aria-label="Farmaguia — Farmàcies de Barcelona">
+                <img src="https://www.farmaguia.net/desktop/storage/logo-trimmed.png" alt="" aria-hidden="true" width="1530" height="380" class="h-7 sm:h-8 w-auto">
+            </a>
+            <span class="h-6 sm:h-7 w-px bg-outline-variant shrink-0" aria-hidden="true"></span>
+            
+            <picture class="shrink-0 flex items-center">
+                <source srcset="https://www.farmaguia.net/desktop/storage/cropped-Logotip-COFB.png" media="(min-width: 640px)" width="500" height="105">
+                <img src="https://www.farmaguia.net/desktop/storage/logo_v.gif" alt="Col·legi de Farmacèutics de Barcelona" width="203" height="236" class="h-6 sm:h-7 w-auto">
+            </picture>
+        </div>
+
+        
+                <nav class="hidden md:flex items-center gap-4 text-sm font-medium" aria-label="Navegació principal">
+            <a href="https://www.farmaguia.net/desktop/ca"  aria-current="page"  class="text-primary border-b-2 border-primary px-2 py-1">Inici</a>
+            <a href="https://www.farmaguia.net/desktop/ca/preferits"  class="text-on-surface-variant hover:bg-surface-container px-2 py-1 rounded transition-colors">Les meves farmàcies</a>
+            <a href="https://www.farmaguia.net/desktop/ca/municipis"  class="text-on-surface-variant hover:bg-surface-container px-2 py-1 rounded transition-colors">Capitals de comarca</a>
+            <!--<a href="https://www.farmaguia.net/desktop/ca/mapa"  class="text-on-surface-variant hover:bg-surface-container px-2 py-1 rounded transition-colors">Explorar el Mapa</a>-->
+        </nav>
+
+        
+        <div class="flex items-center gap-2 p-2">
+            <nav aria-label="Canvia l&#039;idioma" class="flex items-center gap-1 text-xs">
+                    <a
+            href="https://www.farmaguia.net/desktop/ca"
+            class="px-2 py-1 rounded font-medium transition-colors min-h-[44px] flex items-center
+                   bg-primary text-white"
+            aria-label="Canvia l&#039;idioma: Català"
+            aria-current=&quot;true&quot;
+        >
+            CA
+        </a>
+                    <a
+            href="https://www.farmaguia.net/desktop/es"
+            class="px-2 py-1 rounded font-medium transition-colors min-h-[44px] flex items-center
+                   text-on-surface-variant hover:bg-surface-container"
+            aria-label="Canvia l&#039;idioma: Castellà"
+            
+        >
+            ES
+        </a>
+                    <a
+            href="https://www.farmaguia.net/desktop/en"
+            class="px-2 py-1 rounded font-medium transition-colors min-h-[44px] flex items-center
+                   text-on-surface-variant hover:bg-surface-container"
+            aria-label="Canvia l&#039;idioma: Anglès"
+            
+        >
+            EN
+        </a>
+    </nav>
+        </div>
+    </header>
+
+    
+    <main id="main-content" tabindex="-1" class="flex-grow bg-mesh">
+        
+
+<section aria-label="Localitzador de farmàcies i els seus serveis" class="max-w-[1200px] mx-auto px-4 md:px-12 pt-12 pb-8 flex flex-col items-center text-center">
+    <h1 class="text-2xl md:text-[32px] font-bold leading-tight md:leading-[40px] tracking-tight text-primary mb-3">
+        Localitzador de farmàcies i els seus serveis
+    </h1>
+    <p class="text-base md:text-lg text-on-surface-variant max-w-2xl mx-auto mb-8 hidden md:block">
+        Troba de forma ràpida i eficaç les farmàcies de la província de Barcelona i els seus serveis disponibles
+    </p>
+
+    
+    <div
+        class="relative w-full max-w-3xl"
+        x-data="photonSearch('ca')"
+        @keydown.escape="open = false"
+        @click.outside="open = false"
+    >
+        <div x-cloak x-show="navigating"
+     x-transition.opacity
+     class="fixed inset-0 z-[9998] flex items-center justify-center bg-white/85 backdrop-blur-sm"
+     role="status" aria-live="polite">
+    <div class="flex flex-col items-center gap-3">
+        <svg class="animate-spin w-8 h-8 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+        </svg>
+        <span class="text-sm font-medium text-on-surface">Obrint el mapa…</span>
+    </div>
+</div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-md p-1.5 flex items-center gap-2"
+             :class="open ? 'rounded-b-none border-b-transparent' : ''">
+
+            
+            <div class="pl-3 flex items-center text-outline shrink-0" aria-hidden="true">
+                <span x-show="!loading" class="material-symbols-outlined text-[22px]">search</span>
+                <svg x-show="loading" class="animate-spin w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+            </div>
+
+            
+            <input
+                type="text"
+                id="home-search-input"
+                x-model="query"
+                @input="onInput()"
+                @keydown.enter.prevent="submit()"
+                @keydown.arrow-down.prevent="$refs.suggestions?.querySelector('[role=option]')?.focus()"
+                role="combobox"
+                aria-autocomplete="list"
+                :aria-expanded="open"
+                aria-controls="home-search-suggestions"
+                aria-haspopup="listbox"
+                aria-label="Cerca carrer, barri o servei..."
+                placeholder="Cerca carrer, barri o servei..."
+                class="flex-grow border-none focus:ring-0 bg-transparent text-sm md:text-base text-on-surface py-2.5 px-2 outline-none"
+                autocomplete="off"
+            >
+
+            
+            <button
+                type="button"
+                @click="locateMe()"
+                class="flex items-center gap-1.5 text-primary text-sm font-semibold px-3 py-2 hover:bg-surface-container rounded-lg transition-colors shrink-0 min-h-[44px]"
+                aria-label="A prop meu ara"
+            >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+                <span class="hidden md:inline">A prop meu ara</span>
+            </button>
+
+            
+            <button
+                type="button"
+                @click="submit()"
+                aria-label="Cerca"
+                class="bg-primary text-white px-3 md:px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-secondary active:scale-95 transition-all shadow-sm shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
+            >
+                <span class="material-symbols-outlined text-[20px] md:hidden" aria-hidden="true">search</span>
+                <span class="hidden md:inline">Cerca</span>
+            </button>
+        </div>
+
+        
+        <div
+            id="home-search-suggestions"
+            role="listbox"
+            :aria-label="'Cerca carrer, barri o servei...'"
+            x-show="open"
+            x-ref="suggestions"
+            x-transition:enter="transition ease-out duration-100"
+            x-transition:enter-start="opacity-0 -translate-y-1"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            class="absolute left-0 right-0 bg-surface-container-lowest border border-outline-variant border-t-0 rounded-b-xl shadow-lg z-50 overflow-hidden"
+        >
+            <template x-for="(s, i) in suggestions" :key="i">
+                <button
+                    type="button"
+                    role="option"
+                    aria-selected="false"
+                    @click="select(s)"
+                    @keydown.arrow-down.prevent="$el.nextElementSibling?.focus()"
+                    @keydown.arrow-up.prevent="$el.previousElementSibling?.focus() ?? $refs.suggestions.previousElementSibling.querySelector('input')?.focus()"
+                    class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-surface-container focus:bg-surface-container outline-none transition-colors border-t border-outline-variant first:border-0"
+                >
+                    <span class="material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">location_on</span>
+                    <span class="text-sm text-on-surface truncate" x-text="s.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</section>
+
+
+<section aria-label="Farmàcies de Guàrdia" class="max-w-[1200px] mx-auto px-4 md:px-12 pb-8" x-data="{
+    servicesOpen: false,
+    serviceSearch: '',
+    get filteredCount() {
+        if (this.serviceSearch === '') return 8;
+        const q = this.serviceSearch.toLowerCase();
+        return JSON.parse('[\u0022equitat menstrual\u0022,\u0022mhda\u0022,\u0022programa de cessació tabàquica\u0022,\u0022programa de detecció precoç de càncer de coll uterí pdpccu\u0022,\u0022projecte radars\u0022,\u0022prova ràpida de vih\u0022,\u0022seguiment farmacoterapèutic amb spd\u0022,\u0022targeta cuidadora\u0022]').filter(n => n.includes(q)).length;
+    },
+    closeServices() { this.servicesOpen = false; this.serviceSearch = ''; },
+    obertesOpen: false,
+    obertesDate: '2026-12-15',
+    obertesTime: '15:27',
+    closeObertes() { this.obertesOpen = false; },
+    goObertesScheduled() {
+        window.location.href = 'https://www.farmaguia.net/desktop/ca/mapa?open=1&date=' + this.obertesDate + '&time=' + this.obertesTime;
+    },
+    nearMeLoading: false,
+    goNearMe() {
+        const base = 'https://www.farmaguia.net/desktop/ca/mapa';
+        if (!navigator.geolocation) { window.location.href = base; return; }
+        this.nearMeLoading = true;
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const params = new URLSearchParams({
+                    lat:         pos.coords.latitude,
+                    lng:         pos.coords.longitude,
+                    zoom:        16,
+                    search_addr: 1,
+                    addr_label:  'La meva ubicació',
+                });
+                window.location.href = base + '?' + params;
+            },
+            () => { window.location.href = base; },
+            { timeout: 8000 }
+        );
+    },
+}">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+        
+        <a href="https://www.farmaguia.net/desktop/ca/mapa?duty=1"
+           class="md:col-span-2 md:row-span-2 bg-primary-container text-on-primary-container rounded-2xl p-6 md:p-8 flex flex-col justify-between border border-primary-container/40 relative overflow-hidden group cursor-pointer hover:shadow-xl transition-all duration-200"
+           style="background: url('https://www.farmaguia.net/desktop/storage/bg_home_1.png');background-size: cover; background-position: center;"
+           >
+            
+            <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+            <div class="relative z-10">
+                <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/95 flex items-center justify-center shadow-md mb-4 md:mb-5">
+                    <span class="material-symbols-outlined text-on-primary-container text-[36px] md:text-[44px]" style="font-variation-settings:'FILL' 1" aria-hidden="true">medical_services</span>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-bold mb-3 leading-tight text-white">Farmàcies de Guàrdia</h2>
+                <p class="text-base md:text-lg text-white/90 leading-relaxed">Obertes aquesta nit</p>
+            </div>
+            <div class="relative z-10 mt-6">
+                <span class="inline-flex items-center gap-2 text-sm font-semibold bg-on-primary-container text-white px-5 py-2.5 rounded-full group-hover:gap-3 transition-all">
+                    Explorar el Mapa <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </span>
+            </div>
+            
+            <div class="absolute -right-12 -bottom-12 opacity-10 group-hover:scale-110 transition-transform duration-500" aria-hidden="true">
+                <span class="material-symbols-outlined text-[240px]">emergency</span>
+            </div>
+        </a>
+
+        
+        <button
+            type="button"
+            @click="obertesOpen = true"
+            class="group bg-gradient-to-br from-emerald-50 to-emerald-100/60 border border-emerald-200/60 rounded-2xl p-5 md:p-6 flex items-center gap-4 md:flex-col md:items-start md:gap-4 hover:shadow-md hover:border-emerald-300 transition-all duration-200 cursor-pointer active:scale-95 text-left w-full min-h-[44px]">
+            <span class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-emerald-700 text-[26px] md:text-[30px]" aria-hidden="true">schedule</span>
+            </span>
+            <div class="flex-1 min-w-0">
+                <h3 class="text-lg md:text-xl font-semibold text-on-surface">Obertes</h3>
+                <p class="text-base md:text-lg text-on-surface-variant mt-1">Farmàcies obertes en un horari</p>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-emerald-700 ml-auto md:hidden" aria-hidden="true">chevron_right</span>
+        </button>
+
+        
+        <button type="button" @click="goNearMe()" :aria-busy="nearMeLoading"
+           class="group w-full text-left bg-gradient-to-br from-blue-50 to-blue-100/60 border border-blue-200/60 rounded-2xl p-5 md:p-6 flex items-center gap-4 md:flex-col md:items-start md:gap-4 hover:shadow-md hover:border-blue-300 transition-all duration-200 cursor-pointer active:scale-95 min-h-[44px]">
+            <span class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-blue-100 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                <span x-show="!nearMeLoading" class="material-symbols-outlined text-blue-700 text-[26px] md:text-[30px]" aria-hidden="true">distance</span>
+                <svg x-show="nearMeLoading" style="display:none" class="animate-spin w-6 h-6 text-blue-700" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+                <h3 class="text-lg md:text-xl font-semibold text-on-surface">A Prop meu ara</h3>
+                <p class="text-base md:text-lg text-on-surface-variant mt-1">Farmàcies obertes més properes</p>
+            </div>
+            <span class="material-symbols-outlined text-[24px] text-blue-700 ml-auto md:hidden" aria-hidden="true">chevron_right</span>
+        </button>
+        
+        <span role="status" aria-live="polite" class="sr-only" x-text="nearMeLoading ? 'Cercant la teva ubicació…' : ''"></span>
+
+        
+        <button
+            type="button"
+            @click="servicesOpen = true; $nextTick(() => $refs.serviceSearch?.focus())"
+            class="group md:col-span-2 bg-gradient-to-br from-violet-50 to-violet-100/60 border border-violet-200/60 rounded-2xl p-5 md:p-6 flex items-center justify-between hover:shadow-md hover:border-violet-300 transition-all duration-200 cursor-pointer active:scale-95 text-left w-full min-h-[44px]"
+        >
+            <div class="flex items-center gap-4">
+                <span class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-violet-100 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-violet-700 text-[26px] md:text-[30px]" aria-hidden="true">manage_search</span>
+                </span>
+                <div>
+                    <h3 class="text-lg md:text-xl font-semibold text-on-surface">Filtra per</h3>
+                    <p class="text-base md:text-lg text-on-surface-variant mt-1">Serveis</p>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-violet-700" aria-hidden="true">chevron_right</span>
+        </button>
+    </div>
+
+    
+    <div
+        x-show="obertesOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @keydown.escape.window="closeObertes()"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+        @click.self="closeObertes()"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Obertes"
+        style="display:none"
+    >
+        <div
+            x-trap.inert.noscroll="obertesOpen"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="bg-white rounded-2xl shadow-2xl w-full max-w-sm flex flex-col overflow-hidden"
+        >
+            
+            <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">schedule</span>
+                    <h2 class="text-base font-semibold text-on-surface">Obertes</h2>
+                </div>
+                <button
+                    type="button"
+                    @click="closeObertes()"
+                    class="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+                    aria-label="Tanca"
+                >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            <div class="p-5 flex flex-col gap-4">
+                
+                <a
+                    href="https://www.farmaguia.net/desktop/ca/mapa?open=1"
+                    class="flex items-center justify-center gap-2 bg-secondary text-on-secondary px-5 py-3 rounded-xl font-semibold text-sm hover:opacity-90 active:scale-95 transition-all min-h-[44px]"
+                >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+                    Ara mateix
+                </a>
+
+                
+                <div class="flex items-center gap-3" aria-hidden="true">
+                    <div class="flex-1 border-t border-outline-variant"></div>
+                    <span class="text-xs text-on-surface-variant">o selecciona una franja horària</span>
+                    <div class="flex-1 border-t border-outline-variant"></div>
+                </div>
+
+                
+                <div class="flex gap-3">
+                    <div class="flex-1 flex flex-col gap-1">
+                        <label for="obertes-date" class="text-xs font-medium text-on-surface-variant">Data</label>
+                        <input
+                            type="date"
+                            id="obertes-date"
+                            x-model="obertesDate"
+                            class="w-full text-sm border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent min-h-[44px]"
+                        >
+                    </div>
+                    <div class="flex-1 flex flex-col gap-1">
+                        <label for="obertes-time" class="text-xs font-medium text-on-surface-variant">Hora</label>
+                        <input
+                            type="time"
+                            id="obertes-time"
+                            x-model="obertesTime"
+                            class="w-full text-sm border border-outline-variant rounded-lg px-3 py-2 bg-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent min-h-[44px]"
+                        >
+                    </div>
+                </div>
+
+                
+                <button
+                    type="button"
+                    @click="goObertesScheduled()"
+                    class="flex items-center justify-center gap-2 bg-primary text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-secondary active:scale-95 transition-all min-h-[44px]"
+                >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+                    Per franja horària
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div
+        x-show="servicesOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @keydown.escape.window="closeServices()"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+        @click.self="closeServices()"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Selecciona un servei"
+        style="display:none"
+    >
+        <div
+            x-trap.inert.noscroll="servicesOpen"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden"
+        >
+            
+            <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">manage_search</span>
+                    <h2 class="text-base font-semibold text-on-surface">Selecciona un servei</h2>
+                </div>
+                <button
+                    type="button"
+                    @click="closeServices()"
+                    class="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+                    aria-label="Tanca"
+                >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            
+            <div class="px-4 py-3 border-b border-outline-variant shrink-0">
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="search"
+                        id="services-search-input"
+                        x-model="serviceSearch"
+                        x-ref="serviceSearch"
+                        placeholder="Cerca un servei..."
+                        aria-label="Cerca un servei..."
+                        class="w-full pl-9 pr-3 py-2 text-sm border border-outline-variant rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent min-h-[44px]"
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            
+            <div class="overflow-y-auto flex-1 p-3">
+                                    <div class="grid grid-cols-1 gap-1">
+                                                                        <a
+                            x-show="serviceSearch === '' || 'equitat menstrual'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=29"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">water_drop</span>
+                            <span class="text-sm text-on-surface">Equitat Menstrual</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'mhda'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=30"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">psychology</span>
+                            <span class="text-sm text-on-surface">MHDA</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'programa de cessació tabàquica'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=4"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">smoking_rooms</span>
+                            <span class="text-sm text-on-surface">Programa de cessació tabàquica</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'programa de detecció precoç de càncer de coll uterí pdpccu'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=31"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">female</span>
+                            <span class="text-sm text-on-surface">Programa de detecció precoç de càncer de coll uterí PDPCCU</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'projecte radars'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=24"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">radar</span>
+                            <span class="text-sm text-on-surface">Projecte RADARS</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'prova ràpida de vih'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=6"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">biotech</span>
+                            <span class="text-sm text-on-surface">Prova ràpida de VIH</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'seguiment farmacoterapèutic amb spd'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=1"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">medication</span>
+                            <span class="text-sm text-on-surface">Seguiment farmacoterapèutic amb SPD</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                                                                        <a
+                            x-show="serviceSearch === '' || 'targeta cuidadora'.includes(serviceSearch.toLowerCase())"
+                            href="https://www.farmaguia.net/desktop/ca/mapa?services[]=28"
+                            class="flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-surface-container transition-colors group min-h-[44px]"
+                        >
+                            <span class="material-symbols-outlined text-primary text-[22px] shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true">badge</span>
+                            <span class="text-sm text-on-surface">Targeta cuidadora</span>
+                            <span class="material-symbols-outlined text-outline text-[16px] ml-auto opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">arrow_forward</span>
+                        </a>
+                        
+                        
+                        <p
+                            x-show="filteredCount === 0 && serviceSearch !== ''"
+                            class="text-center text-sm text-on-surface-variant py-8"
+                            style="display:none"
+                        >Cap servei coincideix amb la cerca</p>
+                    </div>
+                            </div>
+        </div>
+    </div>
+</section>
+
+
+<section aria-label="Serveis Especialitzats" class="bg-surface-container px-4 md:px-12 py-8 mt-2">
+    <div class="max-w-[1200px] mx-auto">
+        <div class="flex justify-between items-end mb-5">
+            <div>
+                <h2 class="text-lg font-semibold text-on-background">Serveis Especialitzats</h2>
+                <p class="text-sm text-on-surface-variant mt-0.5">Troba proveïdors d&#039;atenció específica i material mèdic.</p>
+            </div>
+            <a href="https://www.farmaguia.net/desktop/ca/mapa" class="text-primary text-sm font-semibold hover:underline shrink-0">
+                Veure tots els serveis
+            </a>
+        </div>
+
+                <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=29"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">water_drop</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Equitat Menstrual</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=30"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">psychology</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">MHDA</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=4"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">smoking_rooms</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Programa de cessació tabàquica</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=31"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">female</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Programa de detecció precoç de càncer de coll uterí PDPCCU</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=24"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">radar</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Projecte RADARS</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=6"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">biotech</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Prova ràpida de VIH</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=1"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">medication</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Seguiment farmacoterapèutic amb SPD</p>
+            </a>
+                                    <a href="https://www.farmaguia.net/desktop/ca/mapa?services[]=28"
+               class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-center hover:border-primary transition-colors cursor-pointer group min-h-[44px]">
+                <span class="material-symbols-outlined text-primary text-[28px] mb-2 block" aria-hidden="true">badge</span>
+                <p class="text-xs text-on-surface leading-tight line-clamp-2">Targeta cuidadora</p>
+            </a>
+                    </div>
+    </div>
+</section>
+
+
+<section aria-label="Mapa Visual de Farmàcies a Barcelona" class="max-w-[1200px] mx-auto px-4 md:px-12 py-16 flex flex-col md:flex-row gap-8 items-center">
+
+    
+    <div class="w-full md:w-5/12">
+        <h2 class="text-2xl md:text-[32px] font-bold leading-tight tracking-tight text-on-background mb-4">
+            Mapa Visual de Farmàcies a Barcelona
+        </h2>
+        <p class="text-base md:text-lg text-on-surface-variant mb-6">
+            Explora la província amb el nostre mapa interactiu. Troba farmàcies obertes en temps real.
+        </p>
+        <div class="flex gap-4 mb-8">
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-primary"></div>
+                <span class="text-xs font-medium text-on-surface">Oberta</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-duty"></div>
+                <span class="text-xs font-medium text-on-surface">Guàrdia</span>
+            </div>
+        </div>
+        
+    </div>
+
+    
+    <div class="w-full md:w-7/12 h-64 md:h-[380px] bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant relative group">
+        
+        <svg class="w-full h-full opacity-60" viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="700" height="380" fill="#e8f0f5"/>
+            
+            <line x1="0" y1="95"  x2="700" y2="95"  stroke="#fff" stroke-width="18"/>
+            <line x1="0" y1="190" x2="700" y2="190" stroke="#fff" stroke-width="14"/>
+            <line x1="0" y1="285" x2="700" y2="285" stroke="#fff" stroke-width="14"/>
+            <line x1="100" y1="0" x2="100" y2="380" stroke="#fff" stroke-width="12"/>
+            <line x1="250" y1="0" x2="250" y2="380" stroke="#fff" stroke-width="18"/>
+            <line x1="420" y1="0" x2="420" y2="380" stroke="#fff" stroke-width="12"/>
+            <line x1="580" y1="0" x2="580" y2="380" stroke="#fff" stroke-width="14"/>
+            
+            <rect x="110" y="105" width="130" height="75" rx="4" fill="#d9e8f0" opacity=".7"/>
+            <rect x="110" y="200" width="130" height="75" rx="4" fill="#d9e8f0" opacity=".7"/>
+            <rect x="260" y="105" width="150" height="75" rx="4" fill="#d9e8f0" opacity=".7"/>
+            <rect x="260" y="200" width="150" height="75" rx="4" fill="#d9e8f0" opacity=".7"/>
+            <rect x="430" y="105" width="140" height="75" rx="4" fill="#d9e8f0" opacity=".7"/>
+            <rect x="430" y="200" width="140" height="75" rx="4" fill="#d9e8f0" opacity=".7"/>
+            
+            <g transform="translate(175,80)">
+                <circle r="14" fill="#006c49"/>
+                <text x="0" y="5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">+</text>
+            </g>
+            <g transform="translate(335,165)">
+                <circle r="14" fill="#006c49"/>
+                <text x="0" y="5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">+</text>
+            </g>
+            <g transform="translate(500,80)">
+                <circle r="14" fill="#c2410c"/>
+                <text x="0" y="5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">+</text>
+            </g>
+            <g transform="translate(155,255)">
+                <circle r="14" fill="#006c49"/>
+                <text x="0" y="5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">+</text>
+            </g>
+            <g transform="translate(480,260)">
+                <circle r="14" fill="#006c49"/>
+                <text x="0" y="5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">+</text>
+            </g>
+        </svg>
+
+        
+        <div class="absolute inset-0 bg-on-background/10 group-hover:bg-transparent transition-colors duration-300"></div>
+
+        
+        <a href="https://www.farmaguia.net/desktop/ca/mapa"
+           class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface text-on-surface px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-sm font-semibold hover:bg-surface-container active:scale-95 transition-all whitespace-nowrap min-h-[44px]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+            Explorar el Mapa
+        </a>
+    </div>
+</section>
+
+
+<div class="h-20 md:hidden"></div>
+
+    </main>
+
+    
+    <footer class="w-full pt-6 pb-24 md:pb-6 px-4 md:px-12 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant">
+        <div class="flex flex-col gap-2 items-center md:items-start text-center md:text-left w-full md:w-auto">
+            <div class="flex items-center gap-3">
+                <img src="https://www.farmaguia.net/desktop/storage/logo-trimmed.png" alt="Farmaguia" width="1530" height="380" class="h-7 w-auto">
+                <span class="h-6 w-px bg-outline-variant" aria-hidden="true"></span>
+                <img src="https://www.farmaguia.net/desktop/storage/cropped-Logotip-COFB.png" alt="Col·legi de Farmacèutics de Barcelona" width="500" height="105" class="h-6 w-auto">
+            </div>
+            <p class="text-sm text-on-surface-variant">© 2026 Farmaguia. Col·legi de Farmacèutics de Barcelona</p>
+        </div>
+        <hr class="md:hidden w-full border-outline-variant" />
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-on-surface-variant">
+            <a href="https://www.farmaguia.net/desktop/ca/privacitat" class="hover:text-primary transition-colors">Política de privacitat</a>
+            <a href="https://www.farmaguia.net/desktop/ca/cookies" class="hover:text-primary transition-colors">Política de cookies</a>
+            <a href="https://www.farmaguia.net/desktop/ca/accessibilitat" class="hover:text-primary transition-colors">Declaració d&#039;accessibilitat</a>
+<a href="https://www.farmaguia.net/desktop/ca/contacte" class="hover:text-primary transition-colors">Contacte</a>
+        </div>
+    </footer>
+
+    
+        <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-surface border-t border-outline-variant shadow-md rounded-t-xl" aria-label="Navegació principal">
+        <a href="https://www.farmaguia.net/desktop/ca"  aria-current="page"  class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 min-h-[44px]">
+            <span class="material-symbols-outlined text-[22px]"  style="font-variation-settings:'FILL' 1"  aria-hidden="true">home</span>
+            <span class="text-[11px] font-medium mt-0.5">Inici</span>
+        </a>
+        <a href="https://www.farmaguia.net/desktop/ca/preferits"  class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 min-h-[44px]">
+            <span class="material-symbols-outlined text-[22px]"  aria-hidden="true">favorite</span>
+            <span class="text-[11px] font-medium mt-0.5">Les meves farmàcies</span>
+        </a>
+        <a href="https://www.farmaguia.net/desktop/ca/municipis"  class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 min-h-[44px]">
+            <span class="material-symbols-outlined text-[22px]"  aria-hidden="true">location_city</span>
+            <span class="text-[11px] font-medium mt-0.5">Capitals de comarca</span>
+        </a>
+    </nav>
+
+    
+        <script type="text/javascript" src="https://xarxacd.cofb.net/cookie-plugin/dist/ccookie.standalone.min.js?v=1797348423"></script>
+    <script type="text/javascript" src="https://xarxacd.cofb.net/cookie-plugin/domain.config.js?domain=farmaguia.net&lang=ca"></script>
+    
+    
+</body>
+</html>

@@ -1,0 +1,19 @@
+HTTP/2 200 
+set-cookie: PHPSESSID=OMITIDO; path=/; secure
+pragma: no-cache
+x-robots-tag: noindex
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: frame-ancestors 'self';
+x-vbf-cache: MISS
+content-type: application/json; charset=UTF-8
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=0, no-store, private
+x-litespeed-cache-control: no-cache
+content-encoding: gzip
+vary: Accept-Encoding
+date: Tue, 15 Dec 2026 15:28:43 GMT
+server: LiteSpeed
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+

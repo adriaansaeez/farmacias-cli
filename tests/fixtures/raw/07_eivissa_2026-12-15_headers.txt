@@ -1,0 +1,10 @@
+HTTP/2 200 
+cache-control: private
+content-type: text/html; charset=utf-8
+content-encoding: gzip
+vary: Accept-Encoding
+x-aspnet-version: 4.0.30319
+set-cookie: ASP.NET_SessionId=OMITIDO; path=/; HttpOnly; SameSite=Lax
+date: Tue, 15 Dec 2026 15:33:07 GMT
+content-length: 8401
+

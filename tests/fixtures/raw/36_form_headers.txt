@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 15:27:02 GMT
+Server: Apache
+Link: <https://cofpo.org/?p=377>; rel=shortlink
+Vary: Accept-Encoding
+Content-Encoding: gzip
+Content-Length: 21771
+Content-Type: text/html; charset=UTF-8
+
