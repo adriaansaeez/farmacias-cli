@@ -23,7 +23,7 @@ farmacias --help
 | `medicamento NOMBRE [--todos] [--pagina N]` | Busca por nombre comercial o principio activo | CIMA (AEMPS), API REST abierta |
 | `medicamento --nregistro N` / `--cn CN` | Detalle: presentaciones, principios activos, prospecto, ficha técnica, problemas de suministro | CIMA |
 | `provincias` | Las 52 provincias (código INE), la web oficial de guardias y si el CLI lee sus turnos (`lee_turnos`) | Reconocimiento propio |
-| `guardia -p PROVINCIA [-m MUNICIPIO] [--fecha YYYY-MM-DD]` | Farmacias de guardia con dirección, horario (`inicio`/`fin`) y, según la fuente, nombre, teléfono y coordenadas. Donde no se pueden leer, da la web oficial (`cobertura: "enlace_oficial"`, `farmacias: null`) | Ver tabla de cobertura |
+| `guardia -m MUNICIPIO [-p PROVINCIA] [--fecha YYYY-MM-DD]` | Farmacias de guardia con dirección, horario (`inicio`/`fin`) y, según la fuente, nombre, teléfono y coordenadas. Donde no se pueden leer, da la web oficial (`cobertura: "enlace_oficial"`, `farmacias: null`) | Ver tabla de cobertura |
 | `mcp` | Arranca el servidor MCP por stdio con las mismas funciones | – |
 
 ## Cobertura de guardias (17 de 52 provincias)
@@ -39,6 +39,10 @@ farmacias --help
 El resto de provincias, y las consultas fuera de lo que publica cada fuente, devuelven la web oficial del colegio.
 Las peticiones a cada web van a una por segundo como mucho, y lo que cambia poco (CSV anual de Madrid, listas de
 municipios) se guarda en caché en `~/.cache/farmacias` (`FARMACIAS_CACHE_DIR`).
+
+Basta el nombre del municipio (`farmacias guardia -m Marbella`): la provincia sale de la relación de municipios
+del INE a 1/1/2026 (incluida en el paquete, vía [codeforspain](https://github.com/codeforspain/ds-organizacion-administrativa)).
+Si hay varios con ese nombre (Arroyomolinos está en Cáceres y en Madrid), el error lista las candidatas.
 
 ## Servidor MCP
 

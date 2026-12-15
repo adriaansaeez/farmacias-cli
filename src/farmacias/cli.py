@@ -80,10 +80,12 @@ def provincias() -> dict:
 @app.command()
 @command
 def guardia(
-    provincia: str = typer.Option(..., "--provincia", "-p", help="Código INE o nombre de la provincia."),
+    provincia: Optional[str] = typer.Option(None, "--provincia", "-p",
+                                            help="Código INE o nombre. Opcional si pasas --municipio."),
     fecha: Optional[str] = typer.Option(None, help="Día (YYYY-MM-DD). Por defecto, hoy."),
     municipio: Optional[str] = typer.Option(None, "--municipio", "-m",
-                                            help="Municipio (obligatorio en las provincias del motor del CGCOF)."),
+                                            help="Municipio. Basta él solo: la provincia se deduce (si hay varios con ese "
+                                                 "nombre, el error trae las candidatas)."),
 ) -> dict:
     """Farmacias de guardia de una provincia, municipio y día. Si no se pueden leer, da la web oficial."""
     return guardias.guardia(provincia, fecha, municipio)

@@ -15,6 +15,7 @@ import httpx
 
 from ..errors import CLIError, UsageError
 from ..territorio import PROVINCIAS
+from ..territorio import buscar_municipio, provincia_de_municipio
 from ..territorio import provincia as buscar_provincia
 from . import asturias, castellon, cgcof, cofcam, madrid
 from .comun import MADRID, SinCobertura, hoy
@@ -34,9 +35,18 @@ def adaptador_de(codigo: str) -> str | None:
     return m.__name__.rsplit(".", 1)[-1] if m else None
 
 
-def guardia(provincia: str, fecha: str | None = None, municipio: str | None = None, *,
+def guardia(provincia: str | None = None, fecha: str | None = None, municipio: str | None = None, *,
             transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
-    p = buscar_provincia(provincia)
+    municipio = (municipio or "").strip() or None
+    municipio_ine = None
+    if provincia:
+        p = buscar_provincia(provincia)
+        candidatos = [m for m in buscar_municipio(municipio) if m["provincia"] == p["codigo"]] if municipio else []
+        municipio_ine = candidatos[0] if candidatos else None
+    elif municipio:
+        p, municipio_ine = provincia_de_municipio(municipio)
+    else:
+        raise UsageError("Indica el municipio (--municipio), la provincia (--provincia) o los dos.")
     if fecha:
         try:
             dia = dt.date.fromisoformat(fecha)
@@ -44,10 +54,10 @@ def guardia(provincia: str, fecha: str | None = None, municipio: str | None = No
             raise UsageError("La fecha va en formato YYYY-MM-DD.") from e
     else:
         dia = hoy()
-    municipio = (municipio or "").strip() or None
     base: dict[str, Any] = {
         "provincia": {"codigo": p["codigo"], "nombre": p["nombre"], "comunidad": p["comunidad"]},
         "municipio": municipio,
+        "municipio_ine": {"codigo": municipio_ine["codigo"], "nombre": municipio_ine["nombre"]} if municipio_ine else None,
         "fecha": dia.isoformat(),
         "guardias_url": p["guardias_url"],
     }

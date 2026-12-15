@@ -11,9 +11,12 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import unicodedata
+from importlib import resources
 
-from .errors import NotFound
+from .errors import NotFound, UsageError
 
 PROVINCIAS: list[dict[str, str]] = [
     {"codigo": "01", "nombre": "Araba/Álava", "comunidad": "País Vasco", "familia": "colegio",
@@ -146,3 +149,51 @@ def provincia(texto: str) -> dict[str, str]:
             return candidatas[0]
     raise NotFound(f"No conozco la provincia {texto!r}.",
                    hint="Usa el código INE de dos cifras o el nombre; `farmacias provincias` las lista todas.")
+
+
+# --- Municipios (relación del INE a 1 de enero de 2026, vía codeforspain/ds-organizacion-administrativa) ---
+
+_MUNICIPIOS: list[dict[str, str]] | None = None
+
+
+def municipios() -> list[dict[str, str]]:
+    global _MUNICIPIOS
+    if _MUNICIPIOS is None:
+        texto = resources.files("farmacias").joinpath("data/municipios.csv").read_text(encoding="utf-8")
+        _MUNICIPIOS = list(csv.DictReader(io.StringIO(texto)))
+    return _MUNICIPIOS
+
+
+def _nombres(nombre: str) -> set[str]:
+    """Todas las formas de un nombre del INE: 'Alicante/Alacant' → ambas; 'Rozas de Madrid, Las' → 'las rozas…'."""
+    from .guardias.comun import norm
+    return {norm(n) for n in nombre.split("/")} | {norm(nombre)}
+
+
+def buscar_municipio(texto: str) -> list[dict[str, str]]:
+    """Municipios que se llaman exactamente así (sin tildes ni mayúsculas). Puede haber varios en distintas provincias."""
+    from .guardias.comun import norm
+    q = norm(texto)
+    return [m for m in municipios() if q and q in _nombres(m["nombre"])]
+
+
+def provincia_de_municipio(texto: str) -> tuple[dict[str, str], dict[str, str]]:
+    """(provincia, municipio) a partir solo del nombre del municipio."""
+    from .guardias.comun import norm
+    encontrados = buscar_municipio(texto)
+    provincias = {m["provincia"] for m in encontrados}
+    if len(provincias) == 1:
+        m = encontrados[0]
+        return provincia(m["provincia"]), m
+    if encontrados:
+        raise UsageError(f"Hay un municipio llamado {texto!r} en varias provincias.",
+                         hint="Añade la provincia con --provincia.",
+                         details={"candidatas": [{"municipio": m["nombre"], "provincia": provincia(m["provincia"])["nombre"]}
+                                                 for m in encontrados]})
+    q = norm(texto)
+    parecidos = [m for m in municipios() if q and any(q in n for n in _nombres(m["nombre"]))][:20]
+    raise NotFound(f"No conozco el municipio {texto!r}.",
+                   hint="Revisa cómo se escribe o añade la provincia con --provincia (sirve también para barrios "
+                        "y pedanías que no son municipio).",
+                   details={"parecidos": [{"municipio": m["nombre"], "provincia": provincia(m["provincia"])["nombre"]}
+                                          for m in parecidos]} if parecidos else None)

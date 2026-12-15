@@ -14,7 +14,7 @@ medicamento. Usa solo el CLI (o las herramientas MCP equivalentes). Todo lo que 
    incluir el turno de la noche anterior). Si la consulta es de hoy, `abierta_ahora` lo dice directamente (null si
    la fuente no da horas, como en las guardias localizadas). Sin `--fecha`, de madrugada se incluyen también las
    guardias de ayer que siguen abiertas. Si `nombre` o `telefono` son null, la fuente no los publica: no los
-   inventes. Si la provincia pide municipio, el error trae `details.poblaciones` o `details.candidatas`: pregunta
+   inventes. Si un municipio se llama igual en varias provincias, el error trae `details.candidatas`: pregunta cuál. Si la provincia pide municipio, el error trae `details.poblaciones` o `details.candidatas`: pregunta
    a la persona cuál es el suyo.
 4. Muestra siempre el `aviso` que acompaña a cada respuesta cuando sea relevante.
 5. No pidas ni guardes datos de salud de la persona. La herramienta no los necesita.
@@ -25,6 +25,7 @@ medicamento. Usa solo el CLI (o las herramientas MCP equivalentes). Todo lo que 
 farmacias medicamento ibuprofeno            # buscar (→ resultados[].nregistro)
 farmacias medicamento --nregistro 80298     # detalle, prospecto y suministro
 farmacias medicamento --cn 680418           # por el código nacional de la caja
+farmacias guardia -m Marbella                 # basta el municipio: la provincia se deduce (INE)
 farmacias guardia -p "Málaga" -m Marbella --fecha 2026-12-24
 farmacias guardia -p toledo -m Toledo         # → farmacias[] con nombre, telefono, horario.inicio/fin
 farmacias provincias
