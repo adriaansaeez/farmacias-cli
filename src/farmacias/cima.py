@@ -113,19 +113,26 @@ def detalle(*, nregistro: str | None = None, cn: str | None = None,
         ]
         if m.get("psum"):
             out["suministro"] = []
+            fallidos: list[dict[str, str]] = []
             for p in m.get("presentaciones") or []:
                 if not p.get("psum") or not p.get("cn"):
                     continue
                 try:
                     ps = get_json(c, f"{BASE_URL}/psuministro/{p['cn']}", fuente=FUENTE) or {}
-                except CLIError:
-                    continue  # el detalle del problema es un extra: si falla, seguimos con el resto
+                except CLIError as e:
+                    # El detalle es un extra: seguimos con el resto, pero sin callarlo.
+                    fallidos.append({"cn": p["cn"], "error": e.message})
+                    continue
                 for s in ps.get("resultados") or []:
                     out["suministro"].append({
                         "cn": s.get("cn"), "nombre": s.get("nombre"), "activo": s.get("activo"),
                         "observaciones": (s.get("observ") or "").strip() or None,
                         "inicio": _fecha(s.get("fini")), "fin_previsto": _fecha(s.get("ffin")),
                     })
+            if fallidos:
+                out["suministro_incompleto"] = fallidos
+                out["aviso_suministro"] = ("Hay problemas de suministro, pero no he podido leer el detalle de "
+                                           "algunas presentaciones (ver suministro_incompleto). Consulta CIMA.")
     out["fuente"] = FUENTE
     out["aviso"] = AVISO
     return out
