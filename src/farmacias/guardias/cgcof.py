@@ -1,6 +1,6 @@
 """Motor de guardias del Consejo General (farmaciasguardia.farmaceuticos.com/web_guardias).
 
-Lo usan Ávila, Badajoz, Burgos, La Rioja, Málaga, Salamanca, Zaragoza, Ceuta y Melilla. Peticiones
+Lo usan Badajoz, Burgos, La Rioja, Málaga, Salamanca, Zaragoza, Ceuta y Melilla. Peticiones
 documentadas en tests/fixtures/raw/cgcof_NOTAS.md. No publica ni el nombre ni el teléfono de la farmacia.
 """
 
@@ -15,18 +15,18 @@ from bs4 import BeautifulSoup
 
 from ..errors import UsageError
 from ..http import cached_bytes, client, get_bytes
-from .comun import farmacia, hhmm, norm, sin_repetidas, tramo
+from .comun import SinCobertura, farmacia, hhmm, norm, sin_repetidas, tramo
 
 BASE = "https://farmaciasguardia.farmaceuticos.com/web_guardias"
 FUENTE = "Consejo General de Colegios Oficiales de Farmacéuticos (web_guardias)"
-PROVINCIAS = {"05", "06", "09", "26", "29", "37", "50", "51", "52"}
+PROVINCIAS = {"06", "09", "26", "29", "37", "50", "51", "52"}
 # Ceuta y Melilla son una sola población: no hace falta pedir municipio.
 _UNICA = {"51", "52"}
 
 
 def opciones(html: bytes) -> dict[str, list[tuple[str, str]]]:
     """Las listas de zonas y poblaciones del formulario: {"vzona": [(codigo, nombre)], "vpoblacion": [...]}."""
-    soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(html.decode("utf-8", errors="replace"), "html.parser")
     out: dict[str, list[tuple[str, str]]] = {}
     for nombre in ("vzona", "vpoblacion"):
         sel = soup.find("select", attrs={"name": nombre})
@@ -101,6 +101,8 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         param, codigo, nombre = elegir(opciones(form), municipio)
         html = get_bytes(c, f"{BASE}/GuardiasNew.asp", fuente=FUENTE, params={
             "date": f"{dia.day}/{dia.month}/{dia.year}", param: codigo, "vmenu": 1, "provincia": cod})
+    if b"Datos no disponibles" in html:
+        raise SinCobertura("El buscador del Consejo General responde «Datos no disponibles» para esta consulta.")
     return {
         "farmacias": parsear(html, dia),
         "municipio_fuente": nombre,

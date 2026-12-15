@@ -12,6 +12,7 @@ dependencies = [
     "typer>=0.15",
     "mcp>=2.3,<3",
     "beautifulsoup4>=4.12",
+    "pypdf>=5",
 ]
 
 [project.scripts]
