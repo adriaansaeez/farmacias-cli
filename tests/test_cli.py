@@ -40,7 +40,8 @@ def test_errores_van_a_stderr_con_codigo():
 
 
 def test_guardia_solo_municipio_cli():
-    r = runner.invoke(app, ["guardia", "-m", "Alicante", "--fecha", "2026-12-24"])
+    # Barcelona no tiene adaptador: el test no sale a la red.
+    r = runner.invoke(app, ["guardia", "-m", "Sabadell", "--fecha", "2026-12-24"])
     assert r.exit_code == 0, r.stderr
     out = json.loads(r.stdout)
-    assert out["provincia"]["codigo"] == "03" and out["municipio_ine"]["codigo"] == "03014"
+    assert out["provincia"]["codigo"] == "08" and out["municipio_ine"]["codigo"] == "08187"
