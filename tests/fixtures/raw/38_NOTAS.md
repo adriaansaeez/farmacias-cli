@@ -12,3 +12,7 @@ Un PDF por zona y mes, con texto que se extrae bien.
 - Otras fechas: sí, por año y mes en la ruta (solo se ha probado diciembre de 2026). El PDF del mes cubre hoy y mañana.
 - `wp-json/mpf/v1/farmacias?servicio=guardia` devuelve `[]`.
 - La zona agrupa municipios por el nombre («ARICO y FASNIA»); La Cuesta, Taco y Valle Guerra son zonas sin municipio propio.
+
+Otros PDF guardados para las pruebas: `38_la_cuesta_2026-12.pdf`, `38_el_paso_2026-12.pdf` y
+`38_la_orotava_los_realejos_2026-12.pdf`. Leyendo los 32, 29 zonas dan los 31 días, La Frontera 30, Agulo-Hermigua 13 y
+Santa Cruz de Tenerife ninguno, porque su PDF tiene otro formato.
