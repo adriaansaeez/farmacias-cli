@@ -7,7 +7,7 @@ from typing import Any, Callable, Optional
 
 import typer
 
-from . import __version__, cima, guardias, territorio
+from . import __version__, cima, guardias
 from .errors import CLIError, UsageError
 from .output import emit, emit_error
 
@@ -73,8 +73,8 @@ def medicamento(
 @app.command()
 @command
 def provincias() -> dict:
-    """Las 52 provincias con su código INE y la web oficial de guardias de su colegio."""
-    return {"provincias": territorio.PROVINCIAS}
+    """Las 52 provincias con su código INE, la web oficial de guardias y si el CLI lee sus turnos."""
+    return guardias.provincias()
 
 
 @app.command()
@@ -82,9 +82,10 @@ def provincias() -> dict:
 def guardia(
     provincia: str = typer.Option(..., "--provincia", "-p", help="Código INE o nombre de la provincia."),
     fecha: Optional[str] = typer.Option(None, help="Día (YYYY-MM-DD). Por defecto, hoy."),
-    municipio: Optional[str] = typer.Option(None, help="Municipio (aún no filtra; se devuelve tal cual)."),
+    municipio: Optional[str] = typer.Option(None, "--municipio", "-m",
+                                            help="Municipio (obligatorio en las provincias del motor del CGCOF)."),
 ) -> dict:
-    """Farmacias de guardia de una provincia y día. Hoy solo devuelve la web oficial (ver `aviso`)."""
+    """Farmacias de guardia de una provincia, municipio y día. Si no se pueden leer, da la web oficial."""
     return guardias.guardia(provincia, fecha, municipio)
 
 

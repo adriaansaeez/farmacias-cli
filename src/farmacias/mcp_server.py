@@ -7,7 +7,7 @@ from typing import Any, Callable
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import __version__, cima, guardias, territorio
+from . import __version__, cima, guardias
 from .errors import CLIError
 
 server = MCPServer(
@@ -46,7 +46,7 @@ def medicamento_detalle(nregistro: str | None = None, cn: str | None = None) -> 
 @server.tool(annotations=_LECTURA)
 def provincias() -> dict[str, Any]:
     """Las 52 provincias de España con su código INE y la web oficial de farmacias de guardia."""
-    return {"provincias": territorio.PROVINCIAS}
+    return guardias.provincias()
 
 
 @server.tool(annotations=_LECTURA)

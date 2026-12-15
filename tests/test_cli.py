@@ -22,7 +22,7 @@ def test_provincia_por_nombre_o_codigo():
 
 
 def test_guardia_no_finge_resultados():
-    r = runner.invoke(app, ["guardia", "-p", "malaga", "--fecha", "2026-12-24"])
+    r = runner.invoke(app, ["guardia", "-p", "alicante", "--fecha", "2026-12-24"])
     assert r.exit_code == 0
     out = json.loads(r.stdout)
     assert out["farmacias"] is None and out["cobertura"] == "enlace_oficial"

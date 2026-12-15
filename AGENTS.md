@@ -10,8 +10,12 @@ medicamento. Usa solo el CLI (o las herramientas MCP equivalentes). Todo lo que 
    farmacéutico o al médico. Si la persona describe una urgencia, dile que llame al **112**.
 2. **No inventes farmacias de guardia.** Si `guardia` devuelve `"cobertura": "enlace_oficial"` y `"farmacias": null`,
    NO sabes cuál está de guardia: dale `guardias_url` y explícale que es la web oficial de su colegio.
-3. Muestra siempre el `aviso` que acompaña a cada respuesta cuando sea relevante.
-4. No pidas ni guardes datos de salud de la persona. La herramienta no los necesita.
+3. **Mira el horario.** `horario.inicio` y `horario.fin` dicen cuándo está de guardia cada una (la lista puede
+   incluir el turno de la noche anterior). Si `nombre` o `telefono` son null, la fuente no los publica: no los
+   inventes. Si la provincia pide municipio, el error trae `details.poblaciones` o `details.candidatas`: pregunta
+   a la persona cuál es el suyo.
+4. Muestra siempre el `aviso` que acompaña a cada respuesta cuando sea relevante.
+5. No pidas ni guardes datos de salud de la persona. La herramienta no los necesita.
 
 ## Recetas
 
@@ -19,7 +23,8 @@ medicamento. Usa solo el CLI (o las herramientas MCP equivalentes). Todo lo que 
 farmacias medicamento ibuprofeno            # buscar (→ resultados[].nregistro)
 farmacias medicamento --nregistro 80298     # detalle, prospecto y suministro
 farmacias medicamento --cn 680418           # por el código nacional de la caja
-farmacias guardia -p "Málaga" --fecha 2026-12-24
+farmacias guardia -p "Málaga" -m Marbella --fecha 2026-12-24
+farmacias guardia -p toledo -m Toledo         # → farmacias[] con nombre, telefono, horario.inicio/fin
 farmacias provincias
 ```
 

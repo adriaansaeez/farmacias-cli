@@ -1,0 +1,191 @@
+"""Adaptadores de guardias contra respuestas reales capturadas el 15/12/2026 (tests/fixtures/raw)."""
+
+import datetime as dt
+from pathlib import Path
+
+import httpx
+import pytest
+
+from farmacias import guardias
+from farmacias.errors import UpstreamError, UsageError
+from farmacias.guardias import asturias, castellon, cgcof, comun, madrid
+
+RAW = Path(__file__).parent / "fixtures" / "raw"
+DIA = dt.date(2026, 12, 15)
+
+
+def raw(nombre: str) -> bytes:
+    return (RAW / nombre).read_bytes()
+
+
+def transporte(rutas: dict[str, bytes]):
+    """Responde según la primera clave contenida en la URL; guarda las peticiones."""
+    llamadas = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        llamadas.append(req)
+        for clave, cuerpo in rutas.items():
+            if clave in str(req.url):
+                return httpx.Response(200, content=cuerpo)
+        return httpx.Response(404)
+    return httpx.MockTransport(handler), llamadas
+
+
+@pytest.fixture
+def hoy_es_15(monkeypatch):
+    for mod in (comun, castellon, asturias, madrid, guardias):
+        monkeypatch.setattr(mod, "hoy", lambda: DIA, raising=False)
+
+
+# --- CGCOF -------------------------------------------------------------------------------------------
+
+def test_cgcof_marbella():
+    t, llamadas = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"),
+                              "GuardiasNew.asp": raw("cgcof_29_resultado_marbella.html")})
+    r = guardias.guardia("malaga", "2026-12-15", "Marbella", transport=t)
+    assert r["cobertura"] == "turnos" and r["adaptador"] == "cgcof"
+    assert r["municipio_fuente"] == "MARBELLA"
+    assert r["total"] == 6  # 7 enlaces en la web, uno repetido
+    f = r["farmacias"][0]
+    assert f["direccion"] == "PZ. PUENTE DE MALAGA" and f["nombre"] is None and f["telefono"] is None
+    assert f["horario"] == {"texto": "De 9:30 a 22:00", "inicio": "2026-12-15T09:30", "fin": "2026-12-15T22:00"}
+    assert r["farmacias"][-1]["horario"]["fin"] == "2026-12-16T09:30"
+    q = llamadas[-1].url.params
+    assert q["date"] == "15/12/2026" and q["vpoblacion"] == "29009092" and q["provincia"] == "29"
+
+
+def test_cgcof_malaga_capital_por_zona():
+    t, llamadas = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"),
+                              "GuardiasNew.asp": raw("cgcof_29_resultado_malaga_capital.html")})
+    r = guardias.guardia("29", "2026-12-15", "Málaga", transport=t)
+    assert llamadas[-1].url.params["vzona"] == "29000001"
+    assert r["total"] > 50 and all(f["id_fuente"] for f in r["farmacias"])
+
+
+def test_cgcof_pide_municipio_y_sugiere():
+    t, _ = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html")})
+    with pytest.raises(UsageError) as e:
+        guardias.guardia("malaga", "2026-12-15", transport=t)
+    assert "MARBELLA" in e.value.details["poblaciones"]
+    with pytest.raises(UsageError) as e:
+        guardias.guardia("malaga", "2026-12-15", "bailen", transport=t)
+    assert "SECTOR BAILEN-MARMOLES" in e.value.details["candidatas"]
+
+
+def test_cgcof_mismo_motor_en_zaragoza_y_la_rioja():
+    for cod in ("50", "26"):
+        ops = cgcof.opciones(raw(f"cgcof_{cod}_form.html"))
+        assert ops["vpoblacion"] or ops["vzona"]
+
+
+def test_cgcof_formulario_en_cache():
+    t, llamadas = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"),
+                              "GuardiasNew.asp": raw("cgcof_29_resultado_marbella.html")})
+    guardias.guardia("malaga", "2026-12-15", "Marbella", transport=t)
+    guardias.guardia("malaga", "2026-12-16", "Marbella", transport=t)
+    assert sum("Provincia_pNew" in str(r.url) for r in llamadas) == 1
+
+
+# --- COFCAM ------------------------------------------------------------------------------------------
+
+def test_cofcam_toledo():
+    t, llamadas = transporte({"api.php": raw("cofcam_toledo_2026-12-15.json")})
+    r = guardias.guardia("toledo", "2026-12-15", "Toledo", transport=t)
+    assert r["adaptador"] == "cofcam" and r["total"] == 7
+    q = llamadas[0].url.params
+    assert q["action"] == "list" and q["fecha"] == "2026-12-15" and q["provincia"] == "Toledo"
+    noche = [f for f in r["farmacias"] if f["horario"]["inicio"] == "2026-12-14T21:30"]
+    assert noche and noche[0]["horario"]["fin"] == "2026-12-15T09:30"
+    f = r["farmacias"][-1]
+    assert f["nombre"] and f["telefono"] and f["lat"] and f["lon"]
+
+
+def test_cofcam_tambien_ciudad_real_y_guadalajara():
+    assert guardias.adaptador_de("13") == "cofcam" and guardias.adaptador_de("19") == "cofcam"
+
+
+# --- Madrid ------------------------------------------------------------------------------------------
+
+def test_madrid_capital(hoy_es_15):
+    t, _ = transporte({"datos.madrid.es": raw("madrid_guardias.csv")})
+    r = guardias.guardia("madrid", "2026-12-15", transport=t)
+    assert r["adaptador"] == "madrid" and r["total"] == 63
+    assert r["fuente"]["licencia"] == "CC BY 4.0"
+    assert any("Solo Madrid capital" in a for a in r["avisos"])
+    f24 = [f for f in r["farmacias"] if "24 HORAS" in f["horario"]["texto"]][0]
+    assert f24["horario"]["inicio"] == "2026-12-15T09:30" and f24["horario"]["fin"] == "2026-12-16T09:30"
+    assert f24["nombre"] is None and f24["telefono"]
+
+
+def test_madrid_otro_municipio_da_enlace(hoy_es_15):
+    t, llamadas = transporte({})
+    r = guardias.guardia("madrid", "2026-12-15", "Alcalá de Henares", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None and not llamadas
+    assert "Madrid capital" in r["aviso"]
+
+
+# --- Castellón ---------------------------------------------------------------------------------------
+
+def test_castellon_hoy(hoy_es_15):
+    t, _ = transporte({"dipcas.opendatasoft.com": raw("castellon_guardias.csv")})
+    r = guardias.guardia("castellon", None, "Benicasim", transport=t)
+    assert r["adaptador"] == "castellon" and r["total"] >= 1
+    f = r["farmacias"][0]
+    assert f["nombre"] == "FARMACIA MARTI BENICASIM, C.B." and f["lat"] == pytest.approx(40.0533142)
+    assert f["horario"]["inicio"] == "2026-12-15T09:00" and f["horario"]["fin"] == "2026-12-16T09:00"
+
+
+def test_castellon_otra_fecha_da_enlace(hoy_es_15):
+    r = guardias.guardia("castellon", "2026-12-24")
+    assert r["cobertura"] == "enlace_oficial" and "hoy" in r["aviso"]
+
+
+# --- Asturias ----------------------------------------------------------------------------------------
+
+def test_asturias_oviedo(hoy_es_15):
+    t, llamadas = transporte({"farmasturias.org": raw("asturias_form.html")})
+    r = guardias.guardia("asturias", None, "Oviedo", transport=t)
+    assert llamadas[0].method == "GET" and r["total"] >= 3
+    assert {f["municipio"] for f in r["farmacias"]} == {"OVIEDO"}
+    f = next(f for f in r["farmacias"] if f["nombre"] == "BERAMENDI MARTURET, LUCIA")
+    assert f["telefono"] == "985204199"
+    assert f["direccion"] == "C/ SACRAMENTO 17" and f["codigo_postal"] == "33008" and f["id_fuente"] == "243"
+    assert f["horario"]["inicio"] == "2026-12-14T22:00" and f["horario"]["fin"] == "2026-12-15T09:30"
+
+
+def test_asturias_toda_la_region_y_otra_fecha_por_post(hoy_es_15):
+    t, llamadas = transporte({"farmasturias.org": raw("asturias_form.html")})
+    r = guardias.guardia("33", "2026-12-16", transport=t)
+    assert llamadas[0].method == "POST" and b"Fecha=16%2F12%2F2026" in llamadas[0].content
+    assert len({f["municipio"] for f in r["farmacias"]}) > 20
+
+
+# --- Comunes -----------------------------------------------------------------------------------------
+
+def test_sin_adaptador_da_enlace():
+    r = guardias.guardia("alicante", "2026-12-15")
+    assert r["cobertura"] == "enlace_oficial" and r["adaptador"] is None and r["farmacias"] is None
+
+
+def test_fallo_de_la_fuente_es_upstream():
+    t = httpx.MockTransport(lambda req: httpx.Response(503))
+    with pytest.raises(UpstreamError):
+        guardias.guardia("toledo", "2026-12-15", transport=t)
+
+
+def test_resumen_de_provincias():
+    p = guardias.provincias()
+    assert p["total"] == 52 and p["con_turnos"] == 17
+
+
+@pytest.mark.parametrize("texto,esperado", [
+    ("De 9,30 horas a 10 de la noche", ["09:30", "10:00"]),
+    ("SERVICIO DIURNO (09:30-23:00 H)", ["09:30", "23:00"]),
+    ("De 9 mañana a 23:30h.", ["09:00", "23:30"]),
+])
+def test_hhmm(texto, esperado):
+    assert comun.hhmm(texto) == esperado
+
+
+def test_norm_articulos():
+    assert comun.norm("ACEBRON, EL") == comun.norm("El Acebrón")

@@ -2,8 +2,10 @@
 
 `familia` dice qué tipo de portal es, y por tanto qué adaptador podrá leerlo:
   cgcof           motor del Consejo General (farmaciasguardia.farmaceuticos.com)
-  cofcam          motor común de Castilla-La Mancha
-  datos_abiertos  hay datos abiertos oficiales (al menos para parte del territorio)
+  cofcam          API común de los colegios de Castilla-La Mancha
+  madrid          datos abiertos del Ayuntamiento de Madrid (solo la capital)
+  castellon       datos abiertos de la Diputación de Castellón (solo hoy)
+  asturias        buscador del colegio de Asturias
   colegio         portal propio del colegio provincial
 """
 
@@ -36,9 +38,9 @@ PROVINCIAS: list[dict[str, str]] = [
      "guardias_url": "https://farmacias.cofcaceres.es/"},
     {"codigo": "11", "nombre": "Cádiz", "comunidad": "Andalucía", "familia": "colegio",
      "guardias_url": "https://www.cofcadiz.es/farmacias-de-guardia/"},
-    {"codigo": "12", "nombre": "Castellón/Castelló", "comunidad": "Comunitat Valenciana", "familia": "datos_abiertos",
+    {"codigo": "12", "nombre": "Castellón/Castelló", "comunidad": "Comunitat Valenciana", "familia": "castellon",
      "guardias_url": "https://www.cofcastellon.org/farmaciasGuardia.jsp"},
-    {"codigo": "13", "nombre": "Ciudad Real", "comunidad": "Castilla-La Mancha", "familia": "colegio",
+    {"codigo": "13", "nombre": "Ciudad Real", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://www.cofciudadreal.com/buscador-farmacias-de-guardia/"},
     {"codigo": "14", "nombre": "Córdoba", "comunidad": "Andalucía", "familia": "colegio",
      "guardias_url": "https://www.cofco.org/"},
@@ -50,7 +52,7 @@ PROVINCIAS: list[dict[str, str]] = [
      "guardias_url": "https://www.cofgi.org/farmacies/farmacies-de-guardia"},
     {"codigo": "18", "nombre": "Granada", "comunidad": "Andalucía", "familia": "colegio",
      "guardias_url": "https://www.cofgranada.com/Paginas/Farmacias_Guardia.asp"},
-    {"codigo": "19", "nombre": "Guadalajara", "comunidad": "Castilla-La Mancha", "familia": "colegio",
+    {"codigo": "19", "nombre": "Guadalajara", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://www.cofguadalajara.es/cofgu/cms/repositorios/RepositorioFicha.asp?IdMenu=156&IdRepositorio=36"},
     {"codigo": "20", "nombre": "Gipuzkoa", "comunidad": "País Vasco", "familia": "colegio",
      "guardias_url": "https://www.cofgipuzkoa.eus/ciudadano/farmacias-gipuzkoa/farmacias-de-guardia-2/"},
@@ -68,7 +70,7 @@ PROVINCIAS: list[dict[str, str]] = [
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=26"},
     {"codigo": "27", "nombre": "Lugo", "comunidad": "Galicia", "familia": "colegio",
      "guardias_url": "https://www.coflugo.org/farmacia-guardia"},
-    {"codigo": "28", "nombre": "Madrid", "comunidad": "Comunidad de Madrid", "familia": "datos_abiertos",
+    {"codigo": "28", "nombre": "Madrid", "comunidad": "Comunidad de Madrid", "familia": "madrid",
      "guardias_url": "https://www.cofm.es/es/buscador-de-farmacias/"},
     {"codigo": "29", "nombre": "Málaga", "comunidad": "Andalucía", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=29"},
@@ -78,7 +80,7 @@ PROVINCIAS: list[dict[str, str]] = [
      "guardias_url": "https://administracionelectronica.navarra.es/FarmaciasGuardia/"},
     {"codigo": "32", "nombre": "Ourense", "comunidad": "Galicia", "familia": "colegio",
      "guardias_url": "https://www.cofourense.es/buscador-de-farmacias-de-guardia/"},
-    {"codigo": "33", "nombre": "Asturias", "comunidad": "Principado de Asturias", "familia": "colegio",
+    {"codigo": "33", "nombre": "Asturias", "comunidad": "Principado de Asturias", "familia": "asturias",
      "guardias_url": "https://www.farmasturias.org/GESCOF/cms/Guardias/FarmaciaBuscar.asp?IdMenu=355"},
     {"codigo": "34", "nombre": "Palencia", "comunidad": "Castilla y León", "familia": "colegio",
      "guardias_url": "https://www.cofpalencia.org/PUBLICO/CALENDARIOS%20DE%20GUARDIA/menu_calendarios_guardia.htm"},

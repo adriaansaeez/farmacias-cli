@@ -1,0 +1,85 @@
+"""Farmacias de guardia: elige el adaptador de cada provincia y, si no hay, da la web oficial.
+
+Cada adaptador lee una familia de portales (ver docs/reconocimiento-fuentes.md). Si no hay adaptador, o la
+consulta queda fuera de lo que su fuente publica, la respuesta lo dice con `cobertura: "enlace_oficial"` y
+`farmacias: null`, para que un agente nunca confunda "no lo sé" con "no hay ninguna de guardia".
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from types import ModuleType
+from typing import Any
+
+import httpx
+
+from ..errors import UsageError
+from ..territorio import PROVINCIAS
+from ..territorio import provincia as buscar_provincia
+from . import asturias, castellon, cgcof, cofcam, madrid
+from .comun import SinCobertura, hoy
+
+ADAPTADORES: list[ModuleType] = [cgcof, cofcam, madrid, castellon, asturias]
+POR_PROVINCIA: dict[str, ModuleType] = {cod: m for m in ADAPTADORES for cod in m.PROVINCIAS}
+
+AVISO_GENERAL = ("Los turnos pueden cambiar a última hora: si es importante, llama antes a la farmacia o consulta "
+                 "guardias_url. En una urgencia sanitaria, llama al 112.")
+
+
+def adaptador_de(codigo: str) -> str | None:
+    m = POR_PROVINCIA.get(codigo)
+    return m.__name__.rsplit(".", 1)[-1] if m else None
+
+
+def guardia(provincia: str, fecha: str | None = None, municipio: str | None = None, *,
+            transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
+    p = buscar_provincia(provincia)
+    if fecha:
+        try:
+            dia = dt.date.fromisoformat(fecha)
+        except ValueError as e:
+            raise UsageError("La fecha va en formato YYYY-MM-DD.") from e
+    else:
+        dia = hoy()
+    municipio = (municipio or "").strip() or None
+    base: dict[str, Any] = {
+        "provincia": {"codigo": p["codigo"], "nombre": p["nombre"], "comunidad": p["comunidad"]},
+        "municipio": municipio,
+        "fecha": dia.isoformat(),
+        "guardias_url": p["guardias_url"],
+    }
+    modulo = POR_PROVINCIA.get(p["codigo"])
+    motivo = "Todavía no leo los turnos de esta provincia."
+    if modulo is not None:
+        try:
+            r = modulo.consultar(p, dia, municipio, transport=transport)
+        except SinCobertura as e:
+            motivo = e.motivo
+        else:
+            farmacias = r["farmacias"]
+            avisos = list(r.get("avisos") or [])
+            if not farmacias:
+                avisos.insert(0, "La fuente oficial no lista ninguna farmacia de guardia para esta consulta. "
+                                 "Comprueba el municipio y la fecha, o consulta guardias_url.")
+            return base | {
+                "cobertura": "turnos",
+                "adaptador": adaptador_de(p["codigo"]),
+                "municipio_fuente": r.get("municipio_fuente"),
+                "total": len(farmacias),
+                "farmacias": farmacias,
+                "fuente": r["fuente"],
+                "avisos": avisos,
+                "aviso": AVISO_GENERAL,
+            }
+    return base | {
+        "cobertura": "enlace_oficial",
+        "adaptador": None,
+        "farmacias": None,
+        "aviso": (f"{motivo} Consulta la web oficial de guardias_url. farmacias es null porque no se ha "
+                  "consultado, no porque no haya ninguna de guardia. En una urgencia sanitaria, llama al 112."),
+    }
+
+
+def provincias() -> dict[str, Any]:
+    lista = [p | {"lee_turnos": p["codigo"] in POR_PROVINCIA} for p in PROVINCIAS]
+    return {"total": len(lista), "con_turnos": sum(p["lee_turnos"] for p in lista), "provincias": lista}

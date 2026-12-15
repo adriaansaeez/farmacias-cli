@@ -16,3 +16,14 @@ def test_cima_buscar_y_detalle():
     nreg = out["resultados"][0]["nregistro"]
     det = cima.detalle(nregistro=nreg)
     assert det["nregistro"] == nreg and det["presentaciones"]
+
+
+@pytest.mark.parametrize("provincia,municipio", [
+    ("malaga", "Marbella"), ("zaragoza", "Zaragoza"), ("toledo", "Toledo"), ("madrid", None),
+    ("castellon", None), ("asturias", "Oviedo"),
+])
+def test_guardias_reales(provincia, municipio):
+    from farmacias import guardias
+    r = guardias.guardia(provincia, None, municipio)
+    assert r["cobertura"] == "turnos", r
+    assert r["farmacias"], r
