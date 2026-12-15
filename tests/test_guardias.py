@@ -285,3 +285,75 @@ def test_municipio_desconocido_sugiere():
 def test_sin_municipio_ni_provincia():
     with pytest.raises(UsageError):
         guardias.guardia(None, "2026-12-15", None)
+
+
+# --- Una web que no sabemos leer no es "ninguna de guardia" (issue #3) ---------------------------------
+
+def test_cgcof_sin_estructura_da_enlace_y_no_lista_vacia():
+    t, _ = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"),
+                       "GuardiasNew.asp": b"<html><body><p>Nueva web</p></body></html>"})
+    r = guardias.guardia("malaga", "2026-12-15", "Marbella", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
+    assert "estructura esperada" in r["aviso"] and "ninguna farmacia de guardia" not in r["aviso"]
+
+
+def test_cgcof_listado_vacio_de_verdad_si_es_turnos():
+    html = b'<div class="row"><h2>MARBELLA 15/12/2026</h2></div><div class="accordion"></div>'
+    t, _ = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"), "GuardiasNew.asp": html})
+    r = guardias.guardia("malaga", "2026-12-15", "Marbella", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 0
+
+
+def test_cgcof_items_sin_farmacias_es_formato_desconocido():
+    html = b'<div class="accordion"><div class="accordion-item"><a>GUARDIAS DE DIA</a>' \
+           b'<div class="accordion-content"><p>cambiado</p></div></div></div>'
+    with pytest.raises(comun.FormatoDesconocido):
+        cgcof.parsear(html, DIA)
+
+
+def test_cgcof_todo_el_dia_sin_horas_no_se_supone(hoy_es_15):
+    html = raw("cgcof_29_resultado_marbella.html").replace(b"De 9:30 de hoy a 9:30 de ma&#241;ana", b"Todo el dia")
+    t, _ = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"), "GuardiasNew.asp": html})
+    r = guardias.guardia("malaga", "2026-12-15", "Marbella", transport=t)
+    sin_horas = [f for f in r["farmacias"] if f["horario"]["inicio"] is None]
+    assert sin_horas and all(f["abierta_ahora"] is None for f in sin_horas)
+    assert comun.HORAS_SUPUESTAS in r["avisos"]
+
+
+def test_asturias_sin_estructura_da_enlace(hoy_es_15):
+    t, _ = transporte({"farmasturias.org": b"<html><body>Mantenimiento</body></html>"})
+    r = guardias.guardia("asturias", None, "Oviedo", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
+
+
+def test_asturias_24_horas_sin_horas_supuestas():
+    fs = asturias.parsear(raw("asturias_form.html"), DIA)
+    f = next(f for f in fs if f["nombre"] == "OCAÑA SANCHEZ, CARLOS")
+    assert f["horario"]["inicio"] is None and f["horario"]["fin"] is None and f["tipo"] == "presencial"
+
+
+def test_cofcam_sin_data_da_enlace():
+    t, _ = transporte({"api.php": b'{"success": false, "error": "cambiado"}'})
+    r = guardias.guardia("toledo", "2026-12-15", "Toledo", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
+
+
+def test_cofcam_data_vacia_es_turnos():
+    t, _ = transporte({"api.php": b'{"success": true, "total": 0, "data": []}'})
+    r = guardias.guardia("toledo", "2026-12-15", "Toledo", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 0
+
+
+def test_de_madrugada_si_falla_ayer_lo_avisa(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 2, 0))
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        url = str(req.url)
+        if "Provincia_pNew.asp" in url:
+            return httpx.Response(200, content=raw("cgcof_29_form.html"))
+        if "14%2F12%2F2026" in url or "14/12/2026" in url:
+            return httpx.Response(503)
+        return httpx.Response(200, content=raw("cgcof_29_resultado_marbella.html"))
+    r = guardias.guardia("malaga", None, "Marbella", transport=httpx.MockTransport(handler))
+    assert r["cobertura"] == "turnos" and r["total"] == 6
+    assert any("empezaron ayer" in a for a in r["avisos"])

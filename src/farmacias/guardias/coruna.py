@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 from ..errors import UpstreamError
 from ..http import client, get_bytes, pedir_json
-from .comun import elegir, farmacia, hhmm, opciones_select, tramo
+from .comun import elegir, farmacia, hhmm, no_vacia, opciones_select, tramo
 
 URL = "https://www.cofc.es/farmacia/index"
 FUENTE = "Colegio Oficial de Farmacéuticos de A Coruña"
@@ -25,8 +25,6 @@ def parsear(datos: Any, dia: dt.date) -> list[dict[str, Any]]:
         if t["fin"] and "posterior" in d["horario"] and t["fin"][:10] == dia.isoformat():
             # "00:00 - 09:30 (día posterior)": todo el día y hasta la mañana siguiente.
             t["fin"] = f"{dia + dt.timedelta(days=1)}{t['fin'][10:]}"
-        if "24 horas" in (d.get("horario") or "").lower():
-            t = tramo(dia, "00:00", "00:00")
         dire = " ".join(x for x in (d.get("direccion"), f"({d['direccionAnexo']})" if d.get("direccionAnexo") else "") if x)
         out.append(farmacia(
             nombre=d.get("nombre"), direccion=dire, municipio=d.get("nombrePoblacion"),
@@ -50,5 +48,5 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         datos = pedir_json(c, URL, fuente=FUENTE, method="POST", headers={"X-Requested-With": "XMLHttpRequest"}, data={
             "IdPoblacionFiltro": cod, "FechaBusqueda": dia.strftime("%d/%m/%Y"), "LatitudFiltro": "",
             "LongitudFiltro": "", "__RequestVerificationToken": token["value"]})
-    return {"farmacias": parsear(datos, dia), "municipio_fuente": nombre,
+    return {"farmacias": no_vacia(parsear(datos, dia), FUENTE), "municipio_fuente": nombre,
             "fuente": {"nombre": FUENTE, "url": URL}, "avisos": []}

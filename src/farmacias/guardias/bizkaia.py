@@ -9,7 +9,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import client, get_bytes
-from .comun import del_municipio, farmacia, hhmm, tramo
+from .comun import del_municipio, farmacia, hhmm, no_vacia, tramo
 
 URL = "https://www.cofbizkaia.eus/farmacias_de_guardia/"
 FUENTE = "Colegio Oficial de Farmacéuticos de Bizkaia"
@@ -39,6 +39,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         html = get_bytes(c, URL, fuente=FUENTE, params={
             "idmunicipio": "", "zonasalud": "", "horario": "", "fecha_guardia": dia.strftime("%d/%m/%Y"),
             "submitForm": "1", "orderby": "farmacia", "order": "desc", "pagetype": "farmacias_de_guardia"})
-    farmacias, avisos = del_municipio(parsear(html, dia), municipio, prov)
+    farmacias, avisos = del_municipio(no_vacia(parsear(html, dia), FUENTE), municipio, prov)
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": URL},
             "avisos": avisos + ["La lista incluye las farmacias con horario ampliado de 9:00 a 22:00."]}

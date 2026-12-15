@@ -10,6 +10,8 @@ medicamento. Usa solo el CLI (o las herramientas MCP equivalentes). Todo lo que 
    farmacéutico o al médico. Si la persona describe una urgencia, dile que llame al **112**.
 2. **No inventes farmacias de guardia.** Si `guardia` devuelve `"cobertura": "enlace_oficial"` y `"farmacias": null`,
    NO sabes cuál está de guardia: dale `guardias_url` y explícale que es la web oficial de su colegio.
+   Pasa lo mismo si la web del colegio ha cambiado y no se puede leer: el `aviso` lo dice. Si `cobertura` es
+   `"turnos"` y la lista está vacía, la fuente sí se leyó y no publica ninguna; lee también `avisos`.
 3. **Mira el horario.** `horario.inicio` y `horario.fin` dicen cuándo está de guardia cada una (la lista puede
    incluir el turno de la noche anterior). Si la consulta es de hoy, `abierta_ahora` lo dice directamente (null si
    la fuente no da horas, como en las guardias localizadas). Sin `--fecha`, de madrugada se incluyen también las

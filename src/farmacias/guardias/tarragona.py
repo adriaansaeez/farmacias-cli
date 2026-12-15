@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import cached_bytes, client, get_bytes
-from .comun import SinCobertura, elegir, farmacia, hhmm, hoy, opciones_select, sin_repetidas, tramo
+from .comun import SinCobertura, elegir, farmacia, hhmm, hoy, no_vacia, opciones_select, sin_repetidas, tramo
 
 BASE = "https://www.coft.cat/font"
 FUENTE = "Col·legi Oficial de Farmacèutics de Tarragona"
@@ -51,6 +51,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         cod, nombre = elegir(opciones_select(soup, name="CODI"), municipio, prov)
         html = get_bytes(c, f"{BASE}/gpobles.php", fuente=FUENTE,
                          params={"CODI": cod, "CONSUL": "OK", "MES": dia.month, "DIA": dia.day})
-    return {"farmacias": parsear(html, dia), "municipio_fuente": nombre,
+    return {"farmacias": no_vacia(parsear(html, dia), FUENTE), "municipio_fuente": nombre,
             "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": ["La farmacia de guardia puede ser de otro pueblo de la zona."]}

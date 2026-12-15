@@ -11,7 +11,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import client, get_bytes
-from .comun import campos_ocultos, coincide, del_municipio, farmacia, tramo
+from .comun import campos_ocultos, coincide, del_municipio, farmacia, no_vacia, tramo
 
 URL = "https://ciudadanos.farmaceuticosdevalladolid.es/FarmaciasGuardia.aspx"
 FUENTE = "Colegio Oficial de Farmacéuticos de Valladolid"
@@ -56,11 +56,11 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         campos = campos_ocultos(BeautifulSoup(get_bytes(c, URL, fuente=FUENTE), "html.parser"))
         for lista in listas:
             boton, valor = BOTONES[lista]
-            farmacias += parsear(get_bytes(c, URL, fuente=FUENTE, method="POST", data=campos | {
+            farmacias += no_vacia(parsear(get_bytes(c, URL, fuente=FUENTE, method="POST", data=campos | {
                 CAMPO + boton: valor, CAMPO + "BtnFecha": dia.strftime("%d/%m/%Y"),
                 # Sin este estado, el control de fecha de la web se queda en hoy.
                 CAMPO + "BtnFecha$State": htmllib.escape(
-                    f'{{"rawValue":"{milisegundos}","useMinDateInsteadOfNull":false}}')}), dia, lista)
+                    f'{{"rawValue":"{milisegundos}","useMinDateInsteadOfNull":false}}')}), dia, lista), FUENTE)
     avisos: list[str] = []
     if listas == ["provincia"]:
         farmacias, avisos = del_municipio(farmacias, municipio, prov)

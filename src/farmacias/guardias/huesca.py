@@ -9,7 +9,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import cached_bytes, client, pedir_json
-from .comun import elegir, farmacia
+from .comun import elegir, farmacia, no_vacia
 
 URL = "https://www.cofhuesca.com/farmacias-de-guardia"
 API = "https://www.cofhuesca.com/Procesar/procesar.php?controller=ControllerFarmaciaGuardia&seleccionFarmacia=1"
@@ -43,6 +43,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
             poblacion, zona = codigo.split("|")
         datos = pedir_json(c, API, fuente=FUENTE, method="POST", data={
             "idPoblacion": poblacion, "idZona": zona, "fecha": dia.strftime("%d/%m/%Y")})
-    return {"farmacias": parsear(datos, dia), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
+    return {"farmacias": no_vacia(parsear(datos, dia), FUENTE), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
             "avisos": ["Las guardias son por zona de salud: puede salir una farmacia de otro municipio.",
                        "Esta fuente no da el horario de la guardia."]}

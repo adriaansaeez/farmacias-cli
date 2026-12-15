@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import cached_bytes, client, get_bytes
-from .comun import elegir, farmacia, hhmm, tramo
+from .comun import elegir, farmacia, hhmm, no_vacia, tramo
 
 URL = "https://www.cofteruel.org/ciudadanos/listado-de-farmacias/"
 FUENTE = "Colegio Oficial de Farmacéuticos de Teruel"
@@ -34,9 +34,7 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
         texto = " ".join("".join(info.find_all(string=True, recursive=False)).split())
         horas = hhmm(texto)
         t = tramo(dia, None, None)
-        if "24 horas" in texto:
-            t = tramo(dia, "00:00", "00:00")
-        elif "hasta" in texto and horas:
+        if "hasta" in texto and horas:
             t = tramo(dia, "00:00", horas[0])
         elif "desde" in texto and horas:
             t["inicio"] = f"{dia}T{horas[0]}"
@@ -63,5 +61,5 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
     if municipio:
         avisos.insert(0, "Son las farmacias de guardia más cercanas, ordenadas por distancia (distancia_km), no solo "
                          "las del municipio.")
-    return {"farmacias": parsear(html, dia), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
+    return {"farmacias": no_vacia(parsear(html, dia), FUENTE), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
             "avisos": avisos}

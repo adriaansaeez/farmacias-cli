@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from ..http import client, pedir_json
-from .comun import del_municipio, farmacia
+from .comun import del_municipio, farmacia, no_vacia
 
 API = "https://www.cofm.es/rest/farmacias/es?direccion="
 FUENTE = "Colegio Oficial de Farmacéuticos de Madrid"
@@ -33,6 +33,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str,
               transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     with client(transport) as c:
         datos = pedir_json(c, API, fuente=FUENTE)
-    farmacias, avisos = del_municipio(parsear(datos, dia), municipio, prov)
+    farmacias, avisos = del_municipio(no_vacia(parsear(datos, dia), FUENTE), municipio, prov)
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": avisos + ["Esta fuente no publica el nombre de la farmacia: id_fuente es su número en el colegio."]}

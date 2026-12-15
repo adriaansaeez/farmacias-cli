@@ -8,7 +8,7 @@ import unicodedata
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from ..errors import UsageError
+from ..errors import UpstreamError, UsageError
 
 MADRID = ZoneInfo("Europe/Madrid")
 
@@ -205,3 +205,34 @@ class SinCobertura(Exception):
     def __init__(self, motivo: str):
         super().__init__(motivo)
         self.motivo = motivo
+
+
+class FormatoDesconocido(UpstreamError):
+    """La web respondió, pero no con la estructura que sabemos leer (probablemente ha cambiado).
+
+    Nunca se convierte en "no hay ninguna de guardia": `guardia()` responde con el enlace oficial.
+    """
+
+    def __init__(self, fuente: str, que_falta: str):
+        super().__init__(f"La respuesta de {fuente} no tiene la estructura esperada ({que_falta}): "
+                         "puede que la web haya cambiado.", details={"falta": que_falta})
+
+
+class RespuestaVacia(FormatoDesconocido):
+    """La web respondió sin ninguna farmacia y no hay forma de saber si es verdad o si ha cambiado."""
+
+    def __init__(self, fuente: str):
+        super().__init__(fuente, "ninguna farmacia en la respuesta")
+        self.message = (f"La respuesta de {fuente} no trae ninguna farmacia: puede que no haya ninguna para esa "
+                        "consulta o que la web haya cambiado.")
+
+
+def no_vacia(farmacias: Any, fuente: str) -> Any:
+    """Para lo leído de una web antes de filtrar por municipio: vacío no se da por «ninguna de guardia»."""
+    if not farmacias:
+        raise RespuestaVacia(fuente)
+    return farmacias
+
+
+HORAS_SUPUESTAS = ("Alguna guardia no dice a qué hora empieza ni acaba: su horario.inicio, horario.fin y "
+                   "abierta_ahora son null. Consulta el texto de horario o llama antes.")

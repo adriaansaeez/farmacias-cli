@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from ..errors import UpstreamError
 from ..http import client, get_bytes
 from . import comun
-from .comun import SinCobertura, elegir, farmacia, hhmm, opciones_select, tramo
+from .comun import SinCobertura, elegir, farmacia, hhmm, no_vacia, opciones_select, tramo
 
 URL = "https://farmacias.cofcaceres.es/"
 FUENTE = "Colegio Oficial de Farmacéuticos de Cáceres"
@@ -65,6 +65,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         cod, nombre = elegir(opciones_select(soup, name="municipio_id"), municipio, prov)
         html = get_bytes(c, f"{URL}buscar-farmacias-por-municipios", fuente=FUENTE, method="POST",
                          data={"_token": token["value"], "municipio_id": cod, "buscar_abiertas": "1"})
-    return {"farmacias": parsear(html, ahora), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
+    return {"farmacias": no_vacia(parsear(html, ahora), FUENTE), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
             "avisos": ["Son las farmacias abiertas en este momento, no una lista de guardias: la web no marca cuáles "
                        "lo están. Para saber cuál cubre la noche, consulta de noche."]}

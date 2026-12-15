@@ -9,7 +9,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import cached_bytes, client, pedir_json
-from .comun import elegir, farmacia, hhmm, opciones_select, tramo
+from .comun import elegir, farmacia, hhmm, no_vacia, opciones_select, tramo
 
 API = "https://cofgipuzkoa.pretools.net"
 FUENTE = "Colegio Oficial de Farmacéuticos de Gipuzkoa"
@@ -43,7 +43,7 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                                    json={"fechaInicio": dia.isoformat(), "fechaFin": dia.isoformat()}) or []
         datos = pedir_json(c, f"{API}/buscarFarmaciasGuardia", fuente=FUENTE, method="POST",
                            json={"municipio": zonas, "fecha": dia.isoformat(), "festivos": festivos})
-    return {"farmacias": parsear(datos, dia), "municipio_fuente": nombre,
+    return {"farmacias": no_vacia(parsear(datos, dia), FUENTE), "municipio_fuente": nombre,
             "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": ["Las guardias son por zona: puede salir una farmacia de otro municipio.",
                        "No se incluyen las farmacias con horario ampliado de 9:00 a 22:00."]}

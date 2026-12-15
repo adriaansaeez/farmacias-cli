@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 
 from ..http import client, pedir_json
-from .comun import del_municipio, farmacia, hhmm, tramo
+from .comun import del_municipio, farmacia, hhmm, no_vacia, tramo
 
 URL = "https://farmacias.cofpo.org/farmaciasguardia.php"
 FUENTE = "Colegio Oficial de Farmacéuticos de Pontevedra"
@@ -38,6 +38,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
     with client(transport) as c:
         datos = pedir_json(c, URL, fuente=FUENTE, method="POST",
                            data={"search_idmunicipio": "", "search_fecha": dia.strftime("%d/%m/%Y")})
-    farmacias, avisos = del_municipio(parsear(datos, dia), municipio, prov)
+    farmacias, avisos = del_municipio(no_vacia(parsear(datos, dia), FUENTE), municipio, prov)
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": avisos + ["La fuente no da las horas del turno nocturno."]}

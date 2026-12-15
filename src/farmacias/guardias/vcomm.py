@@ -18,7 +18,7 @@ import httpx
 
 from ..errors import UpstreamError
 from ..http import client, get_bytes, pedir_json
-from .comun import del_municipio, farmacia, sin_repetidas, tramo
+from .comun import del_municipio, farmacia, no_vacia, sin_repetidas, tramo
 
 NUEVA = {
     "04": ("Colegio Oficial de Farmacéuticos de Almería",
@@ -115,5 +115,5 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                 c, f"{base.scheme}://{base.netloc}/wp-json/vcomm/v1/farmacias/guardia", fuente=fuente, params={
                     "estilo": "completo", "servicios": "", "tipo": "", "orden": orden, "uuid": uuid,
                     "fecha": dia.isoformat(), "limit": 999}), dia)
-    farmacias, avisos = del_municipio(farmacias, municipio, prov)
+    farmacias, avisos = del_municipio(no_vacia(farmacias, fuente), municipio, prov)
     return {"farmacias": farmacias, "fuente": {"nombre": fuente, "url": url}, "avisos": avisos}

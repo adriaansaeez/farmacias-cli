@@ -84,7 +84,7 @@ CASOS = [
                           "municipio": "Reus", "telefono": "977322751", "inicio": T9, "fin": T22}),
     ("teruel", "Alcañiz", {"cofteruel.org": "44_alcaniz_2026-12-15.html"}, "fecha=15%2F12%2F2026", 8,
      {"nombre": "Dª Amparo Barberá Soldado", "municipio": "Peñarroya de Tastavins", "distancia_km": 35.6,
-      "inicio": "2026-12-15T00:00"}),
+      "inicio": None}),
     ("valencia", "Gandia", {"micof.es": "46_gandia_2026-12-15_2300.html"}, "15%2F12%2F2026+23%3A00", 1,
      {"direccion": "Paseo de las Germanias, Nº 15", "telefono": "962871277", "tipo": "abierta",
       "inicio": "2026-12-15T00:00"}),
@@ -250,6 +250,28 @@ def test_consejo_general_sin_datos_da_enlace():
         raw("cgcof_29_form.html") if "Provincia_pNew" in r.url.path else b"<p>Error</p>Datos no disponibles")))
     with pytest.raises(SinCobertura, match="no disponibles"):
         cgcof.consultar(provincia("malaga"), dt.date(2026, 12, 15), "Marbella", transport=t)
+
+
+@pytest.mark.parametrize("cuerpo", [b"<html><body><h1>En mantenimiento</h1></body></html>", b"{}", b"[]"],
+                         ids=["html", "objeto", "lista"])
+@pytest.mark.parametrize("provincia,municipio,rutas", [c[:3] for c in CASOS] + [
+    ("castellon", "Benicasim", {}), ("madrid", "Móstoles", {}), ("soria", "Soria", {}), ("valladolid", "Valladolid", {}),
+    ("asturias", "Oviedo", {}), ("toledo", "Toledo", {})], ids=lambda x: x if isinstance(x, str) else "")
+def test_una_web_irreconocible_nunca_es_ninguna_de_guardia(provincia, municipio, rutas, cuerpo, tmp_path, monkeypatch):
+    """La web se rompe en la primera petición, en la segunda…: hay error o enlace oficial, nunca una lista vacía."""
+    for rota in (1, 2, 3):
+        monkeypatch.setenv("FARMACIAS_CACHE_DIR", str(tmp_path / str(rota)))
+        pedidas = []
+
+        def responder(r, pedidas=pedidas, rota=rota):
+            pedidas.append(r)
+            nombre = next((f for k, f in rutas.items() if k in str(r.url)), None)
+            return httpx.Response(200, content=cuerpo if len(pedidas) >= rota or not nombre else raw(nombre))
+        try:
+            r = guardias.guardia(provincia, None, municipio, transport=httpx.MockTransport(responder))
+        except (UpstreamError, UsageError):
+            continue
+        assert r["farmacias"] or r["cobertura"] == "enlace_oficial", (rota, r)
 
 
 def test_pdf_roto_es_upstream():

@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 from ..errors import UsageError
 from ..http import cached_bytes, client, get_bytes
-from .comun import elegir, farmacia, hhmm, norm, tramo, variantes
+from .comun import elegir, farmacia, hhmm, no_vacia, norm, tramo, variantes
 
 URL = "https://www.coflleida.cat/cat/farmacies/farmacies.asp"
 FUENTE = "Col·legi Oficial de Farmacèutics de Lleida"
@@ -49,8 +49,6 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
         turno = horario if en_ciudad else lineas[0]
         lineas = lineas if en_ciudad else lineas[1:]
         horas = hhmm(turno)
-        if "DIA I NIT" in turno.upper():
-            horas = ["09:00", "09:00"]
         t = tramo(dia, *(horas[:2] if len(horas) >= 2 else (None, None)))
         out.append(farmacia(
             nombre=nombre, direccion=lineas[0] if lineas else None,
@@ -83,7 +81,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
     avisos = []
     if norm(nombre) != "lleida":
         avisos = ["Fuera de la ciudad de Lleida las guardias son localizadas: llama antes de ir.",
-                  "Puede salir una farmacia de un pueblo vecino.",
-                  "Cuando la fuente solo dice «DIA I NIT», el cambio a las 9:00 es una interpretación."]
-    return {"farmacias": parsear(html, dia), "municipio_fuente": nombre,
+                  "Puede salir una farmacia de un pueblo vecino."]
+    return {"farmacias": no_vacia(parsear(html, dia), FUENTE), "municipio_fuente": nombre,
             "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]}, "avisos": avisos}

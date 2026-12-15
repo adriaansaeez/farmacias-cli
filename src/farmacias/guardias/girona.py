@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import cached_bytes, client, get_bytes
-from .comun import elegir, farmacia, hhmm, opciones_select, tramo
+from .comun import elegir, farmacia, hhmm, no_vacia, opciones_select, tramo
 
 URL = "https://www.cofgi.org/farmacies/farmacies-de-guardia"
 FUENTE = "Col·legi de Farmacèutics de Girona"
@@ -47,5 +47,5 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                               if o[0] != "0"], municipio, prov)
         html = get_bytes(c, URL, fuente=FUENTE, method="POST",
                          data={"city": cod, "city-group": "0", "date": dia.isoformat()})
-    return {"farmacias": parsear(html, dia), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
+    return {"farmacias": no_vacia(parsear(html, dia), FUENTE), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
             "avisos": ["Algunas guardias no son presenciales: llama antes de ir."]}

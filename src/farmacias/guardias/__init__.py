@@ -21,7 +21,7 @@ from . import (
     alava, alicante, asturias, avila, balears, bizkaia, caceres, cantabria, castellon, cgcof, cofcam, cordoba,
     coruna, gipuzkoa, girona, huelva, huesca, jaen, lleida, madrid, murcia, navarra, pontevedra, segovia,
     soria, tarragona, tenerife, teruel, valencia, valladolid, vcomm, zamora)
-from .comun import MADRID, SinCobertura, hoy
+from .comun import HORAS_SUPUESTAS, MADRID, FormatoDesconocido, SinCobertura, hoy
 
 ADAPTADORES: list[ModuleType] = [
     cgcof, cofcam, vcomm, madrid, castellon, asturias, alava, alicante, avila, balears, bizkaia, caceres,
@@ -83,16 +83,25 @@ def guardia(provincia: str | None = None, fecha: str | None = None, municipio: s
             r = modulo.consultar(p, dia, municipio, transport=transport)
         except SinCobertura as e:
             motivo = e.motivo
+        except FormatoDesconocido as e:
+            # La web respondió algo que no sabemos leer: no es lo mismo que "no hay ninguna de guardia".
+            motivo = f"No he podido leer la web de turnos. {e.message}"
         else:
             farmacias = r["farmacias"]
             avisos = list(r.get("avisos") or [])
             ahora = _ahora()
             if (fecha is None and ahora.time() < HORA_CAMBIO_TURNO
                     and not getattr(modulo, "INCLUYE_NOCHE_ANTERIOR", False)):
-                farmacias = _de_ayer_aun_abiertas(modulo, p, dia, municipio, transport, ahora) + farmacias
+                de_ayer, aviso_ayer = _de_ayer_aun_abiertas(modulo, p, dia, municipio, transport, ahora)
+                farmacias = de_ayer + farmacias
+                if aviso_ayer:
+                    avisos.append(aviso_ayer)
             if dia == ahora.date():
                 for f in farmacias:
                     f["abierta_ahora"] = _abierta(f, ahora)
+            if HORAS_SUPUESTAS not in avisos and any(
+                    f["tipo"] == "presencial" and not f["horario"]["inicio"] for f in farmacias):
+                avisos.append(HORAS_SUPUESTAS)
             if not farmacias:
                 avisos.insert(0, "La fuente oficial no lista ninguna farmacia de guardia para esta consulta. "
                                  "Comprueba el municipio y la fecha, o consulta guardias_url.")
@@ -128,12 +137,19 @@ def _abierta(f: dict[str, Any], ahora: dt.datetime) -> bool | None:
 
 
 def _de_ayer_aun_abiertas(modulo: ModuleType, p: dict[str, str], dia: dt.date, municipio: str | None,
-                          transport: httpx.BaseTransport | None, ahora: dt.datetime) -> list[dict[str, Any]]:
-    """De madrugada, las guardias de 24 h o de noche que empezaron ayer siguen abiertas: las añadimos."""
+                          transport: httpx.BaseTransport | None,
+                          ahora: dt.datetime) -> tuple[list[dict[str, Any]], str | None]:
+    """De madrugada, las guardias de 24 h o de noche que empezaron ayer siguen abiertas: las añadimos.
+
+    Si no se pueden leer, se dice en un aviso: puede faltar justo la que sigue abierta ahora.
+    """
     try:
         r = modulo.consultar(p, dia - dt.timedelta(days=1), municipio, transport=transport)
-    except (SinCobertura, CLIError):
-        return []
+    except SinCobertura:
+        return [], None
+    except CLIError as e:
+        return [], ("No he podido leer las guardias que empezaron ayer y pueden seguir abiertas ahora "
+                    f"({e.message}). Puede faltar la de esta noche: consulta guardias_url o llama antes.")
     out = []
     for f in r["farmacias"]:
         h = f["horario"]
@@ -144,7 +160,7 @@ def _de_ayer_aun_abiertas(modulo: ModuleType, p: dict[str, str], dia: dt.date, m
             # Sin hora de fin no se puede descartar: mejor enseñarla diciendo de qué día es.
             h["texto"] = f"{h['texto'] or 'Sin horario'} (guardia que empezó el {dia - dt.timedelta(days=1)})"
             out.append(f)
-    return out
+    return out, None
 
 
 def provincias() -> dict[str, Any]:

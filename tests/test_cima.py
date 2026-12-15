@@ -88,6 +88,13 @@ def test_detalle_con_suministro():
     assert len(calls) == 2  # solo pregunta por la presentación con problema
 
 
+def test_detalle_suministro_que_falla_se_avisa():
+    t, _ = mock({"medicamento": DETALLE, "psuministro/680418": httpx.Response(503, text="caído")})
+    out = cima.detalle(nregistro="80298", transport=t)
+    assert out["suministro"] == [] and out["suministro_incompleto"][0]["cn"] == "680418"
+    assert "aviso_suministro" in out
+
+
 def test_detalle_errores():
     with pytest.raises(UsageError):
         cima.detalle()

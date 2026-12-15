@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 
 from ..http import client, get_bytes, pedir_json
-from .comun import del_municipio, farmacia, hhmm, hoy, tramo
+from .comun import del_municipio, farmacia, hhmm, hoy, no_vacia, tramo
 
 DATASET = "ubicacion-y-disponibilidad-de-las-farmacias-de-guardia-en-la-provincia-de-castel"
 CSV_URL = f"https://dipcas.opendatasoft.com/api/explore/v2.1/catalog/datasets/{DATASET}/exports/csv"
@@ -63,6 +63,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                 c, COLEGIO_URL, fuente=COLEGIO, codificacion="iso-8859-1", method="POST",
                 data={"fecha": dia.strftime("%d/%m/%Y"), "pob": "", "p_clave": "", "gua": "1", "search_more": "false"}), dia)
             fuente = {"nombre": COLEGIO, "url": prov["guardias_url"]}
-    farmacias, avisos = del_municipio(farmacias, municipio, prov)
+    farmacias, avisos = del_municipio(no_vacia(farmacias, fuente["nombre"]), municipio, prov)
     return {"farmacias": farmacias, "fuente": fuente, "avisos": avisos + [
         "Los horarios de esta fuente son texto libre; inicio y fin son una interpretación."]}

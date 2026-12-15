@@ -67,7 +67,8 @@ Sin lectura de turnos, con enlace a la web oficial y el motivo en `avisos`:
 
 Las consultas fuera de lo que publica cada fuente también devuelven la web oficial y el motivo. Muchos pueblos no
 salen en la web de su colegio porque no tienen farmacia de guardia propia: en ese caso el error lista las poblaciones que sí
-están, o el aviso dice dónde las hay ese día.
+están, o el aviso dice dónde las hay ese día. Si una web cambia o responde sin ninguna farmacia, tampoco se da por «ninguna de
+guardia»: sale el enlace oficial.
 
 Las peticiones a cada web van a una por segundo como mucho, y lo que cambia poco (CSV anual de Madrid, listas de
 municipios) se guarda en caché en `~/.cache/farmacias` (`FARMACIAS_CACHE_DIR`).

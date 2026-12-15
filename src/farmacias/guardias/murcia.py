@@ -13,7 +13,8 @@ import httpx
 
 from ..http import client, pedir_json
 from . import comun
-from .comun import SinCobertura, coincide, del_municipio, farmacia, hhmm, tramo, variantes
+from .comun import (
+    FormatoDesconocido, SinCobertura, coincide, del_municipio, farmacia, hhmm, no_vacia, tramo, variantes)
 
 API = "https://guardias.cofrm.com/api/pharmacies"
 FUENTE = "Colegio Oficial de Farmacéuticos de la Región de Murcia"
@@ -45,8 +46,10 @@ def parsear(datos: Any, dia: dt.date) -> list[dict[str, Any]]:
 
 
 def de_calendario(d: dict[str, Any], calendario: Any, dia: dt.date) -> list[dict[str, Any]]:
+    if not isinstance(calendario, list):
+        raise FormatoDesconocido(FUENTE, "la lista del calendario")
     return [ficha(d, horario=f"De {x['start'][11:16]} a {x['end'][11:16]}", inicio=x["start"], fin=x["end"])
-            for x in calendario or []
+            for x in calendario
             if (x.get("title") or "").startswith("On-Call") and x["start"][:10] == dia.isoformat()]
 
 
@@ -57,9 +60,9 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         if dia != comun.hoy() and not municipio:
             raise SinCobertura("Para otra fecha, la web de Murcia obliga a mirar farmacia por farmacia: indica el "
                                "municipio.")
-        datos = pedir_json(c, API, fuente=FUENTE, params={"town": "MURCIA"})  # devuelve toda la Región
+        datos = no_vacia(pedir_json(c, API, fuente=FUENTE, params={"town": "MURCIA"}), FUENTE)  # devuelve toda la Región
         if dia == comun.hoy():
-            farmacias, avisos = del_municipio(parsear(datos, dia), municipio, prov)
+            farmacias, avisos = del_municipio(no_vacia(parsear(datos, dia), FUENTE), municipio, prov)
             return {"farmacias": farmacias, "fuente": fuente, "avisos": avisos + [
                 "tipo «24 horas»: abre siempre, aunque la web no la marca de guardia.",
                 "Si el horario acaba a medianoche, la guardia puede seguir hasta la mañana siguiente."]}

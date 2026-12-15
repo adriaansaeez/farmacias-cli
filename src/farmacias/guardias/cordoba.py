@@ -10,7 +10,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import cached_bytes, client, get_bytes
-from .comun import SinCobertura, elegir, farmacia, hhmm, hoy, opciones_select, tramo
+from .comun import SinCobertura, elegir, farmacia, hhmm, hoy, no_vacia, opciones_select, tramo
 
 BASE = "https://www.cofco.org/aplicaciones/guardias"
 FUENTE = "Colegio Oficial de Farmacéuticos de Córdoba"
@@ -53,7 +53,7 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                               if o[0] != "0"], municipio, prov)
         html = get_bytes(c, url, fuente=FUENTE, method="POST", data={
             "dia": dia.day, "mes": dia.month, "ano": dia.year, "sltCiudad": cod, "Submit": "BUSCAR"})
-    return {"farmacias": parsear(html, dia, nombre), "municipio_fuente": nombre,
+    return {"farmacias": no_vacia(parsear(html, dia, nombre), FUENTE), "municipio_fuente": nombre,
             "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": ["Esta fuente no publica el nombre de la farmacia.",
                        "El colegio no responde de las fechas a más de 30 días vista."]}

@@ -13,7 +13,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..http import client, get_bytes
-from .comun import coincide, farmacia, hhmm, hoy, tramo
+from .comun import HORAS_SUPUESTAS, FormatoDesconocido, coincide, farmacia, hhmm, hoy, tramo
 
 URL = "https://www.farmasturias.org/GESCOF/cms/Guardias/FarmaciaBuscar.asp?IdMenu=355"
 FUENTE = "Colegio Oficial de Farmacéuticos del Principado de Asturias"
@@ -46,14 +46,22 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
             ayer = "ayer" in (horario or "").lower()
             if ayer and "de la noche" in (horario or "").lower():
                 horas = ["22:00", horas[1] if len(horas) > 1 else "09:30"]
-            if "24 horas" in (horario or "").lower():
-                localizada, horas = False, ["00:00", "00:00"]
-            t = tramo(dia, *(horas[:2] if len(horas) >= 2 and not localizada else (None, None)), inicio_ayer=ayer)
+            veinticuatro = "24 horas" in (horario or "").lower()
+            if veinticuatro:
+                # El ancla dice "00:00 - 00:00", que aquí no son horas reales: no sabemos cuándo empieza el turno.
+                localizada = False
+            sin_horas = localizada or veinticuatro or len(horas) < 2
+            t = tramo(dia, *((None, None) if sin_horas else horas[:2]), inicio_ayer=ayer)
             out.append(farmacia(
                 nombre=el.find(class_="TituloResultado").get_text(), municipio=municipio, zona=localidad,
                 direccion=direccion[:cp.start()] if cp else direccion, codigo_postal=cp.group(1) if cp else None,
                 telefono=campo("ico-telefono"), horario=horario, inicio=t["inicio"], fin=t["fin"],
                 tipo="localizada" if localizada else "presencial", id_fuente=campo("ico-buscador2")))
+    # Se pide siempre toda Asturias (el municipio se filtra después) y siempre hay alguna de guardia: si no sale
+    # ninguna es que la página ha cambiado, no que no haya farmacias.
+    if not out:
+        falta = "h4.MunicipioGuardias" if not soup.select_one("h4.MunicipioGuardias") else "ul.ListadoResultados li"
+        raise FormatoDesconocido(FUENTE, falta)
     return out
 
 
@@ -67,7 +75,9 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                 "busqueda": "1", "Fecha": dia.strftime("%d/%m/%Y"), "txtMunicipio": "", "txtLocalidad": "",
                 "btnBuscar": "Buscar"})
     farmacias = parsear(html, dia)
+    avisos = [HORAS_SUPUESTAS] if any(f["tipo"] == "presencial" and not f["horario"]["inicio"]
+                                      for f in farmacias) else []
     if municipio:
         farmacias = [f for f in farmacias if coincide(municipio, f["municipio"] or "")
                      or coincide(municipio, f["zona"] or "")]
-    return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": URL}, "avisos": []}
+    return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": URL}, "avisos": avisos}

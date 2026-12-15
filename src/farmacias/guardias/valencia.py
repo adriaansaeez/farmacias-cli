@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 from ..errors import UsageError
 from ..http import client, get_bytes
 from . import comun
-from .comun import farmacia, hhmm, tramo, variantes
+from .comun import farmacia, hhmm, no_vacia, tramo, variantes
 
 URL = "https://www.micof.es/ver/124/"
 FUENTE = "Muy Ilustre Colegio Oficial de Farmacéuticos de Valencia"
@@ -60,7 +60,7 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
                 "buscarLng": ""}), dia, hora)
             if farmacias:
                 break
-    return {"farmacias": farmacias, "municipio_fuente": nombre,
+    return {"farmacias": no_vacia(farmacias, FUENTE), "municipio_fuente": nombre,
             "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": [f"Son las farmacias abiertas a las {hora}: la web no marca cuáles están de guardia y cuáles "
                        "tienen horario ampliado.", "Esta fuente no publica el nombre de la farmacia."]}

@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 from ..errors import UsageError
 from ..http import client, get_bytes, leer_json, pedir_json
-from .comun import campos_ocultos, elegir, farmacia, hhmm, tramo, variantes
+from .comun import FormatoDesconocido, campos_ocultos, elegir, farmacia, hhmm, no_vacia, tramo, variantes
 
 URL = "https://administracionelectronica.navarra.es/FarmaciasGuardia/"
 FUENTE = "Gobierno de Navarra"
@@ -20,6 +20,8 @@ CAMPO = "ctl00$cphCuerpoPagina$"
 
 
 def localidades(datos: Any) -> list[tuple[str, str]]:
+    if not isinstance(datos, dict):
+        raise FormatoDesconocido(FUENTE, "el buscador de localidades")
     return [(str(x["Codigo"]), x["Nombre"]) for x in leer_json((datos.get("d") or "[]").encode(), fuente=FUENTE) or []]
 
 
@@ -67,6 +69,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
             CAMPO + "codLocalidad": cod, CAMPO + "txtNombreLocalidad": nombre,
             CAMPO + "dtpFecha$ctl00_cphCuerpoPagina_dtpFecha_txt": dia.strftime("%d/%m/%Y"),
             CAMPO + "btnBuscar": "Buscar por localidad"})
-    return {"farmacias": parsear(html, dia), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
+    return {"farmacias": no_vacia(parsear(html, dia), FUENTE), "municipio_fuente": nombre, "fuente": {"nombre": FUENTE, "url": URL},
             "avisos": ["Las guardias son por zona: puede salir una farmacia de otro municipio.",
                        "Muchas guardias no son presenciales: llama antes de ir. Atienden con receta médica."]}

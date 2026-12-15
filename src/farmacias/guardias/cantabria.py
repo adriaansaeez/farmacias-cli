@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from ..http import cached_bytes, client, leer_json
-from .comun import SinCobertura, del_municipio, farmacia, hhmm, sin_repetidas, tramo
+from .comun import FormatoDesconocido, SinCobertura, del_municipio, farmacia, hhmm, sin_repetidas, tramo
 
 URL = "https://cofcantabria.org/cofguardiasclient/"
 FUENTE = "Colegio Oficial de Farmacéuticos de Cantabria"
@@ -41,6 +41,8 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         datos, telefonos = (leer_json(cached_bytes(c, f"{URL}data/{n}.json", fuente=FUENTE, ttl=6 * 3600,
                                                    clave=f"cantabria_{n}.json"), fuente=FUENTE)
                             for n in ("guardias", "telefonos"))
+    if not isinstance(datos, dict) or not datos.get("zones"):
+        raise FormatoDesconocido(FUENTE, 'la lista "zones"')
     farmacias = parsear(datos, telefonos, dia)
     if not farmacias:
         raise SinCobertura(f"El calendario de Cantabria no trae guardias para el {dia.isoformat()}.")
