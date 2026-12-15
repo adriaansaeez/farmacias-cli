@@ -8,6 +8,8 @@ import unicodedata
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from ..errors import UpstreamError
+
 MADRID = ZoneInfo("Europe/Madrid")
 
 
@@ -107,3 +109,18 @@ class SinCobertura(Exception):
     def __init__(self, motivo: str):
         super().__init__(motivo)
         self.motivo = motivo
+
+
+class FormatoDesconocido(UpstreamError):
+    """La web respondió, pero no con la estructura que sabemos leer (probablemente ha cambiado).
+
+    Nunca se convierte en "no hay ninguna de guardia": `guardia()` responde con el enlace oficial.
+    """
+
+    def __init__(self, fuente: str, que_falta: str):
+        super().__init__(f"La respuesta de {fuente} no tiene la estructura esperada ({que_falta}): "
+                         "puede que la web haya cambiado.", details={"falta": que_falta})
+
+
+HORAS_SUPUESTAS = ("Alguna guardia no dice a qué hora empieza ni acaba: su horario.inicio, horario.fin y "
+                   "abierta_ahora son null. Consulta el texto de horario o llama antes.")

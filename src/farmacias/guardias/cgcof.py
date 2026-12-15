@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 from ..errors import UsageError
 from ..http import cached_bytes, client, get_bytes
-from .comun import farmacia, hhmm, norm, sin_repetidas, tramo
+from .comun import HORAS_SUPUESTAS, FormatoDesconocido, farmacia, hhmm, norm, sin_repetidas, tramo
 
 BASE = "https://farmaciasguardia.farmaceuticos.com/web_guardias"
 FUENTE = "Consejo General de Colegios Oficiales de Farmacéuticos (web_guardias)"
@@ -60,8 +60,13 @@ def elegir(ops: dict[str, list[tuple[str, str]]], municipio: str | None) -> tupl
 
 def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
     soup = BeautifulSoup(html.decode("iso-8859-1"), "html.parser")
+    # La respuesta buena trae siempre el <div class="accordion"> (los .accordion-item solo si hay datos). Sin él no
+    # sabemos si no hay guardias o si la web ha cambiado: mejor fallar que decir "ninguna de guardia".
+    if not soup.select_one("div.accordion"):
+        raise FormatoDesconocido(FUENTE, "el contenedor div.accordion del listado")
     out = []
-    for item in soup.select(".accordion-item"):
+    items = soup.select(".accordion-item")
+    for item in items:
         titulo = " ".join(item.find("a").get_text().split()).upper() if item.find("a") else ""
         contenido = item.select_one(".accordion-content")
         if not contenido:
@@ -80,15 +85,15 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
                 m = re.search(r"abbre\(\s*\d+\s*,\s*(\d+)", a.get("href", "") if a else "")
                 texto = " ".join(el.get_text().split())
                 direccion, _, muni = texto.rpartition(" - ") if " - " in texto else (texto, "", None)
-                horas = hhmm(horario or "")
-                if "TODO EL D" in titulo and len(horas) < 2:
-                    horas = ["09:30", "09:30"]
+                horas = hhmm(horario or "")  # "todo el día" sin horas: no las suponemos, quedan en null
                 t = tramo(dia, *(horas[:2] if len(horas) >= 2 else (None, None)))
                 fid = m.group(1) if m else None
                 out.append(farmacia(
                     direccion=direccion, municipio=muni or localidad, zona=localidad, horario=horario or titulo.title(),
                     inicio=t["inicio"], fin=t["fin"], id_fuente=fid,
                     url=f"{BASE}/datosNew.asp?id={fid}" if fid else None))
+    if items and not out:
+        raise FormatoDesconocido(FUENTE, "las farmacias (<li>) dentro de .accordion-item")
     return sin_repetidas(out)
 
 
@@ -101,9 +106,13 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         param, codigo, nombre = elegir(opciones(form), municipio)
         html = get_bytes(c, f"{BASE}/GuardiasNew.asp", fuente=FUENTE, params={
             "date": f"{dia.day}/{dia.month}/{dia.year}", param: codigo, "vmenu": 1, "provincia": cod})
+    farmacias = parsear(html, dia)
+    avisos = ["Esta fuente no publica el nombre ni el teléfono de la farmacia: solo la dirección."]
+    if any(not f["horario"]["inicio"] for f in farmacias):
+        avisos.append(HORAS_SUPUESTAS)
     return {
-        "farmacias": parsear(html, dia),
+        "farmacias": farmacias,
         "municipio_fuente": nombre,
         "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
-        "avisos": ["Esta fuente no publica el nombre ni el teléfono de la farmacia: solo la dirección."],
+        "avisos": avisos,
     }

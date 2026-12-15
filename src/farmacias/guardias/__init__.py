@@ -18,7 +18,7 @@ from ..territorio import PROVINCIAS
 from ..territorio import buscar_municipio, provincia_de_municipio
 from ..territorio import provincia as buscar_provincia
 from . import asturias, castellon, cgcof, cofcam, madrid
-from .comun import MADRID, SinCobertura, hoy
+from .comun import MADRID, FormatoDesconocido, SinCobertura, hoy
 
 ADAPTADORES: list[ModuleType] = [cgcof, cofcam, madrid, castellon, asturias]
 POR_PROVINCIA: dict[str, ModuleType] = {cod: m for m in ADAPTADORES for cod in m.PROVINCIAS}
@@ -68,13 +68,19 @@ def guardia(provincia: str | None = None, fecha: str | None = None, municipio: s
             r = modulo.consultar(p, dia, municipio, transport=transport)
         except SinCobertura as e:
             motivo = e.motivo
+        except FormatoDesconocido as e:
+            # La web respondió algo que no sabemos leer: no es lo mismo que "no hay ninguna de guardia".
+            motivo = f"No he podido leer la web de turnos. {e.message}"
         else:
             farmacias = r["farmacias"]
             avisos = list(r.get("avisos") or [])
             ahora = _ahora()
             if (fecha is None and ahora.time() < HORA_CAMBIO_TURNO
                     and not getattr(modulo, "INCLUYE_NOCHE_ANTERIOR", False)):
-                farmacias = _de_ayer_aun_abiertas(modulo, p, dia, municipio, transport, ahora) + farmacias
+                de_ayer, aviso_ayer = _de_ayer_aun_abiertas(modulo, p, dia, municipio, transport, ahora)
+                farmacias = de_ayer + farmacias
+                if aviso_ayer:
+                    avisos.append(aviso_ayer)
             if dia == ahora.date():
                 for f in farmacias:
                     f["abierta_ahora"] = _abierta(f, ahora)
@@ -113,13 +119,21 @@ def _abierta(f: dict[str, Any], ahora: dt.datetime) -> bool | None:
 
 
 def _de_ayer_aun_abiertas(modulo: ModuleType, p: dict[str, str], dia: dt.date, municipio: str | None,
-                          transport: httpx.BaseTransport | None, ahora: dt.datetime) -> list[dict[str, Any]]:
-    """De madrugada, las guardias de 24 h o de noche que empezaron ayer siguen abiertas: las añadimos."""
+                          transport: httpx.BaseTransport | None,
+                          ahora: dt.datetime) -> tuple[list[dict[str, Any]], str | None]:
+    """De madrugada, las guardias de 24 h o de noche que empezaron ayer siguen abiertas: las añadimos.
+
+    Si no se pueden leer, se dice en un aviso: puede faltar justo la que sigue abierta ahora.
+    """
     try:
         r = modulo.consultar(p, dia - dt.timedelta(days=1), municipio, transport=transport)
-    except (SinCobertura, CLIError):
-        return []
-    return [f for f in r["farmacias"] if f["horario"]["fin"] and dt.datetime.fromisoformat(f["horario"]["fin"]) > ahora]
+    except SinCobertura:
+        return [], None
+    except CLIError as e:
+        return [], ("No he podido leer las guardias que empezaron ayer y pueden seguir abiertas ahora "
+                    f"({e.message}). Puede faltar la de esta noche: consulta guardias_url o llama antes.")
+    return [f for f in r["farmacias"]
+            if f["horario"]["fin"] and dt.datetime.fromisoformat(f["horario"]["fin"]) > ahora], None
 
 
 def provincias() -> dict[str, Any]:
