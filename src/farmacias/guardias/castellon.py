@@ -44,4 +44,6 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
     if municipio:
         farmacias = [f for f in farmacias if coincide(municipio, f["municipio"] or "")]
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": CSV_URL, "licencia": LICENCIA},
-            "avisos": ["Los horarios de esta fuente son texto libre; inicio y fin son una interpretación."]}
+            "avisos": ["Esta fuente solo trae los turnos que empiezan hoy: de madrugada puede faltar la guardia que "
+                       "empezó ayer y sigue abierta. Consulta guardias_url.",
+                       "Los horarios de esta fuente son texto libre; inicio y fin son una interpretación."]}

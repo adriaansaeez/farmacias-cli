@@ -13,14 +13,17 @@ from typing import Any
 
 import httpx
 
-from ..errors import UsageError
+from ..errors import CLIError, UsageError
 from ..territorio import PROVINCIAS
 from ..territorio import provincia as buscar_provincia
 from . import asturias, castellon, cgcof, cofcam, madrid
-from .comun import SinCobertura, hoy
+from .comun import MADRID, SinCobertura, hoy
 
 ADAPTADORES: list[ModuleType] = [cgcof, cofcam, madrid, castellon, asturias]
 POR_PROVINCIA: dict[str, ModuleType] = {cod: m for m in ADAPTADORES for cod in m.PROVINCIAS}
+
+# Antes de esta hora siguen abiertas guardias que empezaron ayer (los turnos cambian entre las 9:00 y las 10:00).
+HORA_CAMBIO_TURNO = dt.time(10, 0)
 
 AVISO_GENERAL = ("Los turnos pueden cambiar a última hora: si es importante, llama antes a la farmacia o consulta "
                  "guardias_url. En una urgencia sanitaria, llama al 112.")
@@ -58,6 +61,13 @@ def guardia(provincia: str, fecha: str | None = None, municipio: str | None = No
         else:
             farmacias = r["farmacias"]
             avisos = list(r.get("avisos") or [])
+            ahora = _ahora()
+            if (fecha is None and ahora.time() < HORA_CAMBIO_TURNO
+                    and not getattr(modulo, "INCLUYE_NOCHE_ANTERIOR", False)):
+                farmacias = _de_ayer_aun_abiertas(modulo, p, dia, municipio, transport, ahora) + farmacias
+            if dia == ahora.date():
+                for f in farmacias:
+                    f["abierta_ahora"] = _abierta(f, ahora)
             if not farmacias:
                 avisos.insert(0, "La fuente oficial no lista ninguna farmacia de guardia para esta consulta. "
                                  "Comprueba el municipio y la fecha, o consulta guardias_url.")
@@ -78,6 +88,28 @@ def guardia(provincia: str, fecha: str | None = None, municipio: str | None = No
         "aviso": (f"{motivo} Consulta la web oficial de guardias_url. farmacias es null porque no se ha "
                   "consultado, no porque no haya ninguna de guardia. En una urgencia sanitaria, llama al 112."),
     }
+
+
+def _ahora() -> dt.datetime:
+    return dt.datetime.now(MADRID).replace(tzinfo=None)
+
+
+def _abierta(f: dict[str, Any], ahora: dt.datetime) -> bool | None:
+    """True/False si se sabe por el horario; None si la fuente no da horas (p. ej. guardias localizadas)."""
+    h = f["horario"]
+    if not h["inicio"] or not h["fin"]:
+        return None
+    return dt.datetime.fromisoformat(h["inicio"]) <= ahora < dt.datetime.fromisoformat(h["fin"])
+
+
+def _de_ayer_aun_abiertas(modulo: ModuleType, p: dict[str, str], dia: dt.date, municipio: str | None,
+                          transport: httpx.BaseTransport | None, ahora: dt.datetime) -> list[dict[str, Any]]:
+    """De madrugada, las guardias de 24 h o de noche que empezaron ayer siguen abiertas: las añadimos."""
+    try:
+        r = modulo.consultar(p, dia - dt.timedelta(days=1), municipio, transport=transport)
+    except (SinCobertura, CLIError):
+        return []
+    return [f for f in r["farmacias"] if f["horario"]["fin"] and dt.datetime.fromisoformat(f["horario"]["fin"]) > ahora]
 
 
 def provincias() -> dict[str, Any]:

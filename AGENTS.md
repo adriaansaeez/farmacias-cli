@@ -11,7 +11,9 @@ medicamento. Usa solo el CLI (o las herramientas MCP equivalentes). Todo lo que 
 2. **No inventes farmacias de guardia.** Si `guardia` devuelve `"cobertura": "enlace_oficial"` y `"farmacias": null`,
    NO sabes cuál está de guardia: dale `guardias_url` y explícale que es la web oficial de su colegio.
 3. **Mira el horario.** `horario.inicio` y `horario.fin` dicen cuándo está de guardia cada una (la lista puede
-   incluir el turno de la noche anterior). Si `nombre` o `telefono` son null, la fuente no los publica: no los
+   incluir el turno de la noche anterior). Si la consulta es de hoy, `abierta_ahora` lo dice directamente (null si
+   la fuente no da horas, como en las guardias localizadas). Sin `--fecha`, de madrugada se incluyen también las
+   guardias de ayer que siguen abiertas. Si `nombre` o `telefono` son null, la fuente no los publica: no los
    inventes. Si la provincia pide municipio, el error trae `details.poblaciones` o `details.candidatas`: pregunta
    a la persona cuál es el suyo.
 4. Muestra siempre el `aviso` que acompaña a cada respuesta cuando sea relevante.

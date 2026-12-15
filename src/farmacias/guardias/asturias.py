@@ -18,6 +18,7 @@ from .comun import coincide, farmacia, hhmm, hoy, tramo
 URL = "https://www.farmasturias.org/GESCOF/cms/Guardias/FarmaciaBuscar.asp?IdMenu=355"
 FUENTE = "Colegio Oficial de Farmacéuticos del Principado de Asturias"
 PROVINCIAS = {"33"}
+INCLUYE_NOCHE_ANTERIOR = True
 
 
 def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
@@ -45,6 +46,8 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
             ayer = "ayer" in (horario or "").lower()
             if ayer and "de la noche" in (horario or "").lower():
                 horas = ["22:00", horas[1] if len(horas) > 1 else "09:30"]
+            if "24 horas" in (horario or "").lower():
+                localizada, horas = False, ["00:00", "00:00"]
             t = tramo(dia, *(horas[:2] if len(horas) >= 2 and not localizada else (None, None)), inicio_ayer=ayer)
             out.append(farmacia(
                 nombre=el.find(class_="TituloResultado").get_text(), municipio=municipio, zona=localidad,

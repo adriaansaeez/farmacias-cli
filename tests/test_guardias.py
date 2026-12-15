@@ -31,10 +31,15 @@ def transporte(rutas: dict[str, bytes]):
     return httpx.MockTransport(handler), llamadas
 
 
+def fijar_ahora(monkeypatch, momento: dt.datetime):
+    for mod in (comun, castellon, asturias, madrid, guardias):
+        monkeypatch.setattr(mod, "hoy", lambda: momento.date(), raising=False)
+    monkeypatch.setattr(guardias, "_ahora", lambda: momento)
+
+
 @pytest.fixture
 def hoy_es_15(monkeypatch):
-    for mod in (comun, castellon, asturias, madrid, guardias):
-        monkeypatch.setattr(mod, "hoy", lambda: DIA, raising=False)
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 14, 10))
 
 
 # --- CGCOF -------------------------------------------------------------------------------------------
@@ -60,6 +65,9 @@ def test_cgcof_malaga_capital_por_zona():
     r = guardias.guardia("29", "2026-12-15", "Málaga", transport=t)
     assert llamadas[-1].url.params["vzona"] == "29000001"
     assert r["total"] > 50 and all(f["id_fuente"] for f in r["farmacias"])
+    # Las de noche van en <li> dentro de <tr> sin cerrar: antes se perdían.
+    noche = [f for f in r["farmacias"] if f["horario"]["inicio"] == "2026-12-15T22:00"]
+    assert len(noche) == 6 and all(f["horario"]["fin"] == "2026-12-16T09:30" for f in noche)
 
 
 def test_cgcof_pide_municipio_y_sugiere():
@@ -117,6 +125,23 @@ def test_madrid_capital(hoy_es_15):
     assert f24["nombre"] is None and f24["telefono"]
 
 
+def test_de_madrugada_incluye_las_de_ayer_que_siguen_abiertas(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 2, 0))
+    t, _ = transporte({"datos.madrid.es": raw("madrid_guardias.csv")})
+    r = guardias.guardia("madrid", transport=t)
+    de_ayer = [f for f in r["farmacias"] if f["horario"]["inicio"] == "2026-12-14T09:30"]
+    assert de_ayer and all(f["horario"]["fin"] == "2026-12-15T09:30" for f in de_ayer)
+    assert all(f["abierta_ahora"] for f in de_ayer)
+    assert not any(f["abierta_ahora"] for f in r["farmacias"] if f["horario"]["inicio"] == "2026-12-15T09:30")
+
+
+def test_con_fecha_explicita_no_mezcla_dias(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 2, 0))
+    t, _ = transporte({"datos.madrid.es": raw("madrid_guardias.csv")})
+    r = guardias.guardia("madrid", "2026-12-15", transport=t)
+    assert r["total"] == 63
+
+
 def test_madrid_otro_municipio_da_enlace(hoy_es_15):
     t, llamadas = transporte({})
     r = guardias.guardia("madrid", "2026-12-15", "Alcalá de Henares", transport=t)
@@ -151,6 +176,7 @@ def test_asturias_oviedo(hoy_es_15):
     assert f["telefono"] == "985204199"
     assert f["direccion"] == "C/ SACRAMENTO 17" and f["codigo_postal"] == "33008" and f["id_fuente"] == "243"
     assert f["horario"]["inicio"] == "2026-12-14T22:00" and f["horario"]["fin"] == "2026-12-15T09:30"
+    assert f["abierta_ahora"] is False  # a las 14:10 ese turno ya acabó
 
 
 def test_asturias_toda_la_region_y_otra_fecha_por_post(hoy_es_15):

@@ -16,6 +16,8 @@ from .comun import coincide, farmacia, norm, tramo
 
 API = "https://farmaciasdeguardia.cofcam.es/api.php"
 FUENTE = "Colegios de Farmacéuticos de Castilla-La Mancha (COFCAM)"
+# La fuente ya incluye los turnos que empezaron la noche anterior.
+INCLUYE_NOCHE_ANTERIOR = True
 PROVINCIAS = {"02": "Albacete", "13": "Ciudad Real", "16": "Cuenca", "19": "Guadalajara", "45": "Toledo"}
 
 

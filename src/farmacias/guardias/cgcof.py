@@ -67,7 +67,8 @@ def parsear(html: bytes, dia: dt.date) -> list[dict[str, Any]]:
         if not contenido:
             continue
         horario = localidad = None
-        for el in contenido.children:
+        # find_all y no .children: en las guardias de noche la web mete cada <li> en un <tr> sin cerrar.
+        for el in contenido.find_all(["div", "li"]):
             if getattr(el, "name", None) == "div":
                 texto = " ".join(el.get_text().split())
                 if texto.lower().startswith("de ") or re.search(r"\d{1,2}[:.,]\d{2}", texto):
