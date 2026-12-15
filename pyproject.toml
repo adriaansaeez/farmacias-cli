@@ -1,0 +1,31 @@
+[project]
+name = "farmacias-cli"
+version = "0.1.0"
+description = "CLI JSON y servidor MCP para consultar farmacias, farmacias de guardia y medicamentos en España"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "adriaansaeez" }]
+keywords = ["farmacias", "guardia", "cima", "aemps", "spain", "cli", "mcp", "agents"]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "typer>=0.15",
+    "mcp>=2.3,<3",
+    "beautifulsoup4>=4.12",
+]
+
+[project.scripts]
+farmacias = "farmacias.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "farmacias"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+markers = ["live: llama a webs reales; se salta salvo FARMACIAS_LIVE=1"]

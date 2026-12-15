@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html id="ie8" lang="es"><![endif]-->
+<!--[if !(IE 8) ]><!-->
+<html lang="es">
+<!--<![endif]-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="shortcut icon" href="../icon/favicon.ico" />
+
+    <title>Farmacéuticos - Consejo General de Colegio Farmacéuticos</title>
+
+	<!-- CSS -->
+  <link rel="stylesheet" href="../style/css/stacktable.css">
+  <link rel="stylesheet" href="../style/css/slick.css">
+	<link rel="stylesheet" href="../style/css/style.css">
+	<!-- FIN CSS -->
+
+    <!--[if lt IE 9]>
+        <script src="../js/libraries/html5shiv.js"></script>
+        <script src="../js/libraries/respond.min.js"></script>
+    <![endif]-->
+</head>
+<!--[if IE 8]><body class="desktopScreen"><![endif]-->
+<!--[if !(IE 8) ]><!-->
+<body>
+<!--<![endif]-->
+<div id="general">
+
+   <div class="overlay"></div>
+
+
+<!-- HEADER -->
+<header class="header header-color_green">
+  <div class="inner">
+    <div class="header-top_fixed header-top_bg" style="background-image: url('../style/css/gfx/bg-fguardia.png')">
+      <div class="header-top">
+        <!-- LOGO -->
+        <div class="logo">
+          <a href="https://farmaceuticos.com/"><img src="../img/logo.png" alt="Consejo General de Colegio Farmacéuticos"></a>
+        </div>
+      </div>
+    </div>
+    <div class="header-bottom header-bottom_grey header-bottom_inner">
+      <div class="header-bottom_bg" >
+        <!-- TITLE -->
+        <div class="wrapper-title title-limit">
+          <h1 class="title">Farmacias de guardia</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+
+<section class="module-wysiwyg">
+  <div class="inner">
+   <div class="module-wysiwyg_content">
+    <header class="module-wysiwyg_header module-wysiwyg_fullwidth">
+      <div class="header-top">
+        <h2 class="subtitle">LA RIOJA</h2>
+      </div>
+    </header>
+	 
+      <div class="row" style="margin-top:20px">
+		  <p> Seleccione la zona o poblaci&oacute;n:</p>
+	  </div>
+    
+   
+       
+      <div class="forms" style="width:100%; max-width:100%">
+        <form method="GET" action="../Guardias.asp" name="mapa">
+			<input type="hidden" name="date" value="12/15/2026"> 
+			<input type="hidden" name="provincia" value="26"> 
+          <div class="row" style="width:100%;">
+            <div class="field" style="">
+				<span style="font-weight:bold">Fecha</span><br />
+				<div class="wrapper-datepicker">
+					<img src="../img/ico-calendar.png" alt="Fecha">
+					<input type="text" name="datepicker" id="datepicker" class="i-datepicker">
+				</div>
+            </div>
+            <div class="field" style="min-width:39%">
+  			  <span style="font-weight:bold">Zona o distrito</span><br />
+              <div class="wrapper-select icon-arrow">
+                <select name="vzona">
+                  <option value="0" selected disabled>Selecciona una zona</option>
+					
+				  <option value="26000007">Albelda de Iregua-Alberite</option>
+				  
+				  <option value="26000002">Alfaro</option>
+				  
+				  <option value="26000004">Arnedo</option>
+				  
+				  <option value="26000005">Ausejo-Murillo de R&#237;o Leza</option>
+				  
+				  <option value="26000003">Calahorra</option>
+				  
+				  <option value="26000009">Cenicero-Navarrete</option>
+				  
+				  <option value="26000001">Cervera del R&#237;o Alhama</option>
+				  
+				  <option value="26000012">Haro</option>
+				  
+				  <option value="26000013">Logro&#241;o</option>
+				  
+				  <option value="26000010">N&#225;jera</option>
+				  
+				  <option value="26000006">San Rom&#225;n de Cameros</option>
+				  
+				  <option value="26000011">Santo Domingo de la Calzada-Ezcaray</option>
+				  
+				  <option value="26000008">Torrecilla en Cameros</option>
+				  
+                </select>
+              </div>
+            </div>
+            <div class="field" style="min-width:39%">
+  			  <span style="font-weight:bold">Poblaci&oacute;n</span><br />
+              <div class="wrapper-select icon-arrow">
+                <select name="vpoblacion">
+                  <option value="0" selected disabled>Selecciona una población</option>
+				  
+				  <option value="26000012">Abalos</option>
+				  
+				  <option value="26000027">Agoncillo</option>
+				  
+				  <option value="26000033">Aguilar del R&#237;o Alhama</option>
+				  
+				  <option value="26000048">Ajamil</option>
+				  
+				  <option value="26000051">Albelda de Iregua</option>
+				  
+				  <option value="26000064">Alberite</option>
+				  
+				  <option value="26000070">Alcanadre</option>
+				  
+				  <option value="26000086">Aldeanueva de Ebro</option>
+				  
+				  <option value="26000099">Alesanco</option>
+				  
+				  <option value="26000103">Ales&#243;n</option>
+				  
+				  <option value="26000110">Alfaro</option>
+				  
+				  <option value="26000125">Almarza de Cameros</option>
+				  
+				  <option value="26000131">Anguciana</option>
+				  
+				  <option value="26000146">Anguiano</option>
+				  
+				  <option value="26000159">Arenzana de Abajo</option>
+				  
+				  <option value="26000162">Arenzana de Arriba</option>
+				  
+				  <option value="26000178">Arnedillo</option>
+				  
+				  <option value="26000184">Arnedo</option>
+				  
+				  <option value="26000197">Arr&#250;bal</option>
+				  
+				  <option value="26000201">Ausejo</option>
+				  
+				  <option value="26000218">Autol</option>
+				  
+				  <option value="26000223">Azofra</option>
+				  
+				  <option value="26000239">Badar&#225;n</option>
+				  
+				  <option value="26000244">Ba&#241;ares</option>
+				  
+				  <option value="26000260">Ba&#241;os de R&#237;o Tob&#237;a</option>
+				  
+				  <option value="26000257">Ba&#241;os de Rioja</option>
+				  
+				  <option value="26000276">Berceo</option>
+				  
+				  <option value="26000282">Bergasa</option>
+				  
+				  <option value="26000295">Bergasillas Bajera</option>
+				  
+				  <option value="26000309">Bezares</option>
+				  
+				  <option value="26000316">Bobadilla</option>
+				  
+				  <option value="26000321">Brieva de Cameros</option>
+				  
+				  <option value="26000337">Bri&#241;as</option>
+				  
+				  <option value="26000342">Briones</option>
+				  
+				  <option value="26000355">Cabez&#243;n de Cameros</option>
+				  
+				  <option value="26000368">Calahorra</option>
+				  
+				  <option value="26000374">Camprov&#237;n</option>
+				  
+				  <option value="26000380">Canales de la Sierra</option>
+				  
+				  <option value="26000393">Canillas de R&#237;o Tuerto</option>
+				  
+				  <option value="26000407">Ca&#241;as</option>
+				  
+				  <option value="26000414">C&#225;rdenas</option>
+				  
+				  <option value="26000429">Casalarreina</option>
+				  
+				  <option value="26000435">Casta&#241;ares de Rioja</option>
+				  
+				  <option value="26000440">Castroviejo</option>
+				  
+				  <option value="26000453">Cellorigo</option>
+				  
+				  <option value="26000466">Cenicero</option>
+				  
+				  <option value="26000472">Cervera del R&#237;o Alhama</option>
+				  
+				  <option value="26000488">Cidam&#243;n</option>
+				  
+				  <option value="26000491">Cihuri</option>
+				  
+				  <option value="26000504">Cirue&#241;a</option>
+				  
+				  <option value="26000511">Clavijo</option>
+				  
+				  <option value="26000526">Cordov&#237;n</option>
+				  
+				  <option value="26000532">Corera</option>
+				  
+				  <option value="26000547">Cornago</option>
+				  
+				  <option value="26000550">Corporales</option>
+				  
+				  <option value="26000563">Cuzcurrita de R&#237;o Tir&#243;n</option>
+				  
+				  <option value="26000579">Daroca de Rioja</option>
+				  
+				  <option value="26000585">Enciso</option>
+				  
+				  <option value="26000598">Entrena</option>
+				  
+				  <option value="26000602">Estollo</option>
+				  
+				  <option value="26000619">Ezcaray</option>
+				  
+				  <option value="26000624">Foncea</option>
+				  
+				  <option value="26000630">Fonzaleche</option>
+				  
+				  <option value="26000645">Fuenmayor</option>
+				  
+				  <option value="26000658">Galb&#225;rruli</option>
+				  
+				  <option value="26000661">Galilea</option>
+				  
+				  <option value="26000677">Gallinero de Cameros</option>
+				  
+				  <option value="26000683">Gimileo</option>
+				  
+				  <option value="26000696">Gra&#241;&#243;n</option>
+				  
+				  <option value="26000700">Gr&#225;valos</option>
+				  
+				  <option value="26000717">Haro</option>
+				  
+				  <option value="26000722">Herce</option>
+				  
+				  <option value="26000738">Herram&#233;lluri</option>
+				  
+				  <option value="26000743">Herv&#237;as</option>
+				  
+				  <option value="26000756">Hormilla</option>
+				  
+				  <option value="26000769">Hormilleja</option>
+				  
+				  <option value="26000775">Hornillos de Cameros</option>
+				  
+				  <option value="26000781">Hornos de Moncalvillo</option>
+				  
+				  <option value="26000794">Hu&#233;rcanos</option>
+				  
+				  <option value="26000808">Igea</option>
+				  
+				  <option value="26000815">Jal&#243;n de Cameros</option>
+				  
+				  <option value="26000820">Laguna de Cameros</option>
+				  
+				  <option value="26000836">Lagunilla del Jubera</option>
+				  
+				  <option value="26000841">Lardero</option>
+				  
+				  <option value="26000867">Ledesma de la Cogolla</option>
+				  
+				  <option value="26000873">Leiva</option>
+				  
+				  <option value="26000889">Leza de R&#237;o Leza</option>
+				  
+				  <option value="26000892">Logro&#241;o</option>
+				  
+				  <option value="26000913">Lumbreras</option>
+				  
+				  <option value="26000928">Manjarr&#233;s</option>
+				  
+				  <option value="26000934">Mansilla de la Sierra</option>
+				  
+				  <option value="26000949">Manzanares de Rioja</option>
+				  
+				  <option value="26000952">Matute</option>
+				  
+				  <option value="26000965">Medrano</option>
+				  
+				  <option value="26000987">Munilla</option>
+				  
+				  <option value="26000990">Murillo de R&#237;o Leza</option>
+				  
+				  <option value="26001004">Muro de Aguas</option>
+				  
+				  <option value="26001011">Muro en Cameros</option>
+				  
+				  <option value="26001026">N&#225;jera</option>
+				  
+				  <option value="26001032">Nalda</option>
+				  
+				  <option value="26001047">Navaj&#250;n</option>
+				  
+				  <option value="26001050">Navarrete</option>
+				  
+				  <option value="26001063">Nestares</option>
+				  
+				  <option value="26001079">Nieva de Cameros</option>
+				  
+				  <option value="26001098">Och&#225;nduri</option>
+				  
+				  <option value="26001085">Oc&#243;n</option>
+				  
+				  <option value="26001102">Ojacastro</option>
+				  
+				  <option value="26001119">Ollauri</option>
+				  
+				  <option value="26001124">Ortigosa de Cameros</option>
+				  
+				  <option value="26001130">Pazuengos</option>
+				  
+				  <option value="26001145">Pedroso</option>
+				  
+				  <option value="26001158">Pinillos</option>
+				  
+				  <option value="26001177">Pradej&#243;n</option>
+				  
+				  <option value="26001183">Pradillo</option>
+				  
+				  <option value="26001196">Pr&#233;jano</option>
+				  
+				  <option value="26001200">Quel</option>
+				  
+				  <option value="26001217">Rabanera</option>
+				  
+				  <option value="26001222">Rasillo de Cameros (El)</option>
+				  
+				  <option value="26001238">Redal (El)</option>
+				  
+				  <option value="26001243">Ribafrecha</option>
+				  
+				  <option value="26001836">Rincon de Olivedo (Cervera)</option>
+				  
+				  <option value="26001256">Rinc&#243;n de Soto</option>
+				  
+				  <option value="26001269">Robres del Castillo</option>
+				  
+				  <option value="26001275">Rodezno</option>
+				  
+				  <option value="26001281">Sajazarra</option>
+				  
+				  <option value="26001294">San Asensio</option>
+				  
+				  <option value="26001308">San Mill&#225;n de la Cogolla</option>
+				  
+				  <option value="26001315">San Mill&#225;n de Y&#233;cora</option>
+				  
+				  <option value="26001320">San Rom&#225;n de Cameros</option>
+				  
+				  <option value="26001392">San Torcuato</option>
+				  
+				  <option value="26001428">San Vicente de la Sonsierra</option>
+				  
+				  <option value="26001341">Santa Coloma</option>
+				  
+				  <option value="26001354">Santa Engracia del Jubera</option>
+				  
+				  <option value="26001367">Santa Eulalia Bajera</option>
+				  
+				  <option value="26001389">Santo Domingo de la Calzada</option>
+				  
+				  <option value="26001406">Santurde de Rioja</option>
+				  
+				  <option value="26001413">Santurdejo</option>
+				  
+				  <option value="26001434">Sojuela</option>
+				  
+				  <option value="26001449">Sorzano</option>
+				  
+				  <option value="26001452">Sot&#233;s</option>
+				  
+				  <option value="26001465">Soto en Cameros</option>
+				  
+				  <option value="26001471">Terroba</option>
+				  
+				  <option value="26001487">Tirgo</option>
+				  
+				  <option value="26001490">Tob&#237;a</option>
+				  
+				  <option value="26001503">Tormantos</option>
+				  
+				  <option value="26001531">Torre en Cameros</option>
+				  
+				  <option value="26001510">Torrecilla en Cameros</option>
+				  
+				  <option value="26001525">Torrecilla sobre Alesanco</option>
+				  
+				  <option value="26001546">Torremontalbo</option>
+				  
+				  <option value="26001559">Treviana</option>
+				  
+				  <option value="26001578">Tricio</option>
+				  
+				  <option value="26001584">Tudelilla</option>
+				  
+				  <option value="26001601">Uru&#241;uela</option>
+				  
+				  <option value="26001618">Valdemadera</option>
+				  
+				  <option value="26001623">Valga&#241;&#243;n</option>
+				  
+				  <option value="26001639">Ventosa</option>
+				  
+				  <option value="26001644">Ventrosa</option>
+				  
+				  <option value="26001657">Viguera</option>
+				  
+				  <option value="26001660">Villalba de Rioja</option>
+				  
+				  <option value="26001676">Villalobar de Rioja</option>
+				  
+				  <option value="26001682">Villamediana de Iregua</option>
+				  
+				  <option value="26001695">Villanueva de Cameros</option>
+				  
+				  <option value="26001709">Villar de Arnedo (El)</option>
+				  
+				  <option value="26001716">Villar de Torre</option>
+				  
+				  <option value="26001721">Villarejo</option>
+				  
+				  <option value="26001737">Villarroya</option>
+				  
+				  <option value="26001742">Villarta-Quintana</option>
+				  
+				  <option value="26001755">Villavelayo</option>
+				  
+				  <option value="26001768">Villaverde de Rioja</option>
+				  
+				  <option value="26001774">Villoslada de Cameros</option>
+				  
+				  <option value="26001780">Viniegra de Abajo</option>
+				  
+				  <option value="26001793">Viniegra de Arriba</option>
+				  
+				  <option value="26001807">Zarrat&#243;n</option>
+				  
+				  <option value="26001814">Zarzosa</option>
+				  
+				  <option value="26001835">Zorraqu&#237;n</option>
+				  
+                </select>
+              </div>
+            </div>
+		</div>
+		<div class="row" style="">
+            <div class="field">
+              <a href="javascript:window.history.back()" class="back icon-arrowc">Volver</a>
+            </div>
+            <div class="field" >
+              <button class="btn-submit" type="button" value="" onclick="JavaScript:control('1')" style="cursor: pointer;"> Buscar </button>
+            </div>
+		</div>
+
+        </form>
+      </div>
+		<div id="divGuardias" style="display:block;">
+		</div>
+	</div>
+   </div>
+</section>
+
+
+
+</div><!--/#general-->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+	<script type="text/javascript" src="../style/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="../style/js/stacktable.js"></script>
+	<script type="text/javascript" src="../style/js/slick.min.js"></script>
+	<script type="text/javascript" src="../style/js/style.js"></script>
+</body>
+</html>
+
+
+<script type="text/javascript">
+  $( function() {
+	var d = new Date();
+
+	var month = d.getMonth()+1;
+	var day = d.getDate();
+
+	var output = (day<10 ? '0' : '') + day + '/' +
+		(month<10 ? '0' : '') + month + '/' +
+		d.getFullYear() ;	
+	$("#datepicker").val(output);
+  } );
+</script>
+<script language="JavaScript">
+
+function control(varcontrol,varzona)
+
+{
+    console.log(varzona);
+	var vdia = $("#datepicker").datepicker('getDate').getDate();  
+	var vmes = $("#datepicker").datepicker('getDate').getMonth()+1;  
+	var vanual = $("#datepicker").datepicker('getDate').getYear()+1900;  
+    var vprovincia = document.mapa.provincia.value
+    var vzona = document.mapa.vzona.options[document.mapa.vzona.selectedIndex].value
+    var vpoblacion = document.mapa.vpoblacion.options[document.mapa.vpoblacion.selectedIndex].value
+	
+	if (varcontrol == "1" && vzona == "0" && vpoblacion != "0")
+		varcontrol = "2";
+
+    console.log(vanual);
+	varurl = ""
+	if (varcontrol == "0")
+    {
+      var vzona = varzona
+      if (vzona == "")
+          {
+            alert("Seleccione Zona - Distrito");
+            document.mapa.vzona.focus();
+          }
+      else {
+          var vfecha = vdia + "/" + vmes + "/" + vanual
+          varurl = "../GuardiasNew.asp?date=" + vfecha + "&vzona=" + vzona  + "&vmenu=1&provincia=" + vprovincia
+          //window.location= varurl
+      }
+    }
+    if (varcontrol == "1")
+    {
+      console.log(vzona);
+      if (vzona == "")
+          {
+            alert("Seleccione Zona - Distrito");
+            document.mapa.vzona.focus();
+          }
+      else {
+          var vfecha = vdia + "/" + vmes + "/" + vanual
+          varurl = "../GuardiasNew.asp?date=" + vfecha + "&vzona=" + vzona + "&vmenu=1&provincia=" + vprovincia
+          //window.location= varurl
+      }
+    }
+	if (varcontrol == "2")
+    {
+		if (vpoblacion == "")
+		{
+            alert("Seleccione Población");
+            document.mapa.vpoblacion.focus();
+        }
+
+		else {
+			var vfecha = vdia + "/" + vmes + "/" + vanual
+            varurl = "../GuardiasNew.asp?date=" + vfecha + "&vpoblacion=" + vpoblacion + "&vmenu=1&provincia=" + vprovincia
+			//window.location= varurl
+        }
+    }
+	if (varurl != "") {
+		console.log(varurl);
+		$("#divGuardias").load(varurl, function(responseTxt, statusTxt, xhr){
+			//showLoading();
+			if(statusTxt == "success"){
+				//hideLoading();
+				$('#divGuardias').css('display', 'block');
+			}
+		});	
+	}
+	
+	
+ }
+ </Script>
+

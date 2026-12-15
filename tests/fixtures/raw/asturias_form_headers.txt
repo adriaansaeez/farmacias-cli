@@ -1,0 +1,11 @@
+HTTP/2 200 
+cache-control: no-cache
+pragma: no-cache
+content-type: text/html
+expires: Tue, 15 Dec 2026 13:03:37 GMT
+server: Microsoft-IIS/10.0
+set-cookie: ASPSESSIONIDQGTBDDCA=OMITIDO; secure; path=/
+x-powered-by: ASP.NET
+date: Tue, 15 Dec 2026 13:03:40 GMT
+content-length: 190713
+

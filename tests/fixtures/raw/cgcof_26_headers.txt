@@ -1,0 +1,9 @@
+HTTP/2 200 
+cache-control: private
+content-type: text/html
+server: Microsoft-IIS/10.0
+set-cookie: ASPSESSIONIDCESTTQCD=OMITIDO; secure; path=/
+x-powered-by: ASP.NET
+date: Tue, 15 Dec 2026 13:02:53 GMT
+content-length: 18401
+
