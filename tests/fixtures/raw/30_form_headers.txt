@@ -1,0 +1,46 @@
+HTTP/1.1 301 Moved Permanently
+Date: Tue, 15 Dec 2026 15:27:02 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Set-Cookie: PHPSESSID=OMITIDO; path=/; HttpOnly
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: wordpress_test_cookie=OMITIDO; path=/
+strict-transport-security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1;mode=block
+Permissions-Policy: private-state-token-redemption=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com"), private-state-token-issuance=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com")
+Content-Security-Policy-Report-Only: default-src https: 'unsafe-inline' 'unsafe-eval'
+Referrer-Policy: no-referrer
+RedirectType: Quick Page Post Redirect - Individual
+X-Redirect-By: WordPress
+Location: https://guardias.cofrm.com
+Vary: Accept-Encoding
+Connection: keep-alive
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+
+HTTP/2 200 
+server: nginx/1.24.0 (Ubuntu)
+date: Tue, 15 Dec 2026 15:27:04 GMT
+content-type: text/html;charset=UTF-8
+vary: Origin
+vary: Access-Control-Request-Method
+vary: Access-Control-Request-Headers
+last-modified: Wed, 08 Apr 2026 10:38:24 GMT
+x-content-type-options: nosniff
+x-xss-protection: 0
+cache-control: no-cache, no-store, max-age=0, must-revalidate
+pragma: no-cache
+expires: 0
+strict-transport-security: max-age=31536000 ; includeSubDomains
+x-frame-options: DENY
+content-language: en-US
+content-security-policy: frame-ancestors 'self' https://web.cofrm.com
+x-frame-options: SAMEORIGIN
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+content-encoding: gzip
+

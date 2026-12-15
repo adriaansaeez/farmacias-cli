@@ -1,0 +1,17 @@
+HTTP/2 200 
+x-powered-by: PHP/8.3.37
+expires: Thu, 19 Nov 1981 08:52:00 GMT
+cache-control: no-store, no-cache, must-revalidate
+pragma: no-cache
+link: <https://www.cofgipuzkoa.eus/wp-json/>; rel="https://api.w.org/", <https://www.cofgipuzkoa.eus/wp-json/wp/v2/pages/21117>; rel="alternate"; title="JSON"; type="application/json", <https://www.cofgipuzkoa.eus/?p=21117>; rel=shortlink
+set-cookie: __wpdm_client=OMITIDO; path=/; domain=www.cofgipuzkoa.eus; secure; HttpOnly
+set-cookie: openpopup=OMITIDO
+set-cookie: PHPSESSID=OMITIDO; path=/
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+content-type: text/html; charset=UTF-8
+date: Tue, 15 Dec 2026 15:27:02 GMT
+server: Apache
+

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+  <head>
+  
+    <link href="https://fonts.googleapis.com/css?family=Domine|Montserrat" rel="stylesheet">
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="Página web del Colegio Oficial de Farmacéuticos de la provincia de Lugo. Puedes consultar información de interés relativo a las farmacias de nuestra provincia." />
+
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/propio.css">
+    <!--FontAwesone-->
+    <link href="fontawesome/css/all.css" rel="stylesheet">
+    <!--Firma certificado-->
+	<script type="text/javascript" src="validae/miniapplet.js"></script>
+    <!--jquery-->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <!--Select2 -->
+  	<link href="css/select2.min.css" rel="stylesheet" />
+  	<!--Datatables-->
+  	<link rel="stylesheet" type="text/css" href="recursos/DataTables/datatables.css">
+		<script type="text/javascript" charset="utf8" src="recursos/DataTables/datatables.js"></script>
+		<script src="admin/privatearea/js/ckeditor/ckeditor.js"></script>
+    
+    <link rel="icon" href="img/favicon.ico" type="image/png" sizes="16x16">
+
+    <title>Colegio Oficial de Farmacéuticos de Lugo</title>
+  </head>
+  <body>
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v10.0" nonce="4ecK6RhR"></script>
+	<nav class="navbar navbar-expand-lg navbar-light bg fixed-top">
+	  <div class="container">
+	    <a class="navbar-brand" href="index">
+	          <img src="img/logo.png" width="200px" alt="Colegio Oficial de Farmacéuticos de Lugo">
+	        </a>
+	    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+	          <span class="navbar-toggler-icon"></span>
+	        </button>
+	    <div class="collapse navbar-collapse" id="navbarResponsive">
+	      <ul class="navbar-nav ml-auto">
+	        <li class="nav-item active">
+	          <a class="nav-link" href="index">Inicio
+	                <span class="sr-only">(current)</span>
+	              </a>
+	        </li>
+	        	<li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+	          El Colegio
+	        </a>
+	        <div class="dropdown-menu">
+	          <!--<a class="dropdown-item" href="servicios-colegiales">Servicios Colegiales</a>-->
+	          <a class="dropdown-item" href="junta">Junta de Gobierno</a>
+	          <a class="dropdown-item" href="estatutos">Estatutos</a>
+	        </div>
+	      </li>
+	      <li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+	          Tu farmacéutico te informa
+	        </a>
+	        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+	          <a class="dropdown-item" href="campanas">Campañas</a>
+	          <a class="dropdown-item" href="consejos-salud">Consejos de Salud</a>
+			  <a class="dropdown-item" href="vacunacion">Calendario de inmunización</a>
+	          <!--<a class="dropdown-item" href="vacunacion-infantil">Calendario de vacunación Infantil</a>
+	          <a class="dropdown-item" href="vacunacion-adultos">Calendario de vacunación Adultos</a>-->
+	        </div>
+	      </li>
+	      <li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+	          eReceita
+	        </a>
+	        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+	          <a class="dropdown-item" href="docs/121_SGSI_1_Política_de_seguridad_v 4_6.pdf">Política de seguridad</a>
+	          <a class="dropdown-item" href="solicitud-web-farmacia">Solicitud Apertura Farmacia</a>
+	          <a class="dropdown-item" href="solicitud-web-empresa">Solicitud Apertura empresa</a>
+	        </div>
+	      </li>
+	      <li class="nav-item dropdown">
+	        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+	          Farmacias
+	        </a>
+	        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+	          <a class="dropdown-item" href="farmacia-guardia">Farmacias de Guardia</a>
+	          <a class="dropdown-item" href="farmacias-spd">Farmacias que elaboran SPD</a>
+	          <!--<a class="dropdown-item" href="farmacias-test-adultos">Farmacias que realizan test de antígenos</a>-->
+	          <a class="dropdown-item" href="listado-farmacias">Listado de farmacias</a>
+	        </div>
+	      </li>
+	        <li class="nav-item dropdown">
+		        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+		          Ventanilla Única
+		        </a>
+		        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+		          <a class="dropdown-item" href="solicitud-colegiacion">Alta Colegiación</a>
+				  <a class="dropdown-item" href="https://sede.coflugo.org">Oficina Virtual</a>
+		          <a class="dropdown-item" href="sugerencias-reclamaciones">Sugerencias/Reclamaciones</a>
+		          <a class="dropdown-item" href="registro-colegiados">Registro Colegiados</a>
+		        </div>
+		      </li>
+			  <li class="nav-item active">
+	          <a class="nav-link" href="https://owa.farmaceuticos.com/">Correo
+	                
+	              </a>
+	        </li><li class="nav-item">
+		          <a class="nav-link" data-toggle="modal" data-target="#ModalIniciarSesion" style="cursor:pointer"><i class="fas fa-lock"></i> Iniciar Sesión</a>
+		        </li>
+				
+	      </ul>
+	    </div>
+	  </div>
+	</nav>
+  <script type="text/javascript">
+    function loadPage(latitud,longitud){
+     var frame = $('#frame');
+     var url = 'https://maps.google.com/?q='+latitud+','+longitud+'&z=25&t=m&output=embed';
+     frame.attr('src',url).show();
+    }
+
+    function DefaultPage(){
+     var frame = $('#frame');
+     var url = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d746485.3711477192!2d-7.967716712080434!3d43.04230505816794!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd31b6452e99cd53%3A0x304f58273c9cae0!2sLugo!5e0!3m2!1ses!2ses!4v1602580731403!5m2!1ses!2ses';
+     frame.attr('src',url).show();
+    }
+  </script>
+
+      <!--Captcha-->
+    <script src='https://www.google.com/recaptcha/api.js?render=CLAVE_RECAPTCHA_OMITIDA'> 
+    </script>
+    <script>
+        grecaptcha.ready(function() {
+            grecaptcha.execute('CLAVE_RECAPTCHA_OMITIDA', {action: 'farmacia_guardia'})
+                .then(function(token) {
+                var recaptchaResponse = document.getElementById('recaptchaResponse');
+                recaptchaResponse.value = token;
+            });});
+    </script>
+    <!--Fin captcha-->
+
+  <body onload="DefaultPage()">
+  <div id="cabecera">
+      <div class="container">
+        <div class="row">
+          <h1>FARMACIAS DE GUARDIA</h1>
+        </div>
+      </div>
+    </div>
+  <div id="mapa" class="container">
+    <div class="row">
+      <div class="col-sm-6">
+        <iframe class="iframe" id="frame" height="700px" width="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+      </div>
+      <div class="col-sm-6">
+        <h3>Farmacias de guardia en la provincia de Lugo</h3>
+        <p>Encuentra tu farmacia más cercana.</p>       
+        <p>Selecciona día y municipio.</p>
+        <form id='farmacias' method="POST">
+          <div class="form row">
+            <div class='form-group col-md-3'>
+              <input type="date" class="form-control" style="height: auto !important; padding: 0.6px !important;" name="fecha" placeholder="0"  value=2026-12-15  min= "2022-01-01" required>
+            </div>
+            <div class='form-group col-md-4'>
+              <select name="municipio" required>
+                <option value="">Elige tu opción</option>
+                <option value='95'>Abadín</option><option value='96'>Alfoz</option><option value='97'>Antas de Ulla</option><option value='98'>Baleira</option><option value='160'>Baralla</option><option value='99'>Barreiros</option><option value='100'>Becerreá</option><option value='101'>Begonte</option><option value='102'>Bóveda</option><option value='161'>Burela</option><option value='103'>Carballedo</option><option value='104'>Castro de Rei</option><option value='105'>Castroverde</option><option value='106'>Cervantes</option><option value='107'>Cervo</option><option value='110'>Chantada</option><option value='108'>Corgo (O)</option><option value='109'>Cospeito</option><option value='111'>Folgoso do Courel</option><option value='112'>Fonsagrada (A)</option><option value='113'>Foz</option><option value='114'>Friol</option><option value='116'>Guitiriz</option><option value='117'>Guntín</option><option value='118'>Incio (O)</option><option value='120'>Láncara</option><option value='121'>Lourenzá</option><option value='122'>Lugo</option><option value='123'>Meira</option><option value='124'>Mondoñedo</option><option value='125'>Monforte de Lemos</option><option value='126'>Monterroso</option><option value='127'>Muras</option><option value='128'>Navia de Suarna</option><option value='129'>Negueira de Muñiz</option><option value='130'>Nogais (As)</option><option value='131'>Ourol</option><option value='132'>Outeiro de Rei</option><option value='133'>Palas de Rei</option><option value='134'>Pantón</option><option value='135'>Paradela</option><option value='136'>Páramo (O)</option><option value='137'>Pastoriza (A)</option><option value='138'>Pedrafita do Cebreiro</option><option value='140'>Pobra do Brollón (A)</option><option value='139'>Pol</option><option value='141'>Pontenova (A)</option><option value='142'>Portomarín</option><option value='143'>Quiroga</option><option value='149'>Rábade</option><option value='144'>Ribadeo</option><option value='145'>Ribas de Sil</option><option value='146'>Ribeira de Piquín</option><option value='147'>Riotorto</option><option value='148'>Samos</option><option value='150'>Sarria</option><option value='151'>Saviñao (O)</option><option value='152'>Sober</option><option value='153'>Taboada</option><option value='154'>Trabada</option><option value='155'>Triacastela</option><option value='156'>Valadouro (O)</option><option value='157'>Vicedo (O)</option><option value='158'>Vilalba</option><option value='159'>Viveiro</option><option value='115'>Xermade</option><option value='119'>Xove</option>              </select>
+              <i class="fa fa-chevron-down"></i>
+            </div>
+            <div class='form-group col-md-1'>
+                <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+                <button class="boton" type="submit" name="submit_farmacias_guardia"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+          
+        </form>
+        <div class="resultado">
+                  </div>
+        <!--<a href="#" onclick="loadPage('23.135249','-82.359685')">Abrir iframe</a>-->
+      </div>
+    </div> <!--fin row-->
+  </div><!--fin mapa-->
+
+  
+
+  <!-- Footer -->
+  
+<footer class="footer page-footer font-small blue pt-4">
+	<div class="container-fluid text-center text-md-left">
+	  <div class="row">
+	    <div class="col-md-3 mt-md-0 mt-3">
+			<div style="font-size:13px; text-transform:Uppercase">
+				<h4>Enlaces</h4>
+				<a href="https://validareceta.nodofarma.es/omcPresentations/login.xhtml">SISTEMA DE VALIDACIÓN DE RECETA PAPEL</a><br>
+				<a href="https://edispensacion.nodofarma.es/rmepPresentations/login.xhtml">RECETA PRIVADA</a><br>
+				<a href="https://contingencia.nfverificacion.es/sevemcontPresentations/login.xhtml">NODOFARMA VERIFICACIÓN (SEVEM)</a><br>
+				<a href="https://botplusweb.portalfarma.com/">Bot Plus</a><br>
+				<a href="https://www.mscbs.gob.es/profesionales/nomenclator.do">Consulta Nomenclator</a><br>
+				<a href="https://www.sergas.es/Asistencia-sanitaria?idcatgrupo=11004">Catálogo priorizado de productos farmacéuticos de Galicia</a><br>
+				<a href="https://cimavet.aemps.es/cimavet/medicamentos.do">Centro de Información de Medicamentos Veterinarios</a><br>
+				<a href="https://cima.aemps.es/cima/publico/home.html">Centro de Información de Medicamentos</a><br>
+				<a href="medicamentos-extranjeros">Medicamentos extranjeros</a><br>
+				<a href="https://www.farmaceuticos.com/">Consejo General de Colegios Oficiales de Farmacéuticos</a><br>
+				<a href="https://coronavirus.sergas.es/Informacion-para-a-poboacion">Información Coronavirus</a><br>
+				
+		  </div>
+	      
+	    </div>
+		<div class="col-md-3 mb-md-0 mb-3" style="text-align:center;">
+			<a href="https://www.amaseguros.com/calcular-seguro-farmacias/?utm_source=Referral&utm_medium=Web_NoVida_Colegios&utm_campaign=CalculadoraFarmacias_AMA&utm_content=ColegioFarmaceuticosLugo&utm_term=Banner161x105"><img style="width:161px" src="img/161x105-ama-far-lugo.jpg"></a></br>
+
+			<a href="https://www.unicef.es/donacion-fondo-de-emergencias?ac=AC-5428"><img style="width:161px; margin-top:10px" src="img/unicef.png"></a><br>
+			<a href="https://psn.es/seguros-multirriesgo/farmacia#utm_source=Boton%20corporativo%20COF%20Lugo"><img style="width:161px" src="img/psn.png"></a><br>
+		</div>
+	    <hr class="clearfix w-100 d-md-none pb-3" style="height:0px !important">
+		<div class="col-md-3 mb-md-0 mb-3" style="text-align:center;">
+			<h5 class="text-uppercase">© 2026 Colegio Oficial de Farmacéuticos de Lugo.</h5>
+	      	<p>Todos los derechos reservados</p>
+			<h5 class="text-uppercase">Síguenos en redes</h5>
+	        <ul class="list-unstyled">
+	          <li>
+	            <a href="https://www.facebook.com/coflugo/"><img src="img/facebook.png"></a>
+	          </li>
+	          <li>
+	            <a href="https://www.instagram.com/coflugo/?hl=es/"><img src="img/instagram.png"></a>
+	          </li>
+	        </ul>
+		</div>
+	    <div class="col-md-3 mb-md-0 mb-3" style="text-align:center;">
+			<h5 class="text-uppercase">Contacta</h5>
+	        <ul id="enlaces">
+	          <li>
+	            +34 982 242 613
+	          </li>
+	          <li>
+	            coflugo@coflugo.org</br>
+				facturacion@coflugo.org</br>
+				cim@coflugo.org
+	          </li>
+	        </ul>
+			<li style="margin-top:20px; font-size:12px">
+	            <a href="politica_privacidad" style="margin-right:5px">Política de privacidad</a> 
+				<a href="politica_cookies" style="margin-right:5px">Política de cookies</a><br>
+				<a href="aviso_legal" style="margin-right:5px">Aviso legal</a>
+				<a href="canal_denuncias" style="margin-right:5px">Canal de denuncias</a>
+	        </li>
+		</div>
+	      
+	  </div>
+	</div>
+	</footer>
+	<!--Caja Cookie-->
+  <div id="cajacookies">
+    <p>
+    Esta web usa cookies propias y de terceros para ofrecer un mejor servicio y hacer estadísticas de datos de uso. Acéptalas antes de seguir navegando para poder disfrutar de todos sus contenidos con plena funcionalidad. Si quieres más información o modificar su configuración, visita nuestra<a href="politica_cookies"> Política de Cookies</a>.
+    </p>
+    <button onclick="aceptarCookies()" class="boton"><i class="fa fa-times"></i> Acepto uso de cookies</button>
+  </div>
+  <!--Fin caja cookie-->
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <!--<script src="js/bootstrap.js"></script>-->
+        <!--cookies-->
+    <script>
+    /* ésto comprueba la localStorage si ya tiene la variable guardada */
+    function compruebaAceptaCookies() {
+      if(localStorage.aceptaCookies == "true"){
+        cajacookies.style.display = "none";
+      }
+    }
+
+    /* aquí guardamos la variable de que se ha
+    aceptado el uso de cookies así no mostraremos
+    el mensaje de nuevo */
+    function aceptarCookies() {
+      localStorage.aceptaCookies = "true";
+      cajacookies.style.display = "none";
+    }
+
+    /* ésto se ejecuta cuando la web está cargada */
+    $(document).ready(function () {
+      compruebaAceptaCookies();
+    });
+    </script>
+    <!--Fin Cookies-->
+    <!--Select--><!--Datatables-->
+  	<link rel="stylesheet" type="text/css" href="recursos/DataTables/datatables.css">
+	<script type="text/javascript" charset="utf8" src="recursos/DataTables/datatables.js"></script>
+    <script>
+    $(document).ready(function() {
+	    $(".js-example-basic-single").select2();
+		
+		$("#legislacion").DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": true,
+      "ordering": true,
+      "autoWidth": false,
+      "responsive": true,
+
+      "language": {
+      "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
+    }
+
+    });
+	  });
+
+	</script>
+	<!-- Select2 -->
+	<script src="js/select2.min.js"></script>
+
+
+
+
+  </body>
+  <!-- Modal -->
+  <div class="modal fade" id="ModalIniciarSesion" tabindex="-1" role="dialog" aria-labelledby="ModalIniciarSesion" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Acceso privado</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form method="post">
+            <div class="form-group">
+              <label for="mail">Email</label>
+              <input type="email" class="form-control" id="mail" name="mail" aria-describedby="emailHelp" placeholder="Introduce tu email">
+            </div>
+            <div class="form-group">
+              <label for="pass">Password</label>
+              <input type="password" class="form-control" id="pass" name="pass" placeholder="Introduce tu password">
+            </div>
+            <input type="submit" name="submit" value="Entrar" class="btn boton_verde" />
+            <span style="float:right">
+            	<a class="nav-link" style="cursor:pointer" data-toggle="modal" data-target="#ModalRecuperarContrasena">He olvidado la contraseña</a>
+            </span>
+          </form>
+
+
+        </div>
+      </div>
+  </div>
+</div>
+  <!--Modal -->
+  <!-- Modal -->
+  <div class="modal fade" id="ModalRecuperarContrasena" tabindex="-1" role="dialog" aria-labelledby="ModalRecuperarContrasena" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Recuperar contraseña</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form method="post">
+            <div class="form-group">
+              <label for="mail">Email</label>
+              <input type="email" class="form-control" id="mail" name="mail" aria-describedby="emailHelp" placeholder="Introduce tu email">
+            </div>
+            <div class="form-group">
+              <br>
+              <br>
+            </div>
+            <input type="submit"  name="submit_contrasena" value="Recuperar contraseña" class="btn boton_verde" />
+            
+          </form>
+
+
+        </div>
+      </div>
+  </div>
+</div>
+  <!--Modal -->
+
+    <!-- Footer --> 
+</html>

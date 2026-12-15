@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Cache-Control: private,no-store
+Content-Type: text/html; charset=utf-8
+Set-Cookie: ASP.NET_SessionId=OMITIDO; path=/; secure; HttpOnly; SameSite=Lax
+X-Frame-Options: DENY
+Date: Tue, 15 Dec 2026 15:43:04 GMT
+Content-Length: 23906
+Set-Cookie: GN=OMITIDO; path=/; Httponly; Secure; SameSite=Strict
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Content-Security-Policy: frame-ancestors http://*.admon-cfnavarra.es https://*.admon-cfnavarra.es http://*.navarra.es https://*.navarra.es
+

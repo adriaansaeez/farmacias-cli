@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+
+	<head>
+	<meta charset="iso-8859-1" />
+	<meta content="Farmacias de guardia - COF Jaén" name="title" />
+	<meta name="description" content="Web oficial del Colegio Oficial de Farmacéuticos de Jaén." />
+	<meta name="keywords" content="colegio, oficial, farmacéuticos, jaén, farmacias, guardias, farmacéuticos, medicamentos, cim, formacion, empleo" />
+	<meta content="LAD Servicios SL" name="author" />
+	<meta content="30 days" name="Revisit" />
+	<meta content="30 days" name="REVISIT-AFTER" />
+	<meta content="all" name="robots" />
+	<meta content="global" name="distribution" />
+	<meta content="document" name="resource-type" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Farmacias de guardia - COF Jaén</title>
+	<link rel="Shortcut Icon" href="../Favicon.ico" type="image/x-icon" />
+	<!-- Estilos -->
+	<link href="../css/estilos.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="../css/inicio.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="../css/Interior.css" rel="stylesheet" type="text/css" media="all" />
+	<link href="../css/Impresion.css" rel="stylesheet" type="text/css" media="print" />
+	<!-- JQuery -->
+	<script src="../js/jQuery.js"></script>
+    
+        <form name="FormPantalla" id="FormPantalla" method="post" action="">
+            <input type="hidden" name="AnchoPantalla" id="AnchoPantalla" value="">
+        </form>
+        <script>
+            //document.cookie = "screen_w=" + $(window).width();
+            var AnchoPantalla = $(window).width();
+            $('#AnchoPantalla').val(AnchoPantalla);
+            document.FormPantalla.submit();
+        </script>
+    
+    <!-- Bootstrap -->
+	<link href="../js/BootStrap/css/bootstrap.min.css" rel="stylesheet"  media="all" />
+	<script src="../js/BootStrap/js/popper.min.js"></script>
+	<script src="../js/BootStrap/js/bootstrap.min.js"></script>
+    <!-- ColorBox -->
+	<script src="../js/colorbox/jquery.colorbox-min.js"></script>
+    <link rel="stylesheet" href="../js/colorbox/colorbox.css" />
+    <script>
+        $(document).ready(function(){
+            $(".CBImagenes").colorbox({maxWidth:"95%", maxHeight:"95%",rel:'group', transition:"fade"});
+			$(".CBImagen").colorbox({maxWidth:"95%", maxHeight:"95%", transition:"fade"});
+            $(".CBPorcentaje").colorbox({width:"95%", height:"95%", iframe:true});
+            $(".CBPorcentajeSin").colorbox({width:"95%", height:"95%", closeButton: false, iframe:true});
+            
+        });
+		
+    </script>
+	<script type="application/ld+json">
+	{
+	  "@context" : "https://schema.org",
+	  "@type" : "Organization",
+	  "name" : "Colegio Oficial de Farmacéuticos de Jaén",
+	  "image" : "	",
+	  "telephone" : "953 22 47 57",
+	  "email" : "cofjaen01@redfarma.org",
+	  "address" : {
+		"@type" : "PostalAddress",
+		"streetAddress" : "Millán de Priego, 4",
+		"addressLocality" : "Jaén",
+		"addressCountry" : "EspaÃ±a",
+		"postalCode" : "23007"
+	  }
+	}
+	</script>
+	</head>
+	<body>
+    	<!-- Facebook -->
+        
+    	<!-- Cabecera -->
+        <header><a href="#main" id="jump" title="Atajo:Contenido p&aacute;gina" hidden>Contenido</a>
+    	<!-- Cookies -->
+		
+            <span data-nosnippet>
+                <div id="Cookies">
+                    <form name="form" method="post" action="Configuracion-Cookies-Form.asp"></form>
+                        <h4>Esta página web usa cookies</h4>
+                        <div class="CookiesTexto">
+                            Utilizamos cookies propias y de terceros para fines analíticos y para ofrecer servicios adecuados a su perfil. La base de tratamiento es el consentimiento, salvo en el caso de las cookies imprescindibles para el correcto funcionamiento del sitio Web. Si hace clic en <strong>Permitir todas</strong>, implementaremos todas las cookies. Si hace clic en <strong>Denegar</strong>, solamente se implementarán las cookies necesarias para el funcionamiento de la Web. Puede elegir las Cookies a implementar y pulsar el botón <strong>Permitir la selección</strong>. <a href="Paginas/Textos-Condiciones.asp?id=3" class="CBPorcentaje" style="color: #34A937; font-weight: bold;">Más información consultando nuestra Política de cookies.</a> 
+                        </div>
+                        <div class="checkbox">
+                            <label>
+                                <input name="Web" type="checkbox" value="si" checked="checked" disabled="disabled"> 
+                                Colegio de Farmacéuticos de Jaén (ASPSESSIONIDXXXXXXX y COFJaen - necesarias para que funcione la Web)
+                            </label>
+                        </div>
+                        <div class="checkbox">
+                            <label>
+                                <input name="GoogleMaps" type="checkbox" value="si" > 
+                                Cookies de terceros (necesarias para que funcionen scripts de Google, Facebook, Twitter, mapas y los formularios de la Web)
+                            </label>
+                        </div>
+                        <div class="BotonesAbajo">
+                            <a href="Farmacias_Guardia.asp?MostrarCookies=Rechaza" name="Denegar" id="BotonDenegar" class="btn btn-outline-dark">Denegar</a>
+                            <a href="javascript:document.form.submit();" name="Configurar" id="BotonConfigurar" class="btn btn-outline-dark">Permitir la selección</a>
+                            <input type="button" value="Permitir todas" name="Permitir todas" id="BotonPermitir" class="btn btn-success" onclick="javascript:location.href='Farmacias_Guardia.asp?MostrarCookies=Acepta';"/>
+                        </div>
+                    </form>
+                </div>
+            </span>
+        
+        <div class="container-fluid m-0 p-0 no-print">
+            <nav id="fondoMenuPrincipal" class="p-0 navbar fixed-top navbar-expand-md FondoVerde">
+                <div class="container pl-2 pr-2" >
+                    <a class="navbar-brand pl-2 text-white" href="../Index.asp"><h1 title="Colegio Oficial de Farmacéuticos de Jaén" class="m-0 Fuente20">
+                        <img src="../Imagenes/COF_Jaen-blanco.webp" id="LogotipoCabecera" class="img-fluid d-block mx-auto">
+                    </h1></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapase" aria-controls="navbarCollapase" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"> 
+                            <i class="fas fa-bars text-white" style="font-size:28px;"></i>
+                        </span>
+                    </button>
+                    <div id="navbarCollapase" class="collapse navbar-collapse pr-2 pl-2">
+                        <ul class="navbar-nav ml-auto" >
+                        	<li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle pt-2 pb-2" href="#" id="navbarDropdownColegio" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Colegio
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownColegio">
+                                    <a class="dropdown-item" href="Junta_Gobierno.asp">Junta de Gobierno</a>
+                                    <a class="dropdown-item" href="Saluda_Presidente.asp">Saluda Presidente</a>
+									<a class="dropdown-item" href="Multimedia.asp?idGaleria=1">Centenario</a>
+                                    <a class="dropdown-item" href="Estatutos_Colegiales.asp">Estatutos Colegiales</a>
+                                    <a class="dropdown-item" href="Acuerdos_Convenios.asp">Acuerdos / Convenios</a>
+                                    <a class="dropdown-item" href="Legislaciones.asp">Legislación</a>
+                                    <a class="dropdown-item" href="Codigo_Deontologico.asp">Código Deontológico</a>
+                                    <a class="dropdown-item" href="Vocalias.asp">Vocalías</a>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle pt-2 pb-2" href="#" id="navbarDropdownImpresos" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Secretaría
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownImpresos">
+                                    <a class="dropdown-item" href="Impresos.asp">Impresos</a>
+                                    <a class="dropdown-item" href="Formularios.asp">Formularios</a>
+                                    <a class="dropdown-item" href="Formulario-Cajas_Facturacion.asp">Petición cajas de facturación</a>
+                                    <a class="dropdown-item" href="Memorias.asp">Memorias COF JAEN</a>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle pt-2 pb-2" href="#" id="navbarDropdownCIM" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                CIM
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownCIM">
+                                	<a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=1">Listados de interés</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=15">Coronavirus</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=4">Facturación</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=14">Fichas Att. Dispensación</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=7">Tiras reactivas</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=8">Desabastecimientos</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=5">RXXI</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=11">Otra información</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=10">Campañas Sanitarias</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=6">Vacunas</a>
+                                    <a class="dropdown-item" href="Circulares.asp">Circulares</a>
+                                    <a class="dropdown-item" href="Boletin_Semanal.asp">Boletin Semanal</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=16">Farmatest</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=17">Plataformas Digitales</a>
+                                    <a class="dropdown-item" href="CIM_Categoria.asp?idCategoria=25">Enlaces de interés</a>
+                                    <a class="dropdown-item" href="Formulario_Dudas.asp">Formulario para poner dudas</a>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle pt-2 pb-2" href="#" id="navbarDropdownVentanilla" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Ventanilla Única
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="navbarDropdownVentanilla">
+                                    <a class="dropdown-item" href="Usuarios.asp">Usuarios</a>
+                                    <a class="dropdown-item" href="Farmacias.asp">Farmacias</a>
+                                    <a class="dropdown-item" href="Colegiacion.asp">Colegiación</a>
+                                    <a class="dropdown-item" href="Asociaciones_Consumidores.asp">Asociaciones de Consumidores</a>
+                                    <a class="dropdown-item" href="Asociaciones_Pacientes.asp">Asociaciones de Pacientes</a>
+                                    <a class="dropdown-item" href="Sociedades_Profesionales.asp">Sociedades Profesionales</a>
+                                    <a class="dropdown-item" href="Otra_InFormacion.asp">Otra información</a>
+                                    <a class="dropdown-item" href="Ventanilla_Formulario_Reclamaciones.asp">Formulario quejas o reclamaciones</a>
+                            </li>
+                            <li class="nav-item">
+                            	<a class="nav-link pt-2 pb-2" href="Contacto.asp">contacto</a>
+                            </li>
+                        	<li class="nav-item pt-2">
+                            	
+                                    <a  class="nav-link pt-1 pb-1 text-uppercase" href="javascript:void(0);" data-container="body" data-toggle="popover" data-placement="bottom" data-content="
+                                    <form name='form' class='' method='post' action='../Seguridad.asp'>
+                                    <div id='AreaprivadaMenu1'><input type='txt' name='Usuario' id='UsuarioMenu' class='form-control form-control-sm' maxlength='20'  value='' placeholder='Usuario' /></div>
+                                    <div class='input-group' id='AreaprivadaMenu2'>
+                                        <input type='password' name='Clave' id='ClaveMenu' class='form-control form-control-sm' maxlength='20' value='' placeholder='Contraseña' />
+                                        <div class='input-group-append'>
+                                            <button  type='submit' name='BotonMenu' id='BotonMenu' class='btn btn-success btn-sm'>Acceder</button>
+                                        </div>
+                                    </div>
+                                    </form>"><i class="fas fa-user-lock text-white Fuente16" style="padding-bottom:4px;" aria-hidden="true"></i></a>
+								
+							</li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+		</div>
+        
+        <!--Carousel-->
+        <div class="container-fluid p-0 no-print FondoBlanco">
+            <div>
+				
+			</div>
+        </div>
+        </header>
+        <main id="main">
+        	<!--Contenido-->
+            
+            <div class="container-fluid FondoGrisClaro pt-2 p-0">
+            	<div class="container pl-2 pr-2">
+                	<h2 class="Fuente20 mt-4 mb-2"><span class="pb-1">FARMACIAS DE GUARDIA</span></h2>
+				</div>
+			</div>
+			<div class="container-fluid p-0">
+                <div class="container pl-2 pr-2">
+                	<div class="row m-0">
+                        <div class="col-sm-8 col-12 p-0 mt-4">
+                        	
+                        	<form class="mt-4" name="FormBuscar" role="form" action="Farmacias_Guardia.asp" method="POST">
+                            	<input type="hidden" name="formBuscar" value="si" />
+                                <div class="form-group">
+									<div class="input-group">
+                                    	<div class="input-group-prepend">
+                                            <span class="input-group-text">Elija población</span>
+                                        </div>
+                                    	<select class="form-control form-control-sm" id="idPoblacion" name="idPoblacion" size="1">
+                                            <option value="" >Elija población</option>
+                                            
+                                                    <option value="2" >ALBANCHEZ DE MÁGINA</option>
+                                                    
+                                                    <option value="3" >ALCALA LA REAL</option>
+                                                    
+                                                    <option value="4" >ALCAUDETE</option>
+                                                    
+                                                    <option value="93" >ALDEA SANTA ANA</option>
+                                                    
+                                                    <option value="104" >ALDEAHERMOSA</option>
+                                                    
+                                                    <option value="5" >ALDEAQUEMADA</option>
+                                                    
+                                                    <option value="6" >ANDUJAR</option>
+                                                    
+                                                    <option value="110" >ARBUNIEL</option>
+                                                    
+                                                    <option value="7" >ARJONA</option>
+                                                    
+                                                    <option value="8" >ARJONILLA</option>
+                                                    
+                                                    <option value="9" >ARQUILLOS</option>
+                                                    
+                                                    <option value="101" >ARROYO DEL OJANCO</option>
+                                                    
+                                                    <option value="96" >ARROYO FRIO </option>
+                                                    
+                                                    <option value="10" >BAEZA</option>
+                                                    
+                                                    <option value="11" >BAILEN</option>
+                                                    
+                                                    <option value="12" >BAÑOS DE LA ENCINA</option>
+                                                    
+                                                    <option value="13" >BEAS DE SEGURA</option>
+                                                    
+                                                    <option value="105" >BEDMAR</option>
+                                                    
+                                                    <option value="14" >BEGIJAR</option>
+                                                    
+                                                    <option value="15" >BELMEZ DE LA MORALEDA</option>
+                                                    
+                                                    <option value="16" >BENATAE</option>
+                                                    
+                                                    <option value="114" >Bobadilla</option>
+                                                    
+                                                    <option value="95" >BOBADILLA</option>
+                                                    
+                                                    <option value="111" >Burunchel</option>
+                                                    
+                                                    <option value="17" >CABRA DEL SANTO CRISTO</option>
+                                                    
+                                                    <option value="18" >CAMBIL</option>
+                                                    
+                                                    <option value="19" >CAMPILLO DE ARENAS</option>
+                                                    
+                                                    <option value="20" >CANENA</option>
+                                                    
+                                                    <option value="21" >CARBONEROS</option>
+                                                    
+                                                    <option value="90" >CARCHELEJO</option>
+                                                    
+                                                    <option value="22" >CASTELLAR</option>
+                                                    
+                                                    <option value="23" >CASTILLO DE LOCUBIN</option>
+                                                    
+                                                    <option value="24" >CAZALILLA</option>
+                                                    
+                                                    <option value="25" >CAZORLA</option>
+                                                    
+                                                    <option value="26" >CHICLANA DE SEGURA</option>
+                                                    
+                                                    <option value="27" >CHILLUEVAR</option>
+                                                    
+                                                    <option value="102" >CORTIJOS NUEVOS</option>
+                                                    
+                                                    <option value="112" >COTO RIOS</option>
+                                                    
+                                                    <option value="115" >Entrecaminos</option>
+                                                    
+                                                    <option value="28" >ESCAÑUELA</option>
+                                                    
+                                                    <option value="29" >ESPELUY</option>
+                                                    
+                                                    <option value="98" >ESTACION LINARES-BAEZA</option>
+                                                    
+                                                    <option value="30" >FRAILES</option>
+                                                    
+                                                    <option value="31" >FUENSANTA DE MARTOS</option>
+                                                    
+                                                    <option value="32" >FUERTE DEL REY</option>
+                                                    
+                                                    <option value="113" >Garciez</option>
+                                                    
+                                                    <option value="33" >GENAVE</option>
+                                                    
+                                                    <option value="35" >GUARROMAN</option>
+                                                    
+                                                    <option value="37" >HIGUERA DE CALATRAVA</option>
+                                                    
+                                                    <option value="38" >HINOJARES</option>
+                                                    
+                                                    <option value="39" >HORNOS DE SEGURA</option>
+                                                    
+                                                    <option value="40" >HUELMA</option>
+                                                    
+                                                    <option value="41" >HUESA</option>
+                                                    
+                                                    <option value="42" >IBROS</option>
+                                                    
+                                                    <option value="44" >IZNATORAF</option>
+                                                    
+                                                    <option value="45" >JABALQUINTO</option>
+                                                    
+                                                    <option value="46" selected="selected">JAEN</option>
+                                                    
+                                                    <option value="47" >JAMILENA</option>
+                                                    
+                                                    <option value="48" >JIMENA</option>
+                                                    
+                                                    <option value="49" >JODAR</option>
+                                                    
+                                                    <option value="119" >LA BOBADILLA</option>
+                                                    
+                                                    <option value="91" >LA CAROLINA</option>
+                                                    
+                                                    <option value="34" >LA GUARDIA DE JAEN</option>
+                                                    
+                                                    <option value="107" >LA HIGUERA</option>
+                                                    
+                                                    <option value="43" >LA IRUELA</option>
+                                                    
+                                                    <option value="36" >LA PUERTA DE SEGURA</option>
+                                                    
+                                                    <option value="106" >LA RABITA</option>
+                                                    
+                                                    <option value="108" >LA YEDRA</option>
+                                                    
+                                                    <option value="50" >LARVA</option>
+                                                    
+                                                    <option value="97" >LAS CASILLAS</option>
+                                                    
+                                                    <option value="116" >Las Infantas</option>
+                                                    
+                                                    <option value="117" >Las ventas del carrizal</option>
+                                                    
+                                                    <option value="51" >LINARES</option>
+                                                    
+                                                    <option value="52" >LOPERA</option>
+                                                    
+                                                    <option value="118" >Los noguerones</option>
+                                                    
+                                                    <option value="66" >LOS VILLARES</option>
+                                                    
+                                                    <option value="109" >LOS VILLARES DE ANDUJAR</option>
+                                                    
+                                                    <option value="53" >LUPION</option>
+                                                    
+                                                    <option value="54" >MANCHA REAL</option>
+                                                    
+                                                    <option value="55" >MARMOLEJO</option>
+                                                    
+                                                    <option value="56" >MARTOS</option>
+                                                    
+                                                    <option value="57" >MENGIBAR</option>
+                                                    
+                                                    <option value="100" >MOGON</option>
+                                                    
+                                                    <option value="103" >MONTE LOPEZ ALVAREZ</option>
+                                                    
+                                                    <option value="94" >MURES</option>
+                                                    
+                                                    <option value="58" >NAVAS DE SAN JUAN</option>
+                                                    
+                                                    <option value="59" >NOALEJO</option>
+                                                    
+                                                    <option value="60" >ORCERA</option>
+                                                    
+                                                    <option value="61" >PEAL DE BECERRO</option>
+                                                    
+                                                    <option value="62" >PEGALAJAR</option>
+                                                    
+                                                    <option value="63" >PORCUNA</option>
+                                                    
+                                                    <option value="64" >POZO ALCON</option>
+                                                    
+                                                    <option value="65" >PUENTE DE GENAVE</option>
+                                                    
+                                                    <option value="67" >QUESADA</option>
+                                                    
+                                                    <option value="68" >RUS</option>
+                                                    
+                                                    <option value="69" >SABIOTE</option>
+                                                    
+                                                    <option value="70" >SANTA ELENA</option>
+                                                    
+                                                    <option value="71" >SANTIAGO DE CALATRAVA</option>
+                                                    
+                                                    <option value="92" >SANTIAGO DE LA ESPADADA</option>
+                                                    
+                                                    <option value="72" >SANTISTEBAN DEL PUERTO</option>
+                                                    
+                                                    <option value="73" >SANTO TOME</option>
+                                                    
+                                                    <option value="74" >SILES</option>
+                                                    
+                                                    <option value="75" >SORIHUELA DEL GUADALIMAR</option>
+                                                    
+                                                    <option value="76" >TORREBLASCOPEDRO</option>
+                                                    
+                                                    <option value="77" >TORREDELCAMPO</option>
+                                                    
+                                                    <option value="78" >TORREDONJIMENO</option>
+                                                    
+                                                    <option value="79" >TORREPEROGIL</option>
+                                                    
+                                                    <option value="80" >TORRES</option>
+                                                    
+                                                    <option value="81" >TORRES DE ALBANCHEZ</option>
+                                                    
+                                                    <option value="82" >UBEDA</option>
+                                                    
+                                                    <option value="83" >VALDEPEÑAS DE JAEN</option>
+                                                    
+                                                    <option value="84" >VILCHES</option>
+                                                    
+                                                    <option value="85" >VILLACARRILLO</option>
+                                                    
+                                                    <option value="86" >VILLANUEVA DE LA REINA</option>
+                                                    
+                                                    <option value="87" >VILLANUEVA DEL ARZOBISPO</option>
+                                                    
+                                                    <option value="88" >VILLARDOMPARDO</option>
+                                                    
+                                                    <option value="99" >VILLARGORDO</option>
+                                                    
+                                                    <option value="89" >VILLARRODRIGO</option>
+                                                    
+                                        </select>
+                                        <div class="input-group-append">
+                                            <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-search" aria-hidden="true"></i>&nbsp;Mostrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+							</form>
+                            
+                            <div>
+                            	
+											<h4 class="TitularApartado Fuente20 mb-3 mt-1">FARMACIAS DE GUARDIA ENCONTRADAS EN: JAEN</h4>
+											<div class="row m-0 mb-2 mt-4 p-1 BordeGris bg-light Negrita">
+												<div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+													Mes
+												</div>
+												<div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+													Año
+												</div>
+												<div class="col-8 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+													Archivo
+												</div>
+											</div>
+											      
+												<div class="row m-0 mb-2 p-1 BordeGrisAbajo">
+                                                    <div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+                                                        &nbsp;
+                                                    </div>
+                                                    <div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+                                                        2027
+                                                    </div>
+                                                    <div class="col-8 p-0 Fuente16 ColorVerde EvitaCortarTexto">
+                                                        <a href="MostrarDocumento.asp?Documento=BORRADOR GUARDIAS 2027 JAEN.pdf&Tipo=Guardias" class="ColorVerde CBPorcentaje" target="">BORRADOR GUARDIAS 2027 JAEN</a>
+                                                    </div>
+												</div>
+												      
+												<div class="row m-0 mb-2 p-1 BordeGrisAbajo">
+                                                    <div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+                                                        noviembre
+                                                    </div>
+                                                    <div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+                                                        2026
+                                                    </div>
+                                                    <div class="col-8 p-0 Fuente16 ColorVerde EvitaCortarTexto">
+                                                        <a href="MostrarDocumento.asp?Documento=11-GUARDIAS JAEN NOVIEMBRE 2026.pdf&Tipo=Guardias" class="ColorVerde CBPorcentaje" target="">11-GUARDIAS JAEN NOVIEMBRE 2026</a>
+                                                    </div>
+												</div>
+												      
+												<div class="row m-0 mb-2 p-1 BordeGrisAbajo">
+                                                    <div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+                                                        diciembre
+                                                    </div>
+                                                    <div class="col-2 p-0 Fuente16 ColorGrisOscuro EvitaCortarTexto">
+                                                        2026
+                                                    </div>
+                                                    <div class="col-8 p-0 Fuente16 ColorVerde EvitaCortarTexto">
+                                                        <a href="MostrarDocumento.asp?Documento=12-GUARDIAS JAEN DICIEMBRE 2026.pdf&Tipo=Guardias" class="ColorVerde CBPorcentaje" target="">12-GUARDIAS JAEN DICIEMBRE 2026</a>
+                                                    </div>
+												</div>
+												
+								<div>
+									
+										<div class="centro no-print">
+											
+										</div>
+									
+								</div>
+							</div>
+                        	
+                            
+                        </div>
+                        <div class="col-sm-4 col-12 pr-0" id="ContenidoDerecha">
+                            <!--Calendario-->
+                            <div>
+                                <h3 class="Fuente24 mt-4 mb-4 FondoGrisClaro"><span class="pr-2 FondoBlanco ColorGrisOscuro">CALENDARIO</span><span class="FondoBlanco ml-1 pl-1"></span><span class="FondoBlanco ml-1 pl-1"></span><span class="FondoBlanco ml-1 pl-1"></span></h3>
+                                <div class="ActividadesCalendario" id="ActividadesCalendario"></div>
+                            </div>
+                            <!--Puede ser de su interés-->
+                            <div class="row p-0 m-0 mt-2">
+                                <div class="col-12 p-1">
+                                    <h3 class="Fuente24 mt-4 mb-4 FondoGrisClaro"><span class="pr-2 FondoBlanco ColorGrisOscuro">PUEDE SER DE SU INTERÉS...</span><span class="FondoBlanco ml-1 pl-1"></span><span class="FondoBlanco ml-1 pl-1"></span><span class="FondoBlanco ml-1 pl-1"></span></h3>
+                                </div>
+                                <div class="row p-1 m-0 d-flex justify-content-center">
+                                    
+                                        <ul class="bxslider" >
+                                            
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://formacion.cacof.es/Paginas/Cursos.asp" class=" ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_Posts Platon mas ACCION 6 BANNER v5.jpg&ancho=300&Corte=150" alt="Foto PLATÓN +" tittle="Foto PLATÓN +"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://www.farmaceuticos.com/lp/competencias-digitales/" class=" ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_COMPETENCIASDIGITALES-RRSS-INSCRIBETE_1080x1350-COF-JAEN.png&ancho=300&Corte=150" alt="Foto  Impulsando las competencias digitales" tittle="Foto  Impulsando las competencias digitales"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://www.farmaceuticos.com/farmaceuticos/recursos-farmaceuticos/portal-de-empleo/" class=" ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_Banners-Display-Estaticos-Portal-Empleo_200x200.jpg&ancho=300&Corte=150" alt="Foto PORTAL DE EMPLEO" tittle="Foto PORTAL DE EMPLEO"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://www.farmaceuticos.com/farmaceuticos/farmacia/farmacia-social/agresiones-farmaceuticos/" class=" ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_Nueva imagen (1)(1).png&ancho=300&Corte=150" alt="Foto   Observatorio de Agresiones a Farmacéuticos - CONSEJO GENERAL DE COLEGIOS DE FARMACÉUTICOS " tittle="Foto   Observatorio de Agresiones a Farmacéuticos - CONSEJO GENERAL DE COLEGIOS DE FARMACÉUTICOS "  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://www.cajaruraldejaen.com/es" class=" ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_cajarural.jpg&ancho=300&Corte=150" alt="Foto  CAJA RURAL" tittle="Foto  CAJA RURAL"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="../documentos/Banners/CALENDARIO VACUNAS 2026.png" class="CBImagenes ColorNegro" target="">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_CALENDARIO VACUNAS 2026.png&ancho=300&Corte=150" alt="Foto  Calendario de Vacunación Andalucía 2026" tittle="Foto  Calendario de Vacunación Andalucía 2026"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://www.cofjaen.es/Paginas/Asociaciones_Pacientes.asp" class="CBImagenes ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_Nueva imagen (95).jpg&ancho=300&Corte=150" alt="Foto  asociaciones de pacientes" tittle="Foto  asociaciones de pacientes"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://www.amaseguros.com/calcular-seguro-farmacias/" class="CBImagenes ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_360x224-ama-far-jaen.jpg&ancho=300&Corte=150" alt="Foto AMA" tittle="Foto AMA"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                    <li>  
+                                                        <div class="p-1" >
+                                                        <a href="https://unionprofesionaljaen.es/" class="CBImagenes ColorNegro" target="_blank">
+                                                            <img  src="Foto2.asp?path=../documentos/Banners/small_Nueva imagen (21).jpg&ancho=300&Corte=150" alt="Foto UNION PROFESIONAL JAÉN" tittle="Foto UNION PROFESIONAL JAÉN"  border="0" class="img-fluid mx-auto d-block" />
+                                                        </a>
+                                                        </div>
+                                                    </li>
+                                                    
+                                        </ul>
+                                        
+                                </div>
+                            </div>
+                        </div>
+					</div>
+                </div>
+            </div>
+		</main>
+        <!--Copyright-->
+        <footer>
+        <div class="container-fluid mt-3 pt-3 pb-4 FondoVerde text-white" id="Pie">
+        	<div class="container">
+            	<div class="row m-0">
+                	<div class="col-sm-4 col-12 p-0">
+                    	<div class="TitularPie Fuente24">CONTACTO</div>
+                        <a href="https://www.google.com/maps/d/u/1/embed?mid=12MWyR3pqSe4Ml4VT5sW_R6urcuY3lglz&hl=es&z=16" class="CBPorcentaje text-white" >
+                        	<div>Millán de Priego, 4</div>
+							<div>23007&nbsp;Jaén</div>
+						</a>
+                        
+                       		<div>Centralita: 953 22 47 57</div>
+                        
+                        	<div>CIM: 953 30 32 57-58-59</div>
+                        
+                    </div>
+                    <div class="col-sm-4 col-12 p-0 pl-2 pr-2">
+                    	<div class="TitularPie Fuente24">SUGERENCIAS</div>
+                        <div>Envíenos sus sugerencias por correo electrónico a:  <a href="mailto:cofjaen01@redfarma.org" class="text-decoration-none text-white">cofjaen01@redfarma.org</a></div>
+                    </div>
+                    <div class="col-sm-4 col-12 p-0">
+                    	<div class="TitularPie Fuente24">BUSCAR</div>
+                        <form class="" role="form" name="" action="Buscador.asp" method="POST">
+                            <div>Utilice el desplegable para elegir dónde buscar.</div>
+                            <div class="pt-1 pb-1">
+                                <select name="Categoria" id="CategoriaAbajo" class="form-control form-control-sm">
+                                    <option value="Todas" selected>Todas</option>
+                                    <option value="Alertas">Alertas</option>
+                                    <option value="Noticias">Noticias</option>
+                                    <option value="Acuerdos">Acuerdos/Convenios</option>
+                                    <option value="Circulares">Circulares</option>
+                                    <option value="CIM">CIM</option>
+                                    <option value="Formacion">Formación</option>
+                                    <option value="Legislacion">Legislación</option>
+                                    <option value="Vocalias">Vocalías</option>
+                                    <option value="Impresos">Impresos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div class="input-group">
+                                    <input name="TextoBuscar" id="TextoBuscarAbajo" type="text" class="form-control form-control-sm" placeholder="Texto a buscar">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="btn btn-sm btn-dark"><i class="fas fa-search" aria-hidden="true"></i>&nbsp;Buscar</button>
+                                    </div>
+                                </div>
+                            </div>
+						</form>
+                    </div>
+				</div>
+			</div>
+		</div>
+        <div class="container-fluid pt-3 pb-3 FondoVerde text-white" id="Copyright">
+        	<div class="container MargenCookies">
+            	<div class="pt-2 pb-2 Fuente14">
+                	Coyright &copy; 2021 LAD Servicios SL&nbsp;|&nbsp;
+                   	<a href="Textos-Condiciones.asp?id=1" class="CBPorcentaje text-white" >Aviso Legal</a>&nbsp;|&nbsp;
+                    <a href="Textos-Condiciones.asp?id=2" class="CBPorcentaje text-white" >Política de privacidad</a>&nbsp;|&nbsp;
+                    <a href="Textos-Condiciones.asp?id=3" class="CBPorcentaje text-white" >Política de cookies</a>&nbsp;|&nbsp;
+                    <a href="Configuracion-Cookies.asp" class="CBPorcentaje text-white" >Configuración cookies</a>&nbsp;|&nbsp;
+                    <a href="../gestor/Gestor.asp" class="text-white">Gestor Web</a>
+                </div>
+            </div>
+        </div>
+        <div id="TopCookies">
+        	<a href="#" title="" class="fas fa-arrow-up"><span class="d-none">Volver arriba</span></a>
+        </div>
+        </footer>
+        <!-- Modal alerta -->
+        <div class="modal" id="ModalP" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header Negrita" id="ModalCabecera" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <h5 class="modal-title" id="ModalTitulo"></h5>
+                        <button id="ModalCerrar2" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="ModalTexto">
+                    </div>
+                    <div class="modal-footer">
+                        <button id="ModalCerrar" type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <a id="ModalURL" role="button" class="btn" href=""></a>
+                        <a id="ModalURL2" role="button" class="btn" href=""></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            function ModalP(BotonCerrar,Titulo,Texto,textoBoton,URL,EstiloBoton,textoBoton2,URL2,Estiloboton2,CierraAuto,Milisegundos){
+                if (BotonCerrar=='no'){
+                    $("#ModalCerrar").hide();
+                    $("#ModalCerrar2").hide();
+                }
+                if (Titulo.indexOf("Error:") >= 0) {
+                    Titulo=Titulo.replace("Error:","")
+                    $('#ModalCabecera').removeClass("bg-success");
+                    $('#ModalCabecera').removeClass("bg-warning");
+                    $('#ModalCabecera').addClass("bg-danger");
+                } else if (Titulo.indexOf("OK:") >= 0) {
+                    $('#ModalCabecera').removeClass("bg-warning");
+                    $('#ModalCabecera').removeClass("bg-danger");
+                    $("#ModalCabecera").addClass("bg-success");
+                } else {
+                    $('#ModalCabecera').removeClass("bg-success");
+                    $('#ModalCabecera').removeClass("bg-danger");
+                    $("#ModalCabecera").addClass("bg-warning");
+                }
+                $('#ModalTitulo').html(Titulo);
+                $('#ModalTexto').html(Texto);
+                if (URL){
+                    $("#ModalURL").show();
+                    $("#ModalURL").attr("href", URL);
+                    $("#ModalURL").text(textoBoton);
+                    $("#ModalURL").addClass(EstiloBoton);
+                } else {
+                    $("#ModalURL").hide();
+                }
+                if (URL2){
+                    $("#ModalURL2").show();
+                    $("#ModalURL2").attr("href", URL2);
+                    $("#ModalURL2").text(textoBoton2);
+                    $("#ModalURL2").addClass(Estiloboton2);
+                } else {
+                    $("#ModalURL2").hide();
+                }
+                $('#ModalP').modal();
+                if (CierraAuto=='si'){
+                    setTimeout(function(){$('#ModalP').modal('hide')}, Milisegundos);
+                }
+            }
+        </script>
+        <!-- Fuente Google -->
+        <link href='https://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400,700&display=swap" rel="stylesheet">
+        <link href='https://fonts.googleapis.com/css?family=Stint+Ultra+Condensed' rel='stylesheet' type='text/css' />
+        <link href='https://fonts.googleapis.com/css?family=Oswald:400,700' rel='stylesheet' type='text/css' />
+		<!-- font-awesome -->
+		<link href="../js/font-awesome/css/all.min.css" rel="stylesheet preload" as="style" type="text/css">
+        <!-- Bootstrap tooltip -->
+        <script>
+        $(document).ready(function(){
+            $('[data-toggle="tooltip"]').tooltip(); 
+        });
+        </script>
+        <!-- Inicializa PopOver -->
+        <script>
+             $(function () {
+              $('[data-toggle="popover"]').popover({
+                //trigger: "hover", //Mostrar al pasar el ratÃ³n
+                html:true,
+				sanitize: false
+              })
+            })
+			
+        </script>
+        <!-- bxSlider -->
+		<script src="../js/bxSlider/jquery.bxslider.js"></script>
+        <link href="../js/bxSlider/jquery.bxslider.css" rel="stylesheet" />
+		<script>
+            
+            $(document).ready(function(){
+                $('.bxslider').bxSlider({
+                    captions: false,
+                    auto: true,
+                    pause: 5000,
+                    adaptiveHeight: true,
+                    infiniteLoop: true,
+                    controls: true,
+                    responsive:true,
+                    touchEnabled:false,
+                    pager:false
+                });
+				$('.bxslider2').bxSlider({
+                    captions: false,
+                    auto: false,
+                    pause: 5000,
+                    adaptiveHeight: true,
+                    infiniteLoop: true,
+                    controls: true,
+                    responsive:true,
+                    touchEnabled:false,
+                    pager:false
+                });
+            });		
+			function selectActividades(Page, ListaMes, Fecha){
+				location.href='Calendario-Eventos.asp?FechaBuscar='+Fecha;
+			}
+			function selectCalendario(Fecha, Month, Year){
+				$.ajax({
+					type: "POST",
+					url: "Ajax-Calendario_Actividades.asp",
+					data: {fechaAgenda: Fecha, Month: Month, Year: Year},
+					success: function(msg){
+						$('#ActividadesCalendario').html(msg);
+						$('[data-toggle="tooltip"]').tooltip();
+					}
+				});
+			}
+			$(document).ready(function(){
+				selectCalendario('','','');
+			});
+        </script>
+        
+     </body> 
+
+</html>

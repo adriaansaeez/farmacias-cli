@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Diseño: Cartografía cívica de proximidad. Título y metadatos orientados a una consulta sanitaria pública y local. -->
+    <!-- Las rutas que empiezan por / se publican con la carpeta /cofguardiasclient/ delante (vite.config.ts → base). -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Consulta las farmacias de guardia de Cantabria por zonas, con dirección, horario, teléfono y cómo llegar. Información del Colegio Oficial de Farmacéuticos de Cantabria." />
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, X…), 22-11-2026 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="COF Cantabria" />
+    <meta property="og:title" content="Farmacias de guardia en Cantabria" />
+    <meta property="og:description" content="Por zonas, con teléfono y cómo llegar. Información del Colegio Oficial de Farmacéuticos de Cantabria." />
+    <meta property="og:url" content="https://cofcantabria.org/cofguardiasclient/" />
+    <meta property="og:image" content="https://cofcantabria.org/cofguardiasclient/assets/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Farmacias de guardia en Cantabria. Dibujo de una calle con la cruz verde de una farmacia." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="keywords" content="farmacias de guardia, Cantabria, guardias, Santander" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d6132" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Guardias Cantabria" />
+    <link rel="manifest" href="/cofguardiasclient/manifest.webmanifest" />
+    <script src="/cofguardiasclient/config.js"></script>
+    <link rel="icon" type="image/png" href="/cofguardiasclient/assets/app-icon-192.png" />
+    <link rel="apple-touch-icon" href="/cofguardiasclient/assets/app-icon-192.png" />
+    <title>Farmacias de Guardia en Cantabria | COF Cantabria</title>
+    <!-- Empieza a descargar el calendario y los teléfonos publicados mientras llega el resto de la web (ver src/lib/cargarDatos.ts). -->
+    <script>
+      /* Contador de uso sin cookies (21-11-2026): solo suma 1 al contador del día; no guarda nada del visitante */
+      window.cofUso = function (a) { try { navigator.sendBeacon("/admin/uso-contar.php", new URLSearchParams({ h: "guardias", a: a || "visita" })); } catch (e) {} };
+      window.cofUso();
+      window.COF_DATOS = {};
+      ["guardias", "telefonos"].forEach(function (nombre) {
+        window.COF_DATOS[nombre] = fetch("/cofguardiasclient/data/" + nombre + ".json", { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      });
+    </script>
+    <!-- Botón «Instalar app», compartido con /abiertas/. Vive en /datos/, fuera de esta web. -->
+    <script src="/datos/instalar-app.js" defer data-nombre="Guardias Cantabria" data-icono="/cofguardiasclient/assets/app-icon-192.png" data-destino=".selection-inner" data-posicion="esquina" data-color="#bbe164" data-texto="#141414"></script>
+    <script type="module" crossorigin src="/cofguardiasclient/assets/index-BdUDPoF3.js"></script>
+    <link rel="stylesheet" crossorigin href="/cofguardiasclient/assets/index-AMo613TG.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

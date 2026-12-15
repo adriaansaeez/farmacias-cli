@@ -1,0 +1,11 @@
+HTTP/2 200 
+access-control-allow-origin: *
+x-frame-options: SAMEORIGIN
+x-ua-compatible: IE=edge
+link: <https://www.coftenerife.es/wp-json/>; rel="https://api.w.org/", <https://www.coftenerife.es/wp-json/wp/v2/pages/1141>; rel="alternate"; title="JSON"; type="application/json", <https://www.coftenerife.es/?p=1141>; rel=shortlink
+vary: Accept-Encoding
+content-encoding: gzip
+content-type: text/html; charset=UTF-8
+date: Tue, 15 Dec 2026 15:27:02 GMT
+server: Apache
+

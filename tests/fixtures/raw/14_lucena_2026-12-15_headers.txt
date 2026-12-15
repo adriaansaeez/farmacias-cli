@@ -1,0 +1,14 @@
+HTTP/2 200 
+date: Tue, 15 Dec 2026 15:31:28 GMT
+content-type: text/html; charset=UTF-8
+content-length: 3388
+expires: Thu, 19 Nov 1981 08:52:00 GMT
+cache-control: no-store, no-cache, must-revalidate
+pragma: no-cache
+set-cookie: PHPSESSID=OMITIDO; expires=Tue, 15 Dec 2026 18:18:08 GMT; Max-Age=10000; path=/
+vary: Accept-Encoding,User-Agent
+content-encoding: gzip
+age: 0
+server: HTTPd
+accept-ranges: bytes
+

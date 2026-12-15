@@ -3,10 +3,11 @@
 `familia` dice qué tipo de portal es, y por tanto qué adaptador podrá leerlo:
   cgcof           motor del Consejo General (farmaciasguardia.farmaceuticos.com)
   cofcam          API común de los colegios de Castilla-La Mancha
-  madrid          datos abiertos del Ayuntamiento de Madrid (solo la capital)
-  castellon       datos abiertos de la Diputación de Castellón (solo hoy)
-  asturias        buscador del colegio de Asturias
-  colegio         portal propio del colegio provincial
+  vcomm           plugin de WordPress «vcomm» (Almería, Cádiz, Las Palmas, Ourense y Sevilla)
+  madrid          datos abiertos del Ayuntamiento (capital) y buscador del colegio (resto, solo hoy)
+  castellon       datos abiertos de la Diputación (hoy) y buscador del colegio (otras fechas)
+  otro nombre     portal propio de esa provincia, con su adaptador en guardias/<familia>.py
+  colegio         portal del colegio provincial que todavía no se lee
 """
 
 from __future__ import annotations
@@ -19,55 +20,55 @@ from importlib import resources
 from .errors import NotFound, UsageError
 
 PROVINCIAS: list[dict[str, str]] = [
-    {"codigo": "01", "nombre": "Araba/Álava", "comunidad": "País Vasco", "familia": "colegio",
+    {"codigo": "01", "nombre": "Araba/Álava", "comunidad": "País Vasco", "familia": "alava",
      "guardias_url": "https://cofalava.org/farmacias-de-guardia/?idmenu=1014"},
     {"codigo": "02", "nombre": "Albacete", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://farmaciasdeguardia.cofcam.es/"},
-    {"codigo": "03", "nombre": "Alicante/Alacant", "comunidad": "Comunitat Valenciana", "familia": "colegio",
+    {"codigo": "03", "nombre": "Alicante/Alacant", "comunidad": "Comunitat Valenciana", "familia": "alicante",
      "guardias_url": "https://www.cofalicante.com/farmacias-de-guardia/"},
-    {"codigo": "04", "nombre": "Almería", "comunidad": "Andalucía", "familia": "colegio",
-     "guardias_url": "https://www.cofalmeria.com/farmacias-guardia"},
-    {"codigo": "05", "nombre": "Ávila", "comunidad": "Castilla y León", "familia": "cgcof",
-     "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=05"},
+    {"codigo": "04", "nombre": "Almería", "comunidad": "Andalucía", "familia": "vcomm",
+     "guardias_url": "https://www.cofalmeria.com/buscador-de-farmacias/?activo_guardias=on"},
+    {"codigo": "05", "nombre": "Ávila", "comunidad": "Castilla y León", "familia": "avila",
+     "guardias_url": "https://www.cofavila.com/index.php/farmacias-de-guardia-2/"},
     {"codigo": "06", "nombre": "Badajoz", "comunidad": "Extremadura", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=06"},
-    {"codigo": "07", "nombre": "Illes Balears", "comunidad": "Illes Balears", "familia": "colegio",
+    {"codigo": "07", "nombre": "Illes Balears", "comunidad": "Illes Balears", "familia": "balears",
      "guardias_url": "https://www.cofib.es/es/llistat_guardies.aspx"},
     {"codigo": "08", "nombre": "Barcelona", "comunidad": "Cataluña", "familia": "colegio",
      "guardias_url": "https://www.farmaguia.net/desktop/"},
     {"codigo": "09", "nombre": "Burgos", "comunidad": "Castilla y León", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=09"},
-    {"codigo": "10", "nombre": "Cáceres", "comunidad": "Extremadura", "familia": "colegio",
+    {"codigo": "10", "nombre": "Cáceres", "comunidad": "Extremadura", "familia": "caceres",
      "guardias_url": "https://farmacias.cofcaceres.es/"},
-    {"codigo": "11", "nombre": "Cádiz", "comunidad": "Andalucía", "familia": "colegio",
+    {"codigo": "11", "nombre": "Cádiz", "comunidad": "Andalucía", "familia": "vcomm",
      "guardias_url": "https://www.cofcadiz.es/farmacias-de-guardia/"},
     {"codigo": "12", "nombre": "Castellón/Castelló", "comunidad": "Comunitat Valenciana", "familia": "castellon",
      "guardias_url": "https://www.cofcastellon.org/farmaciasGuardia.jsp"},
     {"codigo": "13", "nombre": "Ciudad Real", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://www.cofciudadreal.com/buscador-farmacias-de-guardia/"},
-    {"codigo": "14", "nombre": "Córdoba", "comunidad": "Andalucía", "familia": "colegio",
+    {"codigo": "14", "nombre": "Córdoba", "comunidad": "Andalucía", "familia": "cordoba",
      "guardias_url": "https://www.cofco.org/"},
-    {"codigo": "15", "nombre": "A Coruña", "comunidad": "Galicia", "familia": "colegio",
+    {"codigo": "15", "nombre": "A Coruña", "comunidad": "Galicia", "familia": "coruna",
      "guardias_url": "https://www.cofc.es/farmacia/index"},
     {"codigo": "16", "nombre": "Cuenca", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://farmaciasdeguardia.cofcam.es/"},
-    {"codigo": "17", "nombre": "Girona", "comunidad": "Cataluña", "familia": "colegio",
+    {"codigo": "17", "nombre": "Girona", "comunidad": "Cataluña", "familia": "girona",
      "guardias_url": "https://www.cofgi.org/farmacies/farmacies-de-guardia"},
     {"codigo": "18", "nombre": "Granada", "comunidad": "Andalucía", "familia": "colegio",
      "guardias_url": "https://www.cofgranada.com/Paginas/Farmacias_Guardia.asp"},
     {"codigo": "19", "nombre": "Guadalajara", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://www.cofguadalajara.es/cofgu/cms/repositorios/RepositorioFicha.asp?IdMenu=156&IdRepositorio=36"},
-    {"codigo": "20", "nombre": "Gipuzkoa", "comunidad": "País Vasco", "familia": "colegio",
+    {"codigo": "20", "nombre": "Gipuzkoa", "comunidad": "País Vasco", "familia": "gipuzkoa",
      "guardias_url": "https://www.cofgipuzkoa.eus/ciudadano/farmacias-gipuzkoa/farmacias-de-guardia-2/"},
-    {"codigo": "21", "nombre": "Huelva", "comunidad": "Andalucía", "familia": "colegio",
+    {"codigo": "21", "nombre": "Huelva", "comunidad": "Andalucía", "familia": "huelva",
      "guardias_url": "https://cofhuelva.org/cuadro-de-guardias"},
-    {"codigo": "22", "nombre": "Huesca", "comunidad": "Aragón", "familia": "colegio",
+    {"codigo": "22", "nombre": "Huesca", "comunidad": "Aragón", "familia": "huesca",
      "guardias_url": "https://www.cofhuesca.com/farmacias-de-guardia"},
-    {"codigo": "23", "nombre": "Jaén", "comunidad": "Andalucía", "familia": "colegio",
+    {"codigo": "23", "nombre": "Jaén", "comunidad": "Andalucía", "familia": "jaen",
      "guardias_url": "https://www.farmaceuticosdejaen.es/Paginas/Farmacias_Guardia.asp"},
     {"codigo": "24", "nombre": "León", "comunidad": "Castilla y León", "familia": "colegio",
-     "guardias_url": "https://www.cofleon.es/farmacias-de-guardia/"},
-    {"codigo": "25", "nombre": "Lleida", "comunidad": "Cataluña", "familia": "colegio",
+     "guardias_url": "https://www.cofleon.es/index.php/farmacias-de-guardia/"},
+    {"codigo": "25", "nombre": "Lleida", "comunidad": "Cataluña", "familia": "lleida",
      "guardias_url": "https://www.coflleida.cat/cat/farmacies/farmacies.asp"},
     {"codigo": "26", "nombre": "La Rioja", "comunidad": "La Rioja", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=26"},
@@ -77,45 +78,45 @@ PROVINCIAS: list[dict[str, str]] = [
      "guardias_url": "https://www.cofm.es/es/buscador-de-farmacias/"},
     {"codigo": "29", "nombre": "Málaga", "comunidad": "Andalucía", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=29"},
-    {"codigo": "30", "nombre": "Murcia", "comunidad": "Región de Murcia", "familia": "colegio",
-     "guardias_url": "https://web.cofrm.com/buscador-de-farmacias/"},
-    {"codigo": "31", "nombre": "Navarra", "comunidad": "Comunidad Foral de Navarra", "familia": "colegio",
+    {"codigo": "30", "nombre": "Murcia", "comunidad": "Región de Murcia", "familia": "murcia",
+     "guardias_url": "https://guardias.cofrm.com/"},
+    {"codigo": "31", "nombre": "Navarra", "comunidad": "Comunidad Foral de Navarra", "familia": "navarra",
      "guardias_url": "https://administracionelectronica.navarra.es/FarmaciasGuardia/"},
-    {"codigo": "32", "nombre": "Ourense", "comunidad": "Galicia", "familia": "colegio",
+    {"codigo": "32", "nombre": "Ourense", "comunidad": "Galicia", "familia": "vcomm",
      "guardias_url": "https://www.cofourense.es/buscador-de-farmacias-de-guardia/"},
     {"codigo": "33", "nombre": "Asturias", "comunidad": "Principado de Asturias", "familia": "asturias",
      "guardias_url": "https://www.farmasturias.org/GESCOF/cms/Guardias/FarmaciaBuscar.asp?IdMenu=355"},
     {"codigo": "34", "nombre": "Palencia", "comunidad": "Castilla y León", "familia": "colegio",
      "guardias_url": "https://www.cofpalencia.org/PUBLICO/CALENDARIOS%20DE%20GUARDIA/menu_calendarios_guardia.htm"},
-    {"codigo": "35", "nombre": "Las Palmas", "comunidad": "Canarias", "familia": "colegio",
+    {"codigo": "35", "nombre": "Las Palmas", "comunidad": "Canarias", "familia": "vcomm",
      "guardias_url": "https://www.coflaspalmas.es/es/buscador-de-farmacias/"},
-    {"codigo": "36", "nombre": "Pontevedra", "comunidad": "Galicia", "familia": "colegio",
+    {"codigo": "36", "nombre": "Pontevedra", "comunidad": "Galicia", "familia": "pontevedra",
      "guardias_url": "https://cofpo.org/inicio/farmacias/farmacias-de-guardia/"},
     {"codigo": "37", "nombre": "Salamanca", "comunidad": "Castilla y León", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=37"},
-    {"codigo": "38", "nombre": "Santa Cruz de Tenerife", "comunidad": "Canarias", "familia": "colegio",
+    {"codigo": "38", "nombre": "Santa Cruz de Tenerife", "comunidad": "Canarias", "familia": "tenerife",
      "guardias_url": "https://www.coftenerife.es/ciudadanos/farmacias-de-guardia/"},
-    {"codigo": "39", "nombre": "Cantabria", "comunidad": "Cantabria", "familia": "colegio",
+    {"codigo": "39", "nombre": "Cantabria", "comunidad": "Cantabria", "familia": "cantabria",
      "guardias_url": "https://cofcantabria.org/cofguardiasclient/"},
-    {"codigo": "40", "nombre": "Segovia", "comunidad": "Castilla y León", "familia": "colegio",
+    {"codigo": "40", "nombre": "Segovia", "comunidad": "Castilla y León", "familia": "segovia",
      "guardias_url": "https://cofsegovia.com/farmacias-de-guardia/"},
-    {"codigo": "41", "nombre": "Sevilla", "comunidad": "Andalucía", "familia": "colegio",
+    {"codigo": "41", "nombre": "Sevilla", "comunidad": "Andalucía", "familia": "vcomm",
      "guardias_url": "https://www.farmaceuticosdesevilla.es/ciudadanos/utilidades/localizador-de-farmacias/"},
-    {"codigo": "42", "nombre": "Soria", "comunidad": "Castilla y León", "familia": "colegio",
-     "guardias_url": "https://www.cofsoria.es/ciudadanos/farmaciasguardia/"},
-    {"codigo": "43", "nombre": "Tarragona", "comunidad": "Cataluña", "familia": "colegio",
+    {"codigo": "42", "nombre": "Soria", "comunidad": "Castilla y León", "familia": "soria",
+     "guardias_url": "https://www.cofsoria.es/ciudadanos/farmacias-de-guardia/"},
+    {"codigo": "43", "nombre": "Tarragona", "comunidad": "Cataluña", "familia": "tarragona",
      "guardias_url": "https://www.coft.cat/font/guardies.php"},
-    {"codigo": "44", "nombre": "Teruel", "comunidad": "Aragón", "familia": "colegio",
+    {"codigo": "44", "nombre": "Teruel", "comunidad": "Aragón", "familia": "teruel",
      "guardias_url": "https://www.cofteruel.org/ciudadanos/listado-de-farmacias/"},
     {"codigo": "45", "nombre": "Toledo", "comunidad": "Castilla-La Mancha", "familia": "cofcam",
      "guardias_url": "https://farmaciasdeguardia.cofcam.es/"},
-    {"codigo": "46", "nombre": "Valencia/València", "comunidad": "Comunitat Valenciana", "familia": "colegio",
+    {"codigo": "46", "nombre": "Valencia/València", "comunidad": "Comunitat Valenciana", "familia": "valencia",
      "guardias_url": "https://www.micof.es/ver/124/?buscarGuardia=1"},
-    {"codigo": "47", "nombre": "Valladolid", "comunidad": "Castilla y León", "familia": "colegio",
+    {"codigo": "47", "nombre": "Valladolid", "comunidad": "Castilla y León", "familia": "valladolid",
      "guardias_url": "https://ciudadanos.farmaceuticosdevalladolid.es/FarmaciasGuardia.aspx"},
-    {"codigo": "48", "nombre": "Bizkaia", "comunidad": "País Vasco", "familia": "colegio",
+    {"codigo": "48", "nombre": "Bizkaia", "comunidad": "País Vasco", "familia": "bizkaia",
      "guardias_url": "https://www.cofbizkaia.eus/farmacias_de_guardia/"},
-    {"codigo": "49", "nombre": "Zamora", "comunidad": "Castilla y León", "familia": "colegio",
+    {"codigo": "49", "nombre": "Zamora", "comunidad": "Castilla y León", "familia": "zamora",
      "guardias_url": "https://cofzamora.es/"},
     {"codigo": "50", "nombre": "Zaragoza", "comunidad": "Aragón", "familia": "cgcof",
      "guardias_url": "https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=50"},
@@ -131,6 +132,11 @@ def _norm(s: str) -> str:
     return " ".join(s.replace("-", " ").split())
 
 
+# Nombres corrientes en castellano que no son el oficial del INE.
+_OTROS_NOMBRES = {"baleares": "07", "islas baleares": "07", "gerona": "17", "guipuzcoa": "20", "la coruna": "15",
+                  "lerida": "25", "orense": "32", "vizcaya": "48"}
+
+
 def provincia(texto: str) -> dict[str, str]:
     """Busca una provincia por código INE ("29") o por nombre, sin tildes ni mayúsculas ("malaga", "Alacant")."""
     t = texto.strip()
@@ -141,6 +147,8 @@ def provincia(texto: str) -> dict[str, str]:
                 return p
     else:
         q = _norm(t)
+        if q in _OTROS_NOMBRES:
+            return provincia(_OTROS_NOMBRES[q])
         for p in PROVINCIAS:
             if q in (_norm(x) for x in p["nombre"].split("/")) or q == _norm(p["nombre"]):
                 return p

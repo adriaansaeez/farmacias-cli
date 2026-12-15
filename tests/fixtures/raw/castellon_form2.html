@@ -1,0 +1,887 @@
+
+
+
+		
+<!DOCTYPE html>
+<html class="boxed">
+<head>
+	<!-- Basic -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">	
+
+	<title>Farmacias de Guardia &#124; ICOFCS - Colegio Oficial De Farmaceuticos de Castell&oacute;n</title>
+
+	<meta name="keywords" content="CofCs Colegio Farmaceuticos Castellon" />
+	<meta name="description" content="CofCs - Colegio Oficial De Farmaceuticos de Castell&oacute;n">
+
+	<!-- Favicon -->
+	
+	<!-- <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon" /> -->
+	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+	
+	<link
+	  id="favicon"
+      rel="shortcut icon"
+      type="image/x-icon"    
+      href="img/favicon_light.ico"
+	/>
+	
+	<!-- Mobile Metas -->
+	<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+	<!-- Web Fonts  -->
+	<link href='https://fonts.googleapis.com/css?family=Raleway:400,300,700,600' rel='stylesheet' type='text/css'>
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+	<!-- Vendor CSS -->
+	<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" href="vendor/jquery-ui/jquery-ui.min.css">
+	<link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" href="vendor/simple-line-icons/css/simple-line-icons.min.css">
+	<link rel="stylesheet" href="vendor/owl.carousel/assets/owl.carousel.min.css">
+	<link rel="stylesheet" href="vendor/owl.carousel/assets/owl.theme.default.min.css">
+	<link rel="stylesheet" href="vendor/magnific-popup/magnific-popup.min.css">
+	
+	<!-- Theme CSS -->
+	<link rel="stylesheet" href="css/theme.css">
+	<link rel="stylesheet" href="css/theme-elements.css">
+	<link rel="stylesheet" href="css/theme-blog.css">
+	<link rel="stylesheet" href="css/theme-shop.css">
+	<link rel="stylesheet" href="css/theme-animate.css">
+	<link rel="stylesheet" href="vendor/animate/animate.css">
+
+	<!-- Current Page CSS -->
+	<link rel="stylesheet" href="vendor/rs-plugin/css/settings.css">
+	<link rel="stylesheet" href="vendor/rs-plugin/css/layers.css">
+	<link rel="stylesheet" href="vendor/rs-plugin/css/navigation.css">
+	<link rel="stylesheet" href="vendor/circle-flip-slideshow/css/component.css">
+
+	<!-- Skin CSS -->
+	<link rel="stylesheet" href="css/skins/skin-cofcas.css">
+
+	<!-- Theme Custom CSS -->
+	<link rel="stylesheet" href="css/custom.css?v=0.2">
+
+	<!-- Head Libs -->
+	<script src="vendor/modernizr/modernizr.min.js"></script>
+	<script src='https://www.google.com/recaptcha/api.js'></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+	<div class="body">
+		<header id="header" data-plugin-options='{"stickyEnabled": true, "stickyEnableOnBoxed": true, "stickyEnableOnMobile": true, "stickyChangeLogoWrapper": false, "stickyStartAt": 1, "stickySetTop": "0", "stickyChangeLogo": true}'>
+			<div class="header-body">
+				<div class="header-container container">
+					<div class="header-row">
+						<div class="header-column">
+							<div class="header-logo">
+								<a href="index.jsp">
+									<img alt="IcofCS" height="140" data-sticky-height="75" data-sticky-top="0" src="img/logo-big.png"> <!-- Lila: img/logo-big.png / Blanco: img/logo-icof.png -->
+								</a>
+							</div>
+						</div>
+						<div class="header-column">
+							<div class="header-row header-access">
+								<nav class="header-nav-top">
+									<ul class="nav nav-pills">
+									<li>
+									<!--<button type="button" class="btn btn-info btn-block regular-link" onclick="window.location='farmaciasGuardia.jsp';"><i class="fa fa-plus"></i> Farmacias de Guardia</button>
+										<li class="hidden-xs">
+						 				    <button type="button" class="btn btn-3d btn-primary mr-md" onclick="window.location='farmaciasTestCovid.jsp';"><i class="fa fa-plus"></i> Farmacias Test Antigenos</button>
+						 				 
+							     	        <a href="#" data-toggle="modal" data-target="#modalCerrada" button type="button" class="btn btn-3d btn-primary mr-md"><i class="fa fa-plus"></i> Farmacias Test Antigenos</a>	
+							 			-->
+							 			
+							 			<!--  	<button type="button" class="btn btn-3d btn-primary mr-md" onclick=<a href="#" data-toggle="modal" data-target="#modalCerrada" </a> <i class="fa fa-plus"></i> Farmacias Test Antigenos</button> -->
+							 				
+							 			 	<button type="button" class="btn btn-3d btn-primary mr-md" onclick="window.location='farmaciasGuardia.jsp';"><i class="fa fa-plus"></i> Farmacias de Guardia</button>
+							 			
+										</li>
+										<li class="hidden-xs" id="btnLogin">
+											<button type="button" class="btn btn-3d btn-primary" onclick="openLogin();"><i class="fa fa-user"></i> Acceso Privado</button>
+											<div class="dropdown-menu">
+												<div class="row">
+													<div class="col-md-12">
+														<div class="signin-form">
+															<form action="../privada/Login" id="frmSignIn" method="post">
+																<div class="row">
+																	<div class="form-group">
+																		<div class="col-md-12 p-none">
+																			<label>Usuario</label>
+																			<input type="text" name="user" value="" class="form-control input-lg" tabindex="1">
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="form-group">
+																		<div class="col-md-12 p-none">
+																			<label>Contrase&ntilde;a</label>
+																			<input type="password" name="pass" value="" class="form-control input-lg" tabindex="2">
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="col-md-8 pl-none">
+																		<span class="remember-box checkbox">
+																			<label for="rememberme">
+																				<input type="checkbox" id="rememberme" name="rememberme">Mantener logueado
+																			</label>
+																		</span>
+																	</div>
+																	<div class="col-md-4 pr-none">
+																		<input type="submit" value="Acceder" class="btn btn-primary pull-right mb-xl" data-loading-text="Cargando...">
+																	</div>
+																</div>
+															</form>
+														</div>
+													</div>
+												</div>
+											</div>
+										</li>
+										
+									</ul>
+								</nav>
+							</div>
+							<div class="header-row">
+								<div class="header-nav header-nav-dark-dropdown">
+									<button class="btn header-btn-collapse-nav" data-toggle="collapse" data-target=".header-nav-main">
+										<i class="fa fa-bars"></i>
+									</button>
+									<div class="header-nav-main header-nav-main-effect-1 header-nav-main-sub-effect-1 collapse">
+										<nav>
+											<ul class="nav nav-pills" id="mainNav">
+												<li class="dropdown visible-xs">
+													<a href="login.jsp">
+														Acceso Privado
+													</a>
+												</li>
+												<li class="dropdown">
+													<a class="dropdown-toggle" href="#">
+														El Colegio
+													</a>
+													<ul class="dropdown-menu">
+														<li><a href="carta.jsp">Carta de Presidencia</a></li>
+														<li><a href="junta.jsp" data-js="js/pages/junta.js">Junta de gobierno</a></li>
+														<!-- <li><a href="cim.jsp">Centro Información Medicamento</a></li>
+														 <li><a href="laboratorio.jsp">Laboratorio Análisis Aguas y Aceites</a></li>
+														 -->
+														<li><a href="historia.jsp">Historia</a></li>
+														<li><a href="faqSecretaria.jsp">Portal Transparencia</a></li>
+													</ul>
+												</li>
+												<li class="dropdown">
+													<a class="dropdown-toggle" href="#">
+														Comunicación
+													</a>
+													<ul class="dropdown-menu">
+														<li><a href="noticias.jsp">Noticias</a></li>
+														<li><a href="actividades.jsp">Actividades</a></li>
+														<li><a href="boletines.jsp">Revista Colegial</a></li>
+														<li><a href="ofertas.jsp">Ofertas y Demandas</a></li>
+														<!-- <li class="dropdown-submenu">
+															<a class="dropdown-toggle" href="#">Preguntas Frecuentes</a>
+															<ul class="dropdown-menu">
+																<li><a href="faqSecretaria.jsp">Secretaria</a></li>
+																<li><a href="faqCiudadano.jsp">Información del Ciudadano</a></li>
+															</ul>
+														</li>
+														 -->
+														 <!-- <li><a href="faqCiudadano.jsp">Información al Paciente</a></li>  -->
+														 <li><a href="atencionPaciente.jsp">Información al Paciente</a></li>
+													</ul>
+												</li>
+												<li class="dropdown">
+													<a class="dropdown-toggle" href="#">
+														Servicios
+													</a>
+													<ul class="dropdown-menu">
+														<li><a href="requisitos.jsp">Requisitos colegiarse</a></li>
+														<li><a href="calendario.jsp">Calendario vacunaci&oacute;n</a></li>
+														<li><a href="direcciones.jsp">Direcciones de Inter&eacute;s</a></li>
+														<li><a href="cim.jsp">Centro Información Medicamento</a></li>
+														<li class="dropdown-submenu">
+															<a class="dropdown-toggle" href="#">Laboratorio Análisis Aguas y Aceites</a>
+															<ul class="dropdown-menu">
+																<li><a href="politicasCalidad.jsp">Pol&iacute;ticas de Calidad</a></li>
+																<li><a href="tarifas.jsp">Tarifas</a></li>
+															</ul>
+														</li>
+													</ul>
+												</li>
+												<li class="dropdown">
+													<a class="dropdown-toggle" href="#">
+														Farmacias
+													</a>
+													<ul class="dropdown-menu">
+														<li><a href="farmaciasGuardia.jsp">Farmacias de Guardia</a></li>
+												<!-- 		<li><a href="farmaciasTestCovid.jsp">Farmacias Test Antigenos</a></li>  -->
+														<li><a href="farmacias.jsp">Todas las Farmacias</a></li>
+													</ul>
+												</li>
+												<li class="dropdown">
+													<a class="dropdown-toggle" href="#">
+														Contacto
+													</a>
+													<ul class="dropdown-menu">
+														<li><a href="contacto.jsp">Contacto</a></li>
+												<!-- 		<li><a href="farmaciasTestCovid.jsp">Farmacias Test Antigenos</a></li>  -->
+														<li><a href="sugerencias.jsp">Denuncias</a></li>
+													</ul>
+												</li>
+												<!-- <li class="dropdown">
+													<a class="" href="contacto.jsp">
+														Contacto
+													</a>
+												</li>
+												 -->
+											</ul>
+										</nav>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+		
+<div id="div-cookies" style="display: none;">
+   <h4>Cookies</h4>
+    <p>Este sitio web utiliza cookies propias y de terceros para ofrecerle un mejor servicio de acuerdo con sus hábitos de navegación. Si permanece aquí acepta su uso.</p>
+    <p>M&aacute;s informaci&oacute;n en: <a href="aviso-legal.jsp"> Aviso Legal</a> y en  <a hreflang="es" href="politica-privacidad.jsp">Pol&iacute;tica de Privacidad    </a>
+    <button type="button" class="btn btn-sm btn-primary" onclick="acceptCookies()">  Acepto el uso de cookies </button>  </p>
+</div>
+<style>
+#div-cookies {
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0px -5px 15px gray;
+    padding: 7px;
+    text-align: center;
+    z-index: 99;
+}
+</style>
+<script>
+function checkAcceptCookies() {
+    if (localStorage.acceptCookies == 'true') {
+    } else {
+        $('#div-cookies').show();
+    }
+}
+function acceptCookies() {
+    localStorage.acceptCookies = 'true';
+    $('#div-cookies').hide();
+}
+$(document).ready(function() {
+    checkAcceptCookies();
+});
+
+
+//intento favicon cambio de light a dark
+/*
+document.addEventListener('DOMContentLoaded', function () {
+    const favicon = document.getElementById('favicon');
+    
+    // Verifica el modo de color del sistema
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // Modo oscuro
+        favicon.href = 'img/favicon_dark.ico';
+        console.log(favicon)
+    } 
+    // Escucha los cambios en el tema del sistema
+    if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addListener(function (e) {
+            if (e.matches) {
+                // Cambio a modo oscuro
+        	favicon.href = 'img/favicon_dark.ico';
+        	 console.log(favicon)
+            } else {
+                // Cambio a modo claro
+                    favicon.href = 'img/favicon_light.ico';
+ 					console.log(favicon)
+            }
+        });
+    }
+});
+*/
+
+
+</script>		
+		
+<!--  MODAL CERRADA -->
+<div class="modal fade" id="modalCerrada" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				
+ 				
+ 				<h3><strong>Comunicado.</strong></h3>
+<p style="text-align: justify;"><br />A partir del lunes 28 de marzo de 2022 las Oficinas de Farmacia ya no pueden seguir comunicando los resultados de las pruebas de autodiagnóstico COVID.</p>
+<p>Desde que comenz&oacute; esta colaboraci&oacute;n con la Conselleria de Sanidad, a mediados de enero de 2022, las Oficinas de Farmacia que han colaborado han comunicado un total de 3.221 resultados de test de autodiagn&oacute;stico, de los cuales 1.671 resultados han sido positivos.</p>
+<p>Esperamos que la situaci&oacute;n de la pandemia contin&uacute;e mejorando, y agradecemos la colaboraci&oacute;n a las Oficinas de Farmacia que han participado en este programa.</p>
+								
+				
+		   </div>
+			 <div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!--  FIN MODAL CERRADA -->
+
+
+		
+
+		<link rel="stylesheet" href="css/pages/pharma.css">
+	
+		<div role="main" class="main" style="position:relative;">
+			<!-- Farmacias de Guardia -->
+
+			<section class="page-header mb-none">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">
+							<h1>Farmacias de Guardia</h1>
+						</div>
+					</div>
+				</div>
+			</section>
+			
+			<div id="farmaciasMap" class="mt-none mb-none" style="height: 550px;"></div>
+
+			<div id="buscadorFarmacias" class="toggle toggle-primary toggle-sm" data-plugin-toggle>
+				<section class="toggle active">
+					<label style="transition: all 1s;">Buscador de Guardia</label>
+					<div class="toggle-content">
+						<div class="featured-box featured-box-quaternary">
+							<div class="box-content">
+								<form id="buscaPharma">
+									<fieldset>
+										<legend>Búsqueda</legend>
+										<div class="col-xs-12 mb-xs">
+											<input name="fecha" id="fecha" class="form-control input-xs" type="text" placeholder="Fecha">
+										</div>
+										<div class="col-xs-12 mb-xs">
+											<select name="poblacion" id="poblacion" class="form-control input-xs"></select>
+										</div>
+										<div class="col-xs-12 mb-xs">
+											<input name="palabras_clave" id="palabras_clave" class="form-control input-xs" type="text" placeholder="Texto b&uacute;squeda"  style="margin-bottom:10px;">
+										</div>
+										<div class="col-xs-12" style="margin-bottom:10px;">
+											<input class="btn btn-primary input-xs " type="submit" id="searchPharma" value="Buscar" style="width: 150px; height: 30px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,0.2);">
+										</div>
+										<div class="col-xs-12">
+											<input class="btn btn-primary input-xs" type="submit" id="searchMorePharma" value="Farmacias abiertas ahora" style="width: 150px; height: 30px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.15),inset 0 1px 0 rgba(255,255,255,0.2);" >
+										</div>
+										
+										<!--  BORRAR ESTE COMENTARIO CUANDO VAYAMOS A PUBLICAR LA OPCION DE LOS PAC
+										<div class="col-xs-12">
+											<input class="btn btn-primary input-xs" type="submit" id="searchPAC" value="Buscar PAC(Punto de Atencion Continuada)" style="margin-top: 10px; width: 150px; height: 35px; border-radius: 6px; background-color: #0050A4; color: white; white-space: normal; overflow-wrap: break-word; line-height: normal; box-shadow: 0 1px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.2);">
+										</div>
+										-->
+										
+									</fieldset>
+									<fieldset id="resultadosFarmacias" style="display:none;">
+										<legend>Resultados</legend>
+										<div class="elements"></div>
+									</fieldset>
+								</form>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+			
+		</div>
+	
+		
+	<footer id="footer">
+		<div class="container">
+			<div class="row">
+				<!--div class="footer-ribbon">
+					<span>S&iacute;guenos!</span>
+				</div-->
+				<div class="col-md-6">
+					<div class="contact-details">
+						<h3>Contactar</h3>
+						<style>
+						 .pFooterInfor {
+     					   font-size: 12px; /* Cambia el tamaño del texto aquí según sea necesario */
+    					}</style>
+						<ul class="contact footer-info">
+						
+							<li><p class="pFooterInfor"><i class="fa fa-map-marker pFooter"></i> <strong class="pFooter">Direcci&oacute;n: </strong><a href="https://www.google.es/maps/place/Colegio+Oficial+De+Farmac%C3%A9uticos+De+Castell%C3%B3n/@39.9913864,-0.0366105,17z/data=!3m1!4b1!4m6!3m5!1s0xd5fffd275b86f6f:0x8c60af26b8fad7ba!8m2!3d39.9913823!4d-0.0340356!16s%2Fg%2F1q5bmg0kn?entry=ttu"  target="_blank" > Calle Ebanista Herv&aacute;s, 51, 12004 Castell&oacute;n</a></p></li>
+							<li><p class="pFooterInfor" ><i class="fa fa-phone pFooter"></i> <strong  class="pFooter">Tel&eacute;fonos:</strong> <a href="tel:964 23 64 70">964 23 64 70</a></p></li>
+							<li><p class="pFooterInfor"><i class="fa fa-envelope pFooter"></i> <strong  class="pFooter">Email:</strong> <a href="mailto:cofcastellon@cofcastellon.org"> cofcastellon@cofcastellon.org</a></p></li>
+							<li><p class="pFooterInfor"><i class="fa fa-envelope pFooter"></i> <strong  class="pFooter">Secretario Tecnico:</strong> <a href="mailto:comunicacion@cofcastellon.org"> secretariotecnico@cofcastellon.org</a></p></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<h3>Redes Sociales</h3>
+					<ul class="social-icons">
+					<style>svg{fill:#7e4293;
+							}</style>
+					
+						<!-- <li class="social-icons-facebook"><a href="https://www.facebook.com/icofcastellon" target="_blank" title="Facebook"><i class="fa fa-facebook"></i></a></li>  -->
+						<li class="social-icons-facebook"><a href="https://www.facebook.com/icofcastellon" target="_blank" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg></a></li> 
+						
+						<!-- <li class="social-icons-twitter"><a href="https://twitter.com/icofcastellon" target="_blank" title="Twitter"><i class="fa fa-twitter"></i></a></li> -->
+						 <li class="social-icons-twitter"><a href="https://twitter.com/icofcastellon" target="_blank" title="X"><svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li>
+						
+						<!-- <li class="social-icons-linkedin"><a href="https://www.linkedin.com/company/colegio-oficial-de-farmac-uticos-de-cs" target="_blank" title="Linkedin"><i class="fa fa-linkedin"></i></a></li> -->
+						<li class="social-icons-linkedin"><a href="https://www.linkedin.com/company/colegio-oficial-de-farmac-uticos-de-cs" target="_blank" title="Linkedin"><svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></a></li>
+						
+						
+						<!-- <li class="social-icons-instagram"><a href="https://instagram.com/icof_castellon?igshid=1li8ctpfknyoy" target="_blank" title="Instagram"><i class="fa fa-instagram"></i></a></li> -->
+						<li class="social-icons-instagram"><a href="https://instagram.com/icof_castellon?igshid=1li8ctpfknyoy" target="_blank" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+						
+						<!-- <li class="social-icons-youtube"><a href="https://www.youtube.com/channel/UC1krUqWieuRu0Zv2bRVlTpw" target="_blank" title="Youtube"><i class="fa fa-youtube"></i></a></li> -->
+						<li class="social-icons-youtube"><a href="https://www.youtube.com/channel/UC1krUqWieuRu0Zv2bRVlTpw" target="_blank" title="Youtube"><svg xmlns="http://www.w3.org/2000/svg" height="2em" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li>
+						
+					</ul>
+				</div>
+				<div class="col-md-4">
+						<ul class="contact">
+						
+						<button type="button" class="btn btn-3d btn-primary mr-md " style="border: solid 1px #44264f;" onclick="window.location='aviso-legal.jsp';"> Aviso Legal</button>												
+						<button type="button" class="btn btn-3d btn-primary mr-md " style="border: solid 1px #44264f;" onclick="window.location='politica-privacidad.jsp';"> Politica de Privacidad</button>
+						<button type="button" class="btn btn-3d btn-primary mr-md " style="border: solid 1px #44264f;" onclick="window.location='declaraciones-verifactu.jsp';"> Declaraciones Veri*Factu</button>
+						</ul>					
+				</div>
+				
+			</div>
+		</div>
+		<div class="footer-copyright">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-1 m-none">
+						<a href="index.html" class="logo">
+							<img alt="ICOFCS" class="img-responsive" src="img/logo-footer.png">
+						</a>
+					</div>
+					<div class="col-md-7 m-none">
+						<a href="./aviso-legal.jsp">&copy; ICOF Castell&oacute;n &#124; Todos los derechos reservados.</a>						
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	
+	<div class="loadingLayer">
+		<h3>
+			<img src="img/loading.gif" /> <span>Procesando...</span>
+		</h3>
+	</div>
+
+
+<!-- Vendor -->
+<!-- Link to Google CDN's jQuery + jQueryUI; fall back to local -->
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+<script>
+	if (!window.jQuery) {
+		document.write('<script src="vendor/jquery/jquery.min.js"><\/script>');
+	}
+</script>
+
+<script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+<script>
+	if (!window.jQuery.ui) {
+		document.write('<script src="vendor/jquery-ui/jquery-ui.min.js"><\/script>');
+	}
+</script>
+
+<script src="vendor/jquery.appear/jquery.appear.min.js"></script>
+<script src="vendor/jquery.easing/jquery.easing.min.js"></script>
+<script src="vendor/jquery-cookie/jquery-cookie.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+<script src="vendor/common/common.min.js"></script>
+<script src="vendor/jquery.validation/jquery.validation.min.js"></script>
+<script src="vendor/jquery.validation/additional-methods.min.js"></script>
+<script src="vendor/jquery.stellar/jquery.stellar.min.js"></script>
+<script src="vendor/jquery.easy-pie-chart/jquery.easy-pie-chart.min.js"></script>
+<script src="vendor/jquery.gmap/jquery.gmap.min.js"></script> 
+<script src="vendor/jquery.lazyload/jquery.lazyload.min.js"></script>
+<script src="vendor/isotope/jquery.isotope.min.js"></script>
+<script src="vendor/owl.carousel/owl.carousel.min.js"></script>
+<script src="vendor/magnific-popup/jquery.magnific-popup.min.js"></script>
+<script src="vendor/vide/vide.min.js"></script>
+<script src="vendor/datetime/moment.min.js"></script>
+<script src="vendor/bootbox/bootbox.min.js"></script>
+
+<!-- Theme Base, Components and Settings -->
+<script src="js/theme.js"></script>
+
+<!-- Current Page Vendor and Views -->
+<script src="vendor/rs-plugin/js/jquery.themepunch.tools.min.js"></script>
+<script src="vendor/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
+<script src="vendor/circle-flip-slideshow/js/jquery.flipshow.min.js"></script>
+<script src="js/views/view.home.js"></script>
+
+<!-- Theme Custom -->
+<script src="js/custom.js"></script>
+
+<!-- Theme Initialization Files -->
+<script src="js/theme/common.js"></script>
+
+<script src="https://maps.google.com/maps/api/js?key=CLAVE_GOOGLE_MAPS_OMITIDA"></script>
+
+ <!--
+<script>
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	ga('create', 'UA-67300550-1', 'auto'); // Obturados	
+	ga('send', 'pageview');
+</script>
+ -->
+ 
+<!-- Global site tag (gtag.js) - Google Analytics --> 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WLCXW68EPT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WLCXW68EPT'); // cuenta icofcastellon
+</script>
+
+
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"beb817562a0c2efcbcbabe177bcd23c"})});</script> 
+
+		
+		<script src="js/theme/toggle.js"></script>
+		<script src="js/map-leaflet.js"></script>
+		
+		<script>
+		
+				
+		
+		// Marca el menu activo segun el nombre del fichero
+			setActiveMenuOption('farmaciasGuardia.jsp');
+			
+			$('#footer').css('margin-top', '0');
+				
+			$(document).ready(function(){
+			
+			
+     		var dt = new Date();
+			var hora = dt.getHours();
+			
+					
+			$('#fecha').val(getToday());
+			
+			var ayer = moment().subtract(1, "days").format("DD/MM/YYYY");
+				
+			 // Si la hora esta entre las 00:00h y las 8:59h se muestra la fecha de ayer , ya que las guardias son de 9am a 9am del siguiente
+			 if (hora<9) {
+					$('#fecha').val(ayer);
+			  	} 
+		    	 
+			initCalendar('#fecha');
+			
+			var year = new Date().getFullYear();
+			var mes = dt.getMonth(); // 0 = Enero, 11 = Diciembre
+			
+
+			
+			// Min y max del año por defecto
+			var fechaMin = "01/01/" + year;
+			var fechaMax = "31/12/" + year;
+			var maxDateObj = new Date(year, 11, 31);
+			
+			// Si estamos en diciembre (mes === 11), ampliar hasta el 31 de enero del año siguiente
+			if (mes === 11) {
+				fechaMax = "31/01/" + (year + 1);
+				maxDateObj = new Date(year + 1, 0, 31); // Mes 0 = Enero
+			}
+
+			// Aplicar filtro
+			try {
+			    $('#fecha').datepicker('option', 'minDate', new Date(year, 0, 1));			    
+			    $('#fecha').datepicker('option', 'maxDate', maxDateObj);
+			} catch(e) {}
+			
+			initPoblaciones(12); // Castellon
+			
+			initMap('farmaciasMap');
+			
+			
+			searchPharma();
+				
+			$("#buscaPharma").on('submit', function(e){
+				e.preventDefault();
+				//searchPharma(e.originalEvent.submitter.value);
+				var boton = e.originalEvent.submitter;
+				
+				if (boton.id === "searchPAC") {
+			        searchPAC(true);
+			    } else {
+			        searchPharma(boton.value);
+			    }
+				document.getElementById("resultadosFarmacias").scrollTop = 0;
+			});
+				
+			});
+			
+			function buildAvisoPac(pacs, enPopup){
+				var unico = (pacs.length === 1) ? pacs[0] : null;   // si hay varios PACs, cada uno llevara su nombre
+				var html = '<div class="pac-aviso' + (enPopup ? ' pac-aviso-sm' : '') + '">'
+					+ '<p class="pac-aviso-tit">&#x1F552; Horario reducido</p>'
+					+ '<p class="pac-aviso-txt">Fuera de este horario acude al PAC (Punto de Atenci&oacute;n Continuada)'
+					+ (unico ? ': <b>' + unico.nombre + '</b>' : ':') + '</p>';
+
+				if (!enPopup) {
+					for (var k = 0; k < pacs.length; k++) {
+						var p = pacs[k];
+						html += '<div class="pac-aviso-dato">';
+						if (!unico) html += '<p class="pac-aviso-nom">' + p.nombre + '</p>';
+						html += '<button type="button" class="pac-aviso-ver" data-pac="pac-' + p.id + '">Ver PAC en el mapa</button>'
+							+ '<p class="pac-aviso-dir">' + p.direccion + ', ' + p.cp + ' - ' + p.poblacion + '</p>'
+							+ '<p class="pac-aviso-tel">Tel&eacute;fono: ' + p.telefono + '</p>'
+							+ '</div>';
+					}
+				}
+				return html + '</div>';
+			}
+			
+			function buildPopupGuardia(f, lat, lng, pacs){
+				var html = '<div class="pp pp-flat">'
+					+ '<div class="pp-head">' + f.farmacia + '</div>'
+					+ '<div class="pp-body">'
+					+ '<p class="pp-addr">' + f.direccion + '<br>' + f.codpostal + ', ' + f.poblacion + '</p>';
+
+				if (f.horario && f.horario.trim() !== '') {
+					// Farmacia de guardia, dia y horario"
+					var sp = f.horario.indexOf(' ');
+					var dia = (sp > -1) ? f.horario.substring(0, sp) : f.horario;
+					var resto = (sp > -1) ? f.horario.substring(sp + 1) : '';
+
+					html += '<p class="pp-guardia">&#x271A; Farmacia de guardia ' + dia + '</p>';
+					if (resto) html += '<p class="pp-time">' + resto + '</p>';
+					if (f.horarioFin) html += '<p class="pp-alert">' + f.horarioFin + '</p>';
+					if (f.horario_pac && pacs && pacs.length > 0) html += buildAvisoPac(pacs, true);
+				} else {
+					var h = (f.prioridad !== "1") ? horarioCompacto(f) : '';   // viene de map-leaflet.js
+					if (h) html += '<p class="pp-time">' + h + '</p>';
+
+					if (f.colorTiempo === 'green')
+						html += '<p class="pp-warn">&#9203; ' + f.mensajeTiempo + '</p>';
+					else if (f.colorTiempo === 'red')
+						html += '<p class="pp-alert">&#x26A0;&#xFE0F; ' + f.mensajeTiempo + '</p>';
+					else
+						html += '<p class="pp-ok">&#x1F7E2; Abierta ahora</p>';
+				}
+
+				html += '<p class="pp-tel">' + f.telefono + '</p>'
+					+ '<a class="pp-go" href="' + urlMapas(lat, lng).replace(/&/g, '&amp;')
+					+ '" target="_blank" rel="noopener">C&oacute;mo llegar</a>'
+					+ '</div></div>';
+
+				return html;
+			}
+			
+			
+			function buildPopupPAC(f, lat, lng){
+				var html = '<div class="pp pp-flat pac-popup">'
+					+ '<div class="pp-head">' + f.nombre + '</div>'
+					+ '<div class="pp-body">'
+					+ '<p class="pp-addr">' + f.direccion + '<br>' + f.cp + ', ' + f.poblacion + '</p>'
+				    + '<p class="pp-tel">' + f.telefono + '</p>'
+					+ '<a class="pp-go" href="' + urlMapas(lat, lng).replace(/&/g, '&amp;')
+					+ '" target="_blank" rel="noopener">C&oacute;mo llegar</a>'
+					+ '</div></div>';
+
+				return html;
+			}
+			
+			function searchPharma(searchType){
+				
+				if (searchType === "Farmacias abiertas ahora") {
+
+			        // Fecha de hoy
+			        var hoy = moment().format("DD/MM/YYYY");
+
+			        // Sobrescribir el input
+			        $('#fecha').val(hoy);
+
+			    }
+				
+			$.ajax({
+					"type": "POST",
+					"data": {
+						"fecha": $('#fecha').val(),
+						"pob": $('#poblacion').val(),
+						"p_clave": $('#palabras_clave').val(),
+						"gua": 1,
+						"search_more": searchType === "Farmacias abiertas ahora"
+					},
+					"url": "Farmacias",
+					"dataType": "json"
+				}).success (function(json) {
+					clearMarkers(markers);
+				
+					var horario = '';
+					var contentString = '';
+					var ret = '';
+					var bounds = [];
+					
+					var ret = '';
+					
+					var pacs = (json.pacs && json.pacs.length > 0) ? json.pacs : [];
+					
+					for( var i=0; i<json.data.length; i++ ){
+						
+						var f = json.data[i];
+						horario = '';
+						
+						if (f.prioridad !== "1") {
+							
+						    horario = (f.tipo_horario === "CERRADO") ? "" :
+						              (f.tipo_horario === "NO") ? "De " + f.apertura_manana + " hasta " + f.cierre_manana +
+						                                               "<br> De " + f.apertura_tarde + " hasta " + f.cierre_tarde :
+						              (f.tipo_horario === "SI") ? "De " + f.apertura + " hasta " + f.cierre :
+						              "";
+						}
+
+						contentString = '<section class="pharmaElem" data-id="'+f.id+'">'+
+						                    '<h5>'+f.poblacion+' : '+'</h5>'+
+											'<h5>'+f.farmacia+'</h5>'+
+											'<p>'+f.direccion+'</p>'+
+											'<p>'+f.codpostal+' - '+f.poblacion+'</p>'+
+											'<p><span class="list">Tel&eacute;fono: </span>'+f.telefono+'</p>';
+											
+						if (json.data[i].horario && json.data[i].horario.trim() !== ""){
+							
+							contentString +=	'<h5 style="color: #009B3A;"><span class="list"></span><span style="color:green;">&#x271A;</span>Farmacia de guardia '+f.horario.split(" ")[0]+':</h5>'+
+											'<h5>'+f.horario.substring(f.horario.indexOf(" ") + 1)+'</h5>'+ 
+											'<p style="color:red;"><span class="list"></span>'+f.horarioFin+'</p>';
+							if (f.horario_pac && pacs.length > 0) {
+							    contentString += buildAvisoPac(pacs, false);
+							}
+										
+						}else{
+							
+							if (f.colorTiempo === 'green') {
+								contentString += '<h5>'+horario+'</H5><h5 style="color:#FFB900;">&#9203;'+f.mensajeTiempo+'</h5>'; 
+							//	'<p style="color:red;"><span class="list"></span>'+horario+'</p>';
+							} else if (f.colorTiempo === 'red') {
+								contentString += '<h5>'+horario+'</H5><h5 style="color:red;"> &#x26A0;&#xFE0F;'+f.mensajeTiempo+'<br></h5>';
+							} else {
+								contentString += '<h5>'+horario+'<br><span style="color: green;">&#x1F7E2;Abierta ahora.</span></h5>';
+							}
+						}				
+											
+						contentString += '</section>';
+						ret += contentString;
+						
+						if( i < (json.data.length - 1) )
+							ret += '<hr/>';
+												
+						addMarkerToMap(f.longitud, f.latitud, buildPopupGuardia(f, f.longitud, f.latitud, pacs), f.id);
+						bounds.push([f.longitud, f.latitud]);
+					}
+					
+					if (json.pacs && json.pacs.length > 0) {
+					    for (var j = 0; j < json.pacs.length; j++) {
+					        var pac = json.pacs[j];
+					        var pacId = 'pac-' + pac.id;   // prefijo para no chocar con ids de farmacias
+
+					        addMarkerToMap(pac.longitud, pac.latitud, buildPopupPAC(pac, pac.longitud, pac.latitud), pacId, pinPAC);
+					        bounds.push([pac.longitud, pac.latitud]);
+					    }
+					}
+					
+					$('#resultadosFarmacias .elements').html( ret );
+				
+					$('#resultadosFarmacias .elements .pac-aviso-ver').on('click', function(e){
+					    e.stopPropagation();
+					    focusMarker($(this).data('pac'));
+					    document.getElementById('farmaciasMap').scrollIntoView({behavior: 'smooth', block: 'center'});
+					});
+					
+					$('#resultadosFarmacias').show('fast');
+					
+					if (searchType) fitMapToBounds(bounds);
+					
+					$('#resultadosFarmacias .elements .pharmaElem').on('click', function(){
+						focusMarker($(this).data('id'));
+					});
+				});
+			}
+			
+			function searchPAC(searchType){
+				$.ajax({
+					"type": "GET",
+					"data": {"pob": $('#poblacion').val(),
+							 "p_clave": $('#palabra_clave').val()},
+					"url": "PACs",
+					"dataType": "json"
+				}).success (function(json) {
+					clearMarkers(markers);
+					
+					var contentString = '';
+					var ret = '';
+				    var bounds = [];
+					
+					for( var i=0; i<json.data.length; i++ ){
+						
+						var pac = json.data[i];
+
+						contentString = '<section class="pharmaElem pac-result" data-id="'+pac.id+'">'+
+	                    '<h5 class="pac-nombre">'+pac.poblacion+' : '+'</h5>'+
+						'<h5 class="pac-nombre">'+pac.nombre+'</h5>'+
+						'<p>'+pac.direccion+'</p>'+
+						'<p>'+pac.cp+' - '+pac.poblacion+'</p>'+
+						'<p><span class="list">Tel&eacute;fono: </span>'+pac.telefono+'</p>'+
+						'</section>';
+						
+						ret += contentString;
+						
+						if( i < (json.data.length - 1) )
+							ret += '<hr/>';
+						
+						addMarkerToMap(pac.longitud, pac.latitud, buildPopupPAC(pac, pac.longitud, pac.latitud), pac.id, pinPAC);
+						bounds.push([pac.longitud, pac.latitud]);
+					}
+					
+					$('#resultadosFarmacias .elements').html( ret );
+					
+					$('#resultadosFarmacias').show('fast');
+					
+					if (searchType) fitMapToBounds(bounds);
+					
+					$('#resultadosFarmacias .elements .pharmaElem').on('click', function(){
+						focusMarker($(this).data('id'));
+					});
+					
+				});
+			}
+			
+			function initPoblaciones(prov){
+				$.ajax({
+					"type": "POST",
+					"data": {"idProv": prov},
+					"url": "Poblaciones",
+					"dataType": "json"
+				}).success (function(json) {
+					var ret = '<option value="" selected>Todas las poblaciones</option>';
+					for( var i=0; i<json.data.length; i++ )
+						ret += '<option value="'+json.data[i].id+'">'+json.data[i].nombre+'</option>';
+					$('#poblacion').html( ret );
+				});
+			}
+			
+		</script>
+	
+	</body>
+</html>

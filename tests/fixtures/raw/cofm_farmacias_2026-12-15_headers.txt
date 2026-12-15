@@ -1,0 +1,9 @@
+HTTP/2 200 
+date: Tue, 15 Dec 2026 15:41:10 GMT
+content-type: application/json
+etag: "655890221"
+cache-control: no-cache, no-store, no-transform, must-revalidate
+cf-cache-status: DYNAMIC
+server: cloudflare
+cf-ray: a6a68d0add81ec89-MAD
+

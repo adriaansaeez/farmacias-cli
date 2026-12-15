@@ -1,0 +1,10 @@
+HTTP/2 200 
+content-type: text/html
+content-encoding: gzip
+last-modified: Fri, 04 Dec 2026 10:05:08 GMT
+accept-ranges: bytes
+etag: "12b6df1d683dd1:0"
+vary: Accept-Encoding
+date: Tue, 15 Dec 2026 15:27:01 GMT
+content-length: 1520
+

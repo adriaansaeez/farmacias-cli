@@ -1,0 +1,1734 @@
+
+
+<html>
+<head><meta charset="UTF-8" /><title>
+	COF VALLADOLID
+</title><meta name="viewport" content="width=device-width, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" /><meta id="IECompatibilityMeta" http-equiv="X-UA-Compatible" content="IE=edge" /><link rel="stylesheet" href="/DXR.axd?r=1_66,1_67,1_207,0_4834,1_208,0_4831,0_2771,0_2776,1_255,1_72,1_254,1_71,1_205,1_204,0_4970,0_4973-ZLOgx&p=bca36581" /><meta name="apple-mobile-web-app-capable" content="yes" /><link rel="icon" type="image/x-icon" href="Content/Images/favicon.png" /><link rel="stylesheet" type="text/css" href="../Content/Content.css" /><link rel="stylesheet" type="text/css" href="../Content/Layout.css" /><link rel="stylesheet" type="text/css" href="../Content/Layout.css" /><link rel="stylesheet" type="text/css" href="../Content/Styles/estilos.css" /><link rel="stylesheet" type="text/css" href="../Content/Styles/site.css" /><link rel="stylesheet" type="text/css" href="../Content/Styles/Site.css" />
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <script type="text/javascript" src="https://maps.google.com/maps/api/js?region=ES&amp;language=es&amp;key=CLAVE_GOOGLE_MAPS_OMITIDA"></script>
+    <script type="text/javascript">
+        var Zun = 9;
+        function InitializeMap() {
+            var latlng = new google.maps.LatLng(41.64722206880492, -4.732937779734019);
+            var myOptions = {
+                zoom: Zun,
+                center: new google.maps.LatLng(41.64722206880492, -4.732937779734019),
+                mapTypeId: google.maps.MapTypeId.ROADMAP,
+                mapTypeControl: true,
+                mapTypeControlOptions:
+                {
+                    style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
+                    poistion: google.maps.ControlPosition.TOP_RIGHT,
+                    mapTypeIds: [google.maps.MapTypeId.ROADMAP,
+                    google.maps.MapTypeId.TERRAIN,
+                    google.maps.MapTypeId.HYBRID,
+                    google.maps.MapTypeId.SATELLITE]
+                },
+                navigationControl: true,
+                navigationControlOptions:
+                {
+                    style: google.maps.NavigationControlStyle.ZOOM_PAN
+                },
+                scaleControl: true,
+                disableDoubleClickZoom: false,
+                draggable: true,
+                streetViewControl: true,
+                scrollwheel: true,
+                draggableCursor: 'move'
+            };
+            var img = "../../../Content/Images/makerc.png";
+            var map = new google.maps.Map(document.getElementById("map"), myOptions);
+            var infoWindow = new google.maps.InfoWindow();
+            for (i = 0; i < markers.length; i++) {
+                var data = markers[i];
+                var myLatlng = new google.maps.LatLng(data.lat, data.lng);
+                var marker = new google.maps.Marker({
+                    position: myLatlng,
+                    icon: img,
+                    map: map,
+                    title: data.title
+
+                });
+                (function (marker, data) {
+                    google.maps.event.addListener(marker, "click", function (e) {
+                        infoWindow.setContent(data.description);
+                        infoWindow.open(map, marker);
+                    });
+                })(marker, data);
+            }
+            Zun = parseFloat(LbZun.GetText());
+            map.setZoom(Zun);
+
+        }
+        window.onload = InitializeMap;
+    </script>
+    <script type="text/javascript">
+        var markers = [
+            
+                    {
+                        "title": 'FERNANDO  SALVADOR  SÁNCHEZ',
+                        "lat": '42.2519',
+                        "lng": '-5.27',
+                        "description": 'FERNANDO  SALVADOR  SÁNCHEZ<br />Carretera León , 24 , Albires (León)<br />tlf.  , 987338600'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'ANA TERESA   JÓDAR   PEREÑA',
+                        "lat": '41.3696',
+                        "lng": '-4.675',
+                        "description": 'ANA TERESA   JÓDAR   PEREÑA<br />Calle Conde Vallellano , 39 , Alcazarén<br />tlf.  , 983609024'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'MARÍA DEL PILAR  ASENJO  ARRANZ',
+                        "lat": '41.6253',
+                        "lng": '-4.7773',
+                        "description": 'MARÍA DEL PILAR  ASENJO  ARRANZ<br />Calle Carromajada , 9 , Arroyo de la Encomienda<br />tlf.  , 983409335'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'Mª NIEVES  GONZÁLEZ  ANDRÉS',
+                        "lat": '41.7678',
+                        "lng": '-4.1851',
+                        "description": 'Mª NIEVES  GONZÁLEZ  ANDRÉS<br />Plaza Mayor s/n , Fombellida<br />tlf.  , 983686399'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'CRISTINA  PRIETO  ESTEBAN',
+                        "lat": '41.3598',
+                        "lng": '-4.5345',
+                        "description": 'CRISTINA  PRIETO  ESTEBAN<br />Calle Mesones   (c/v Cristo del Arroyo) , 31 , Iscar<br />tlf.  , 983620541'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'ROSA Mª DEL  RIO  VICENTE',
+                        "lat": '41.5828',
+                        "lng": '-4.7197',
+                        "description": 'ROSA Mª DEL  RIO  VICENTE<br />Avenida de Madrid , 24 , Laguna de Duero<br />tlf.  , 983540128'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'DAVID  OBESO   GRIFOL',
+                        "lat": '41.8826',
+                        "lng": '-5.0438',
+                        "description": 'DAVID  OBESO   GRIFOL<br />Calle Lázaro Alonso , 26 , Medina de Rioseco<br />tlf.  , 983700086'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'JULIÁN  FERNÁNDEZ-MELLADO  LÓPEZ',
+                        "lat": '41.3077',
+                        "lng": '-4.9162',
+                        "description": 'JULIÁN  FERNÁNDEZ-MELLADO  LÓPEZ<br />Calle Gamazo , 8 , Medina del Campo<br />tlf.  , 983800039'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'ERNESTO DEL  CAMPO  BLANCO',
+                        "lat": '41.5969',
+                        "lng": '-4.1191',
+                        "description": 'ERNESTO DEL  CAMPO  BLANCO<br />Calle Capitán Rojas , 9 , Peñafiel<br />tlf.  , 983880280'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'CARLOS  SANZ  BOTÍN',
+                        "lat": '41.4744',
+                        "lng": '-4.5912',
+                        "description": 'CARLOS  SANZ  BOTÍN<br />Avenida Segovia , 18 , Portillo<br />tlf.  , 983556134'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'ANA MARÍA  ÁLVAREZ  MOURE',
+                        "lat": '41.6798',
+                        "lng": '-5.1494',
+                        "description": 'ANA MARÍA  ÁLVAREZ  MOURE<br />Travesía de la Parra s/n , San Cebrián de Mazote<br />tlf.  , 983780210'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'Mª JESÚS  GARCÍA  ANDRINO',
+                        "lat": '41.3523',
+                        "lng": '-5.18572',
+                        "description": 'Mª JESÚS  GARCÍA  ANDRINO<br />Calle Real , 3 , Siete Iglesias de Trabancos<br />tlf.  , 623964245'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'JOSE M.  RODRÍGUEZ  SIGÜENZA',
+                        "lat": '41.5021',
+                        "lng": '-5.0007',
+                        "description": 'JOSE M.  RODRÍGUEZ  SIGÜENZA<br />Calle Santa María , 27 , Tordesillas<br />tlf.  , 983770120'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'BEATRIZ  MOZO  IGLESIAS',
+                        "lat": '41.8314',
+                        "lng": '-4.6531',
+                        "description": 'BEATRIZ  MOZO  IGLESIAS<br />Calle Carrera , 5 , Trigueros del Valle<br />tlf.  , 983586633'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'CARLOS  COLOMA  MILANO',
+                        "lat": '41.5868',
+                        "lng": '-4.5862',
+                        "description": 'CARLOS  COLOMA  MILANO<br />Calle San Roque , 16 , Tudela de Duero<br />tlf.  , 983520070'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'CRISTINA  BERNÁLDEZ  MIGUEL',
+                        "lat": '41.8933',
+                        "lng": '-5.2186',
+                        "description": 'CRISTINA  BERNÁLDEZ  MIGUEL<br />Calle Alejandro Nájera , 16 , Villafrechós<br />tlf.  , 983716046'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'PETRA  LÓPEZ  MUÑOYERRO',
+                        "lat": '41.5179',
+                        "lng": '-4.8674',
+                        "description": 'PETRA  LÓPEZ  MUÑOYERRO<br />Calle Alta , 2 , Villanueva de Duero<br />tlf.  , 983555602'
+                    }
+                
+                    ,
+                
+                    {
+                        "title": 'FRANCISCO  GREGO  TREJO',
+                        "lat": '42.0432',
+                        "lng": '-4.9095',
+                        "description": 'FRANCISCO  GREGO  TREJO<br />Plaza  Dos de Mayo , 21 , Villarramiel (Palencia)<br />tlf.  , 979837541'
+                    }
+                
+
+        ];
+    </script>
+    <style type="text/css">
+        html, body, #map {
+            height: 100%;
+            margin: 0px;
+            padding: 0px;
+            margin-top: 10px
+        }
+
+        .apply {
+            margin-top: 16px;
+            border: 1px solid transparent;
+            border-radius: 2px 0 0 2px;
+            box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            height: 32px;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        #txtsearch {
+            background-color: #fff;
+            padding: 0 11px 0 13px;
+            width: 400px;
+            font-family: Roboto;
+            font-size: 15px;
+            font-weight: 300;
+            text-overflow: ellipsis;
+        }
+
+            #txtsearch:focus {
+                border-color: #4d90fe;
+                margin-left: -1px;
+                padding-left: 14px;
+                width: 401px;
+            }
+
+        .pac-container {
+            font-family: Roboto;
+        }
+
+        #type-selector {
+            color: #fff;
+            background-color: #4d90fe;
+            padding: 5px 11px 0px 11px;
+        }
+
+            #type-selector label {
+                font-family: Roboto;
+                font-size: 13px;
+                font-weight: 300;
+            }
+    </style>
+    <style>
+        .texto_izqu {
+            margin-right: 2%;
+            margin-top: 1.5%;
+            text-align: left;
+        }
+
+        .buscador {
+            border-radius: 22px;
+        }
+
+        .margenes-arriba {
+            text-align: center;
+            margin: 0 5%;
+        }
+
+        .espacio {
+            margin-top: 2%;
+        }
+
+        .margenes {
+            margin: 0 10%;
+        }
+
+        .divbuscar {
+            text-align: center;
+            border-radius: 22px;
+            background-position: right center;
+            background-color: rgb(234, 234, 234);
+            height: 150px;
+            color: #333333;
+            padding: 4% 0;
+        }
+
+        .btn-buscar {
+            margin-top: 0.5%;
+        }
+
+        .filter-div {
+            margin-top: 10px;
+        }
+
+        .filter-btn {
+            margin: 0.3% 1%;
+        }
+
+        .divfecha {
+            display: block;
+            border-radius: 22px 22px 22px 22px;
+            background-position: right center;
+            background-color: rgb(234, 234, 234);
+            height: 20px;
+            color: #333333;
+            padding: 4% 0;
+        }
+
+        .textos-horarios1 {
+            background-image: url("../../../Content/Images/ico_sol_1_copia.png");
+            border-radius: 22px;
+            font-family: FiraSansSB;
+            background-position: right center;
+            background-color: rgb(234, 234, 234);
+            padding: 6px 0px 6px 20px;
+            width: 98%;
+            height: 50px;
+            color: #333333;
+            background-repeat: no-repeat;
+        }
+
+        .textos-horarios2 {
+            background-image: url("../../../Content/Images/ico_luna50bn.png");
+            border-radius: 22px;
+            font-family: FiraSansSB;
+            background-position: right center;
+            background-color: rgb(234, 234, 234);
+            padding: 6px 0px 6px 20px;
+            width: 98%;
+            height: 50px;
+            color: #333333;
+            background-repeat: no-repeat;
+        }
+
+        .textos-horarios3 {
+            background-image: url("../../../Content/Images/ico_sol_luna_50.png");
+            border-radius: 22px;
+            font-family: FiraSansSB;
+            background-position: right center;
+            background-color: rgb(234, 234, 234);
+            padding: 6px 0px 6px 20px;
+            width: 98%;
+            height: 50px;
+            color: #333333;
+            background-repeat: no-repeat;
+        }
+
+        .margin-map {
+            margin-top: 5%;
+            margin-bottom: 2%;
+        }
+
+        .margen_especial {
+            margin-left: -20px;
+        }
+
+        @media screen and (max-width: 767px) {
+            .margenes {
+                margin: 0 2%;
+            }
+
+            .divbuscar {
+                background-position: right center;
+                height: 270px;
+                color: #333333;
+                padding: 6% 0;
+            }
+
+            .btn-buscar {
+                margin-top: 2%;
+            }
+
+            .filter-div {
+                display: grid;
+            }
+
+            .filter-btn {
+                margin: 1% 20px;
+            }
+
+            .divfecha {
+                height: 70px;
+            }
+
+            .textos-horarios1 {
+                height: 120px;
+                width: 95%;
+            }
+
+            .textos-horarios2 {
+                height: 120px;
+                width: 95%;
+            }
+
+            .textos-horarios3 {
+                height: 120px;
+                width: 95%;
+            }
+
+            .margin-map {
+                margin-top: 15%;
+                margin-bottom: 6%;
+            }
+        }
+    </style>
+
+
+
+    <script type="text/javascript" src="../../Content/Script.js"></script>
+    <link rel="https://api.w.org/" href="https://www.farmaceuticosdevalladolid.es/wp-json/" /><link rel="alternate" type="application/json" href="https://www.farmaceuticosdevalladolid.es/wp-json/wp/v2/pages/6" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.farmaceuticosdevalladolid.es/xmlrpc.php?rsd" /><link rel="canonical" href="https://www.farmaceuticosdevalladolid.es/" /><link rel="shortlink" href="https://www.farmaceuticosdevalladolid.es/" /><link href="Content/Fonts/AllSans.css" rel="stylesheet" /><link rel="alternate" type="application/json+oembed" href="https://www.farmaceuticosdevalladolid.es/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.farmaceuticosdevalladolid.es%2F" /><link rel="alternate" type="text/xml+oembed" href="https://www.farmaceuticosdevalladolid.es/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.farmaceuticosdevalladolid.es%2F&amp;format=xml" /><meta name="generator" content="Site Kit by Google 1.124.0" />
+    <style>
+        .cmplz-hidden {
+            display: none !important;
+        }
+    </style>
+    <link rel="stylesheet" href="https://pdcc.gdpr.es/pdcc.min.css" />
+    <script charset="utf-8" src="https://pdcc.gdpr.es/pdcc.min.js"></script>
+    <script type="text/javascript">
+        PDCookieConsent.config({
+            "brand": {
+                "dev": true,
+                "name": "RS SERVICIOS JURÍDICOS S.L.",
+                "url": "https://rsprivacidad.es",
+                "websiteOwner": ""
+            },
+            "showRejectButton": true,
+            "cookiePolicyLink": "https://www.farmaceuticosdevalladolid.es/politica-de-cookies/",
+            "hideModalIn": ["https://www.farmaceuticosdevalladolid.es/politica-de-cookies/"],
+            "styles": {
+                "primaryButton": {
+                    "bgColor": "#EEEEEE",
+                    "txtColor": "#333333"
+                },
+                "secondaryButton": {
+                    "bgColor": "#469AFF",
+                    "txtColor": "#333333"
+                },
+                "rejectButton": {
+                    "bgColor": "#EEEEEE",
+                    "txtColor": "#333333"
+                }
+            }
+        });
+    </script>
+    <style type="text/css">
+        a.dxbButtonSys > span {
+            text-decoration: inherit;
+            color: #333333;
+        }
+
+        .fonte {
+            font-size: calc(0.3em + 1vw)
+        }
+
+        .verdeCof {
+            color: #75ae35;
+        }
+
+        .enlace {
+            font-size: 10pt;
+            text-decoration: none;
+            color: #666666;
+            letter-spacing: 0.2em;
+            padding: 0px 0px 0px 2px;
+        }
+
+        .auto-style1 {
+            width: 45%;
+            float: left;
+            height: 30px;
+        }
+    </style>
+    <style>
+        /* Font Styles */
+        @font-face {
+            font-family: FiraSans;
+            src: url(./Content/Fonts/FiraSans-Bold.otf);
+        }
+
+        @font-face {
+            font-family: FiraSansRegular;
+            src: url(./Content/Fonts/FiraSans-Regular.otf);
+        }
+
+        @font-face {
+            font-family: FiraSansSB;
+            src: url(./Content/Fonts/FiraSans-SemiBold.ttf);
+        }
+
+        @font-face {
+            font-family: FiraSansL;
+            src: url(./Content/Fonts/FiraSans-Light.otf);
+        }
+
+        body {
+            margin-top: 0 !important;
+        }
+        /* Header Styles */
+        .background_header {
+            background-image: url('Content/Images/Menu/cabecera-cofva.jpg');
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            height: 230px;
+            text-align: left;
+            display: flex;
+            justify-content: left;
+            align-items: center;
+            font-weight: 600;
+            color: #686868;
+            font-size: 40px;
+            font-family: FiraSans;
+        }
+
+        @keyframes fadeInLeftToRight {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .background_parraf {
+            font-family: Fira Sans All;
+            margin-left: 50px;
+            animation: fadeInLeftToRight 1s ease-in-out;
+        }
+        /* Container Styles */
+        .container {
+            font-family: 'Fira Sans', sans-serif;
+            width: 100%;
+        }
+
+        /* Footer Styles */
+        .footer-top-master {
+            display: flex;
+            padding-left: 20% !important;
+            font-family: FiraSansSB;
+            background-color: #f4f4f4;
+            padding: 50px 45px 40px 0;
+        }
+
+        .column {
+            width: 20%;
+        }
+
+        .logo-block {
+            display: block;
+            text-align: left;
+        }
+
+        .text-block div p {
+            margin: 0 0 0 10% !important;
+            line-height: 24px;
+            text-align: left;
+            font-family: FiraSans;
+            color: #747679;
+            font-size: 15px;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .link-block {
+            text-align: center;
+        }
+
+            .link-block a {
+                font-family: 'FiraSansRegular';
+            }
+
+                .link-block a:hover {
+                    color: black;
+                }
+
+            .link-block p {
+                line-height: 5px;
+            }
+
+        .footer-text p {
+            font-style: italic;
+            font-weight: 500;
+            font-family: "Fira Sans All", sans-serif !important;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 500;
+        }
+
+        .footer-link {
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Menu Styles */
+        #menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #FFFFFF;
+            color: #FFF;
+            height: 78px;
+            padding-left: 18px;
+            border: none;
+        }
+
+            #menu ul, #menu li {
+                background-color: white;
+                margin: 0 auto;
+                padding: 0;
+                list-style: none
+            }
+
+            #menu ul {
+                display: inline-block;
+                text-align: left;
+            }
+
+                #menu ul li {
+                    margin: 0 13px;
+                    background-color: white;
+                }
+
+                #menu ul a {
+                    font-weight: 600;
+                    font-family: Fira Sans All;
+                    font-size: 17px;
+                    background-color: white;
+                    color: #666;
+                }
+
+            #menu li {
+                float: left;
+                display: inline;
+                position: relative;
+            }
+
+            #menu a {
+                display: block;
+                line-height: 38px;
+                padding: 0 14px;
+                text-decoration: none;
+                color: #666666;
+                font-size: 16px;
+            }
+
+                #menu a.dropdown-arrow:after {
+                    margin-left: 5px;
+                }
+
+            #menu li a:hover {
+                color: #703779;
+            }
+
+            #menu input {
+                display: none;
+                margin: 0;
+                padding: 0;
+                height: 38px;
+                width: 100%;
+                opacity: 0;
+                cursor: pointer
+            }
+
+            #menu label {
+                display: none;
+                line-height: 38px;
+                text-align: center;
+                position: absolute;
+                left: 35px
+            }
+
+                #menu label:before {
+                    font-size: 1.6em;
+                    content: "\2261";
+                    margin-left: 20px;
+                }
+
+            #menu ul.sub-menus {
+                padding: 30px 30px 30px 30px;
+                border-radius: 22px;
+                height: auto;
+                overflow: hidden;
+                width: 200%;
+                background: #FFFFFF;
+                position: absolute;
+                z-index: 99;
+                display: none;
+            }
+
+                #menu ul.sub-menus li {
+                    margin: 5px 0;
+                    display: block;
+                    width: 100%;
+                }
+
+                #menu ul.sub-menus a {
+                    line-height: 19px;
+                    color: #703779;
+                    font-size: 16px;
+                }
+
+            #menu li:hover ul.sub-menus {
+                display: block
+            }
+
+            #menu ul.sub-menus a:hover {
+                background: #FFFFFF;
+                color: #adadad;
+            }
+
+        @media screen and (max-width: 900px) {
+            .social_div {
+                display: none !important;
+            }
+
+            #menu {
+                position: relative
+            }
+
+                #menu ul {
+                    background: #fff;
+                    position: absolute;
+                    top: 100%;
+                    right: 0;
+                    left: 0;
+                    z-index: 3;
+                    height: auto;
+                    display: none
+                }
+
+                    #menu ul.sub-menus {
+                        width: 100%;
+                        position: static;
+                    }
+
+                        #menu ul.sub-menus a {
+                            padding-left: 30px;
+                        }
+
+                #menu li {
+                    display: block;
+                    float: none;
+                    width: auto;
+                }
+
+                #menu input, #menu label {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    display: block
+                }
+
+                #menu input {
+                    z-index: 4
+                }
+
+                    #menu input:checked + label {
+                        color: white
+                    }
+
+                        #menu input:checked + label:before {
+                            content: "\00d7"
+                        }
+
+                    #menu input:checked ~ ul {
+                        display: block
+                    }
+
+            .text-block p {
+                margin-left: 0 !important;
+            }
+        }
+
+        /* Social Media */
+        .social_media_ul {
+            display: inline;
+        }
+
+        /* Media Query for phones */
+        @media (max-width: 900px) {
+            .header {
+                flex-direction: column;
+                padding: 30px 15px;
+            }
+
+            .column {
+                width: 100% !important;
+                margin-bottom: 60px;
+            }
+
+            .footer-top-master {
+                display: flow-root;
+            }
+
+            .logo-block {
+                text-align: center !important;
+                display: block !important;
+            }
+        }
+        /* MEdia for tablets */
+        @media screen and (max-width: 1450px) {
+            .footer-top-master {
+                padding-left: 14% !important;
+            }
+        }
+
+        @media screen and (max-width: 1350px) {
+            .logo-block {
+                display: block;
+            }
+        }
+    </style>
+
+    <!-- AÑADIDOS NUEVOS -->
+    <style>
+        .container {
+            font-family: 'Fira Sans', sans-serif;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            background-color: #f4f4f4;
+            padding: 77px 45px;
+        }
+
+        .column {
+            width: 20%;
+        }
+
+        .logo-block {
+            text-align: left;
+        }
+
+        .text-block p {
+            font-family: 'Fira Sans All';
+            text-align: -webkit-center;
+            color: #747679;
+            font-size: 12px;
+            line-height: 14px;
+            font-weight: 500;
+        }
+
+        .link-block {
+            text-align: center;
+        }
+
+            .link-block a {
+                font-size: 14px;
+                line-height: 10px;
+                font-weight: 500;
+                font-family: 'Fira Sans All';
+                /* font-weight: 200; */
+                /* font-size: 12px; */
+                /* line-height: 9px; */
+                text-decoration: none;
+                color: #818181;
+            }
+
+                .link-block a:hover {
+                    color: black;
+                }
+
+            .link-block p {
+                line-height: 5px;
+            }
+
+        .footer {
+            background-color: #703779;
+            padding: 12px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .footer-text p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .footer-link {
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+        }
+
+        @font-face {
+        }
+
+        .fa-solid fa-lock {
+            font-size: 12px;
+        }
+
+        .candado {
+            width: 11px;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 30px 15px;
+            }
+
+            .column {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .link-block p {
+                font-family: 'Fira Sans', sans-serif;
+                line-height: unset;
+            }
+
+            .link-block a {
+                line-height: 8px;
+            }
+
+            .column .link-block p a {
+                margin-right: 20px;
+                line-height: 15px;
+            }
+
+            #menu ul {
+                background: white;
+            }
+
+            .social_div {
+                display: none !important;
+            }
+        }
+
+        .social_element {
+            margin: 0 10px 0 0;
+        }
+
+        .social_div {
+            display: flex;
+            margin-right: 2%;
+        }
+
+        #menu li.social_element {
+            margin-right: -14px;
+        }
+    </style>
+    <!-- FIN DE LOS AÑADIDOS NUEVOS -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DB3Y7W9NB4"></script>
+    <script> window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-DB3Y7W9NB4'); </script>
+
+
+</head>
+<body id="Body">
+    <header>
+        <nav id='menu' style="padding-left: 100px; padding-top: 5px; padding-bottom: 30px;">
+            <a href="https://www.farmaceuticosdevalladolid.es/">
+                <img src="Content/Images/Menu/LOGO-cofva.png" alt="Logo" style="margin-top: 5px; max-width: 70px;"></a>
+            <input type='checkbox' id='responsive-menu' onclick='updatemenu()'><label style="color: black; font-size: 30px; font-weight: 600;"></label>
+            <ul style="width: auto;">
+                <li><a href='https://www.farmaceuticosdevalladolid.es/inicio/'>Inicio</a></li>
+                <li><a class='dropdown-arrow' href='#'>El Colegio</a>
+                    <ul class='sub-menus'>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/saludo-del-presidente/'>Saludo Del Presidente</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/junta-de-gobierno/'>Junta De Gobierno</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/servicios-colegiales/'>Departamentos Colegiales</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/memoria-colegial/'>Memoria Colegial</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/historia/'>Historia</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/estatutos/'>Estatutos</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/codigo-deontologico-de-la-profesion-farmaceutica/'>Código Deontológico</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/colegiacion/'>Colegiación</a></li>
+                        <li><a href='./BuscarColegiado.aspx'>Colegiados</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/obra-social/'>Obra Social</a></li>
+                        <li><a href='./TramitesSecretaria.aspx'>Ventanilla Única</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/notas-de-prensa/'>Notas De Prensa</a></li>
+                    </ul>
+                </li>
+                <li><a class='dropdown-arrow' href='#'>Ciudadanos</a>
+                    <ul class='sub-menus'>
+                        <li><a href='FarmaciasGuardia.aspx'>Farmacias De Guardia</a></li>
+                        <li><a href='FarmaciasProvincia.aspx'>Farmacias De Valladolid</a></li>
+                        <li><a href='BolsaEmpleo.aspx'>Bolsa De Trabajo</a></li>
+                        <li><a href='ConsejosFarmaceuticoView.aspx'>Consejos De Tu Farmacéutico</a></li>
+                        <li><a href='https://www.farmaceuticosdevalladolid.es/blog/'>Blog</a></li>
+                        <li><a href='FarmaAmigosView.aspx'>FarmaAmigos</a></li>
+                    </ul>
+                </li>
+                <li><a href='https://farmaceuticos.farmaceuticosdevalladolid.es/Farmaceuticos.aspx'>
+                    <img src="Content/Images/Nav/lock-solid.svg" alt="candado" class="candado" />
+                    Acceso Farmacéuticos</a></li>
+            </ul>
+            <!-- REDES SOCIALES -->
+            <div id="redes" class="social_div">
+                <ul style="display: inline;">
+                    <li style="color: #000000;" class="social_element"><a rel=" noopener nofollow" target="_blank" href="https://www.facebook.com/COFValladolid/" class="wp-block-social-link-anchor">
+                        <svg width="21" height="21" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z"></path></svg><span></span></a></li>
+
+                    <li style="color: #000000;" class="social_element"><a rel=" noopener nofollow" target="_blank" href="https://twitter.com/COFValladolid">
+                        <svg width="21" height="21" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <path d="M22.23,5.924c-0.736,0.326-1.527,0.547-2.357,0.646c0.847-0.508,1.498-1.312,1.804-2.27 c-0.793,0.47-1.671,0.812-2.606,0.996C18.324,4.498,17.257,4,16.077,4c-2.266,0-4.103,1.837-4.103,4.103 c0,0.322,0.036,0.635,0.106,0.935C8.67,8.867,5.647,7.234,3.623,4.751C3.27,5.357,3.067,6.062,3.067,6.814 c0,1.424,0.724,2.679,1.825,3.415c-0.673-0.021-1.305-0.206-1.859-0.513c0,0.017,0,0.034,0,0.052c0,1.988,1.414,3.647,3.292,4.023 c-0.344,0.094-0.707,0.144-1.081,0.144c-0.264,0-0.521-0.026-0.772-0.074c0.522,1.63,2.038,2.816,3.833,2.85 c-1.404,1.1-3.174,1.756-5.096,1.756c-0.331,0-0.658-0.019-0.979-0.057c1.816,1.164,3.973,1.843,6.29,1.843 c7.547,0,11.675-6.252,11.675-11.675c0-0.178-0.004-0.355-0.012-0.531C20.985,7.47,21.68,6.747,22.23,5.924z"></path></svg><span></span></a></li>
+
+                    <li style="color: #000000;" class="social_element"><a rel=" noopener nofollow" target="_blank" href="https://www.instagram.com/cofvalladolid/" class="wp-block-social-link-anchor">
+                        <svg width="21" height="21" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <path d="M12,4.622c2.403,0,2.688,0.009,3.637,0.052c0.877,0.04,1.354,0.187,1.671,0.31c0.42,0.163,0.72,0.358,1.035,0.673 c0.315,0.315,0.51,0.615,0.673,1.035c0.123,0.317,0.27,0.794,0.31,1.671c0.043,0.949,0.052,1.234,0.052,3.637 s-0.009,2.688-0.052,3.637c-0.04,0.877-0.187,1.354-0.31,1.671c-0.163,0.42-0.358,0.72-0.673,1.035 c-0.315,0.315-0.615,0.51-1.035,0.673c-0.317,0.123-0.794,0.27-1.671,0.31c-0.949,0.043-1.233,0.052-3.637,0.052 s-2.688-0.009-3.637-0.052c-0.877-0.04-1.354-0.187-1.671-0.31c-0.42-0.163-0.72-0.358-1.035-0.673 c-0.315-0.315-0.51-0.615-0.673-1.035c-0.123-0.317-0.27-0.794-0.31-1.671C4.631,14.688,4.622,14.403,4.622,12 s0.009-2.688,0.052-3.637c0.04-0.877,0.187-1.354,0.31-1.671c0.163-0.42,0.358-0.72,0.673-1.035 c0.315-0.315,0.615-0.51,1.035-0.673c0.317-0.123,0.794-0.27,1.671-0.31C9.312,4.631,9.597,4.622,12,4.622 M12,3 C9.556,3,9.249,3.01,8.289,3.054C7.331,3.098,6.677,3.25,6.105,3.472C5.513,3.702,5.011,4.01,4.511,4.511 c-0.5,0.5-0.808,1.002-1.038,1.594C3.25,6.677,3.098,7.331,3.054,8.289C3.01,9.249,3,9.556,3,12c0,2.444,0.01,2.751,0.054,3.711 c0.044,0.958,0.196,1.612,0.418,2.185c0.23,0.592,0.538,1.094,1.038,1.594c0.5,0.5,1.002,0.808,1.594,1.038 c0.572,0.222,1.227,0.375,2.185,0.418C9.249,20.99,9.556,21,12,21s2.751-0.01,3.711-0.054c0.958-0.044,1.612-0.196,2.185-0.418 c0.592-0.23,1.094-0.538,1.594-1.038c0.5-0.5,0.808-1.002,1.038-1.594c0.222-0.572,0.375-1.227,0.418-2.185 C20.99,14.751,21,14.444,21,12s-0.01-2.751-0.054-3.711c-0.044-0.958-0.196-1.612-0.418-2.185c-0.23-0.592-0.538-1.094-1.038-1.594 c-0.5-0.5-1.002-0.808-1.594-1.038c-0.572-0.222-1.227-0.375-2.185-0.418C14.751,3.01,14.444,3,12,3L12,3z M12,7.378 c-2.552,0-4.622,2.069-4.622,4.622S9.448,16.622,12,16.622s4.622-2.069,4.622-4.622S14.552,7.378,12,7.378z M12,15 c-1.657,0-3-1.343-3-3s1.343-3,3-3s3,1.343,3,3S13.657,15,12,15z M16.804,6.116c-0.596,0-1.08,0.484-1.08,1.08 s0.484,1.08,1.08,1.08c0.596,0,1.08-0.484,1.08-1.08S17.401,6.116,16.804,6.116z"></path></svg><span class="wp-block-social-link-label screen-reader-text"></span></a></li>
+
+                    <li style="color: #000000;" class="social_element"><a rel=" noopener nofollow" target="_blank" href="https://www.linkedin.com/company/cofvalladolid/" class="wp-block-social-link-anchor">
+                        <svg width="21" height="21" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <path d="M19.7,3H4.3C3.582,3,3,3.582,3,4.3v15.4C3,20.418,3.582,21,4.3,21h15.4c0.718,0,1.3-0.582,1.3-1.3V4.3 C21,3.582,20.418,3,19.7,3z M8.339,18.338H5.667v-8.59h2.672V18.338z M7.004,8.574c-0.857,0-1.549-0.694-1.549-1.548 c0-0.855,0.691-1.548,1.549-1.548c0.854,0,1.547,0.694,1.547,1.548C8.551,7.881,7.858,8.574,7.004,8.574z M18.339,18.338h-2.669 v-4.177c0-0.996-0.017-2.278-1.387-2.278c-1.389,0-1.601,1.086-1.601,2.206v4.249h-2.667v-8.59h2.559v1.174h0.037 c0.356-0.675,1.227-1.387,2.526-1.387c2.703,0,3.203,1.779,3.203,4.092V18.338z"></path></svg><span class="wp-block-social-link-label screen-reader-text"></span></a></li>
+
+                    <li style="color: #000000;" class="social_element"><a rel=" noopener nofollow" target="_blank" href="https://www.youtube.com/channel/UC_42jwIPhk2eMiQvBmdXemg" class="wp-block-social-link-anchor">
+                        <svg width="21" height="21" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <path d="M21.8,8.001c0,0-0.195-1.378-0.795-1.985c-0.76-0.797-1.613-0.801-2.004-0.847c-2.799-0.202-6.997-0.202-6.997-0.202 h-0.009c0,0-4.198,0-6.997,0.202C4.608,5.216,3.756,5.22,2.995,6.016C2.395,6.623,2.2,8.001,2.2,8.001S2,9.62,2,11.238v1.517 c0,1.618,0.2,3.237,0.2,3.237s0.195,1.378,0.795,1.985c0.761,0.797,1.76,0.771,2.205,0.855c1.6,0.153,6.8,0.201,6.8,0.201 s4.203-0.006,7.001-0.209c0.391-0.047,1.243-0.051,2.004-0.847c0.6-0.607,0.795-1.985,0.795-1.985s0.2-1.618,0.2-3.237v-1.517 C22,9.62,21.8,8.001,21.8,8.001z M9.935,14.594l-0.001-5.62l5.404,2.82L9.935,14.594z"></path></svg><span class="wp-block-social-link-label screen-reader-text"></span></a></li>
+
+                </ul>
+
+            </div>
+        </nav>
+    </header>
+
+    <section id="section">
+        <form method="post" action="./FarmaciasGuardia.aspx" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="c+bBZZa/+DYYKKnsPrrTeqrC2ji4Ibk8ivaJ34Sda5FCxB1jjhr2FynkQG1uhLuXIWpNFQOEacpYY6iacK9PrTZR90FNjZRrMB3mUmbo5kuo+JPzuxO8bknMKigq4oUf5bUFapRARFz7wqjijWyZzWdWpF3MXIZISX7ZVvDGqZ9H9H3ES8Nfhie8KD1b/CnkfkSQNqY4plDF7beJXUPAFXtvgV63TN3D8X8KkECibg7bpH1Wu2xHSVCqYajRRS6b7H/0Fu7OLOVNaVlkjqZVq7BESZf8Ym4+7ddvVgW1KE/LR4WGXyP8wlCPEJk2mpjjBGLtcUCmmUIySKmGoZoLHfI9z93wa9itm6/x1SEaIJqfJdP9yTPB73KvnRDwzCimKUcxyeM7QBWRI9Ssf1llDqF2wbFv/fo7bqPMcl3/fw/KuZeON9tbyus9eJpZOYWFUQyoO9Dy8O1VubsHf8BQYU9EXR/4RJhloadGgqJQTpoXyJ33F4ealSKpAeM04CzAI3XMiTVC9g5yWV/WQKzH/wd7TT96izQ+RhI5J44q6R6liraiqHDn942CVrQ36SZS9SDSaMPsx6Kr5uL9Ecu2hhxm+OTy3Oz8WvE/HCMoitvcD7qEoXcfqNDkfzVMFvlp1mcV4JqueTyfFmhodNdsOOR89g8429HTCQMJR1SdYWVmqYvZoHvYCcaxcyg9XHFw4LGB5HrAae8nhogGQNuL24Oca9LA3uqXv2hg8mjSpc2nCN/PECOiO7uEcKAJIpNSYX6txeH2Y911kcuXiTZVcbSiViIUC2vCLmbtoBnUqbxulL7uCMdexbuiLMDlVqLvuKbL0Y5ksJKmbJgrZQQ2iqhwBQtutTQjNQPRgQngpuUsfhwcCzahm0ArjBub79lm6dE67EIebsae0bAZKzSrhcSIAU9Ifxc0eMCzKeD4RuYWKF7XitJUUVQsTL4INsd82dbgwS4vr+s4G1BR3bOUvTH80yP+JsVIIFftsKWXsYA0rg0tB6ZxJpg2p6Ufxpq/F4qnMjN2QXn63VuvUTQfbgKOqrhUnaOHLjlygjsuU4OA4MmOYOaGfw01zpdaStSuhNsVdr+wBicYZuBv0pjEOCx5fVQL5g4o2OydoKN81yNfCtjYpU/KfWWjgGbLSwfkI0RwzLBnFW79uooc9KXQG1BhWdV+XzlYilnbqbbDT+PhN6n9F6bJnnJ4gXOWKQWD9HxIIEkjeASDdjFWLz861XGRjzHY1A484Nhd+Z+Tx113F76lxn09B8wJG5O44SnxO5CAyFKiaJ5dh/SfqxvCvNGIeE6keo9V4Dmz9xSqmfcaSsEPFoTMQHH7ZIb/K7FkORSH4uBMyd5MYc6WHouxEJcXLhHuWuvohBYT4etD/BbeLVf7KqhvkjNesWuh8iVWxnxRlEnUm9Mit6K1S9EzD92+avAEnLWtkFZJm/CLnCqxhvuK6Q2k1bH8/3UmHkt/u573jJfSO2sSFp6/9yXXAoqZNzPZcaKbPoyy01fHhi4zWlHbPA+uf8Ou4siGoXHNRDBYqpxZ0CArwOUQ1mMuwmtIYZwetliZoStbILNJqXY09E7eozgoheCTM9ZbxdzEMcDcRI6wO68/5W9CIsKqq4sFX+gIb2L1jJYWFGCO0uHzJlOEGZdILssoypMyAYKYkYGP7uKbpnkL7FFMeLzeM202PEJDf8bJnaqxiEoTWorWVz9yXD9KBc3gjjllPGU0q4FIE0jXl+abNR5z/DgcPVvJj9N81S/IsB4EiRxFT5WaroLrQZS2cNYbOSPFJXLibeaDdy1ZFNyAIrFR2XfxNghap9FhM87OtHyfbd5vVceOACP+Jt+Ok+rX2cSLsruaoTzENfEACmW4zZm+oY7CYfI5canOW49c6vFiqzK24KAN4mwMGIkPbpkvX02f3X/OnxKhHEjfgutnRutWvHra6DpXLxBifTZI5K4FCNOO2IrbplHvAoYZ2mwng5xkoGM4815La4y5A66eiJZG5skjRxliWMvuuzJma2NwfElio/vFmnLHZPAPQiI2YzQPVRsnudd8/LdJB9IYUCNI6ujdKJZYQsTc1KBey54Q7rhYCO6EHmN3b2t7lhCXS+b57pJZEK+c+VlX74h0YOaDhRkMcUKadSnA3GMflzO7as91NBnjvst0LiGCR+VPjQ24wzRqIkrTN8xRtmftqwO0QQpzoRKypn2JTfpuEaXvbrwtxLecAa5xirZ/82+Lro8t1tgFzA8C64/0egop7A6cQ4y39cYFprsuePReOUsBAM/r/n08Y4xfsPjr5LXo8tzVvFUTA/7uTpa/j7dDH3qPFeecUUgV8Y4qH0qLzVu1pqLW1tGBQET1yjVUcErGLhZhy+Uoxs9T9lFrNWG41m9/Wo4xqdzqY/u54+Gdi9lyXs1LKhHlvxJBjhodrMMIqgTIQ7bMHrfqRlKQMIEQL9Tg62Ioq5RVKpsxLGnRZm3gljOtdecLrUl+LUxZEm3CbqfJkgCInEg+tNbVlqQe9Tba2x8gA6gOp6t14xMUUMiGjmZXis/vw8fUQ04WcmVNlIW68Hc1BeEVcvvIJiFQZfKmWyHVHguws0Rx2N2fl6XYURlh8qFd/cSwi8BfdeNzzaEfn6ihypv30tlbQGzaZsRXWTedF/R8G6vVIT+OGzAsB7BJ1paJDn/b2XeWvs7kloPXiTWP4zmSt5ozrmf/SIipMFQOvzcAni5rHszzXMx9xDeLk9z/jfopLPlloP3Cc2g4REYJMbbCRw7deju8UWNkzHtR3ZRFHBm8dZbD/2p/wZb1w/skZqKPE6pQaFwiQ2yZ6oPMT2YJswiBnOlg0nxZ8PZ5A9FHIVHtmJ5tWH0oiSjclVBoNZsH37Pk3Uht2S90kQhqeUA4f5eBK/V0ne7bVQgCUWNV8ikUrtN309zcVXoOwAPXUeATqhJY21OGqsR+KfNsEysgvwMNEu7dXvXi6nLn5blDzpuZ0SLLjpVC6I290sPQLpEPFSEpTjcl0DgYKuEUD7x8tClJGoBvYdoZOEYXuMoComR3GVZrJgy1g2wMEQMhOlNbSPwtB38nvgM1gu02LtxZbO08Zn8hArPGT7aXmK8/Dw+xHDch9HprGCJDSO1GnUQy0/WIM6FLyazptYNrOKbx9hqW0DucVuUQHkmar1CA70D2ovSPPJbbA3hk9HHM2WmWJf0rtV8gdNg/KyMUF0/jb8p0Qb7PxJvXaCYIh0dUGueOgTxpHCvKtOEFz/YcbG+9cI08MHpq9CXkZ9q/UcAnimQn65xXsuFVQYMXHr6tIpERIPywW4itVdUSO5TsTXhuUAk7cZBJGZRFlItj2l8MC2ov0X28vn/AA+2TyJnCEUSg6NNLBIFLo/hmTgKBU3zA9lO1PboawV0C+PrqKS4ZYqqGefoBG49JWkH/o05METU1NUleCPyc5Jbe3j0dxPKk2FZiE8wFhPtFWF7+ZdHDTPBMYcUn6lw3CL6XUrRkhGFIiDSoKr7Lan1nq7xpjdLROQDEiAWqByq5AmhOTNQd0rR4yng+AQWG2SmlNiJP3FFwg5j3PpcppIAF+0Hp2DmBHl72Yl9Fk/9EcPUsGaoNwSpNpm53leZl2pB6xG+zWO4gbzjIVyatLmsq1nBX7v+0dG5cv7u4qQ4X11gdg88uVacZ/6p7gOEu74Ch8xXTlKeP3wYqC4q0F/SFQDsthvYeLuRFOFeM4C+m9UnvlMzlUUrz3tMHMllhiG9VVtV4+tsPRvmv4J5GZVNfEb4=" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9A918919" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="9XkxYSMTGUueOMY/EXgAYu8iB8aQOH4eH2hkvTnA/5ZzB0ek4wfmMoaVKGmOOjt68C7TfACUkepsUTeQVplljdfH/c6mz/zKgvMd1KMcNun6nBZ4PSXACO15+E4sdeVvfVAkIxBdnLU3jvWeRaw4reNa1yC18Dg835nkBPh83GxX9nyHjZfzyOnTHlEazWSy9uCvLW6kSsJdOlOYcP2KQA==" />
+            
+
+            
+
+
+            
+
+
+    <div class="background_header">
+        <p class="background_parraf">Farmacias de guardia</p>
+    </div>
+
+    <style>
+        #rotateScreen {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.8);
+          color: white;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          z-index: 1000;
+        }
+
+        #rotateScreen p {
+          font-size: 1.5rem;
+        }
+
+        @media screen and (orientation: portrait) {
+          #rotateScreen {
+            display: flex;
+            flex-direction: column;
+          }
+          .margenes {
+              margin: 0 2% !important;
+          }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            function handleOrientationChange() {
+                let isPortrait = window.matchMedia("(orientation: portrait)").matches;
+                document.getElementById('rotateScreen').style.display = isPortrait ? 'flex' : 'none';
+            }
+
+            rotateScreen.addEventListener('click', function () {
+                this.style.display = 'none';
+            });
+
+            window.addEventListener('resize', handleOrientationChange);
+            window.addEventListener('orientationchange', handleOrientationChange);
+
+            handleOrientationChange();
+        });
+
+    </script>
+    <div id="rotateScreen">
+      <p>Por favor, gire su teléfono.</p>
+      
+        <img src="./../../Content/Images/rotar.gif" alt="" width="300" />
+    </div>
+    <div class="margenes">
+        <script id="dxis_1375969189" src="/DXR.axd?r=1_9,1_10,1_253,1_21,1_62,1_11,1_12,1_13,1_14,1_181,1_187,1_182,1_180,1_19,1_20,1_188,1_190,1_15,1_39,1_192,1_64,1_17,1_211,1_224,1_225,1_226,1_210,1_209,1_228,1_237,1_239,1_240,1_227,1_231,1_235,1_241,1_186,1_40-ZLOgx"></script><span class="dxeBase_Office365" id="PageContent_LbZun"><font color="Transparent">8</font></span><script id="dxss_1126477204">
+<!--
+ASPx.FillDocumentElementDXThemeCssClassName("Office365");
+ASPx.createControl(ASPxClientLabel,'PageContent_LbZun','LbZun',{'uniqueID':'ctl00$PageContent$LbZun','scStates':4,'scPostfix':'Office365'});
+
+//-->
+</script>
+        <div>
+            <div class="divbuscar">
+                <span class="dxeBase_Office365 marginLeft20 margenes-arriba" id="PageContent_ASPxLabel14"><font face="FiraSansSB" size="3">Localizar farmacias en el mapa: (CP, direcci&#243;n o municipio)</font></span>
+                <br />
+                <table class="dxeTextBoxSys dxeTextBox_Office365 buscador margenes-arriba marginLeft20 espacio dxeTextBoxDefaultWidthSys" id="PageContent_TxtBuscar" width="90%">
+	<tr>
+		<td class="dxic" width="100%"><font face="FiraSansSB" size="4"><input class="dxeEditArea_Office365 dxeEditAreaSys" id="PageContent_TxtBuscar_I" name="ctl00$PageContent$TxtBuscar" type="text" style="text-align:Center;" /></font></td>
+	</tr>
+</table><script id="dxss_817957369">
+<!--
+ASPx.createControl(ASPxClientTextBox,'PageContent_TxtBuscar','',{'uniqueID':'ctl00$PageContent$TxtBuscar'},null,null,{'decorationStyles':[{'key':'F','className':'dxeFocused_Office365','cssText':''}]});
+
+//-->
+</script>
+                <div class="dxbButton_Office365 marginLeft20 btn-buscar espacio dxbButtonSys dxbTSys" id="PageContent_BtnBuscarMapa" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB">
+	<div class="dxb">
+		<input id="PageContent_BtnBuscarMapa_I" class="dxb-hb" value="Buscar" type="submit" name="ctl00$PageContent$BtnBuscarMapa" /><span class="dx-vam">Buscar</span>
+	</div>
+</font></div><script id="dxss_352764507">
+<!--
+ASPx.AddHoverItems('PageContent_BtnBuscarMapa',[[['dxbButtonHover_Office365'],[''],[''],['','TC']]]);
+ASPx.AddPressedItems('PageContent_BtnBuscarMapa',[[['dxbButtonPressed_Office365'],[''],[''],['','TC']]]);
+ASPx.AddSelectedItems('PageContent_BtnBuscarMapa',[[['dxbf'],[''],['CD']]]);
+ASPx.InitializeSVGSprite();
+ASPx.createControl(ASPxClientButton,'PageContent_BtnBuscarMapa','',{'autoPostBack':true,'uniqueID':'ctl00$PageContent$BtnBuscarMapa','serverEvents':['Click']});
+
+//-->
+</script>
+                <br />
+                <div class="filter-div">
+                    <span class="dxeBase_Office365 texto_izqu marginLeft20" id="PageContent_ASPxLabel15"><font face="FiraSansSB" size="2">Filtros r&#225;pidos:</font></span>
+                    <div class="dxbButton_Office365 filter-btn dxbButtonSys dxbTSys" id="PageContent_BtnCapital" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB">
+	<div class="dxb">
+		<input id="PageContent_BtnCapital_I" class="dxb-hb" value="Guardia en la capital" type="submit" name="ctl00$PageContent$BtnCapital" /><span class="dx-vam">Guardia en la capital</span>
+	</div>
+</font></div><script id="dxss_1998221718">
+<!--
+ASPx.AddHoverItems('PageContent_BtnCapital',[[['dxbButtonHover_Office365'],[''],[''],['','TC']]]);
+ASPx.AddPressedItems('PageContent_BtnCapital',[[['dxbButtonPressed_Office365'],[''],[''],['','TC']]]);
+ASPx.AddSelectedItems('PageContent_BtnCapital',[[['dxbf'],[''],['CD']]]);
+ASPx.createControl(ASPxClientButton,'PageContent_BtnCapital','',{'autoPostBack':true,'uniqueID':'ctl00$PageContent$BtnCapital','serverEvents':['Click']});
+
+//-->
+</script>
+                    <div class="dxbButton_Office365 filter-btn dxbButtonSys dxbTSys" id="PageContent_BtnNocturnaCapital" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB">
+	<div class="dxb">
+		<input id="PageContent_BtnNocturnaCapital_I" class="dxb-hb" value="Guardia nocturna en la capital" type="submit" name="ctl00$PageContent$BtnNocturnaCapital" /><span class="dx-vam">Guardia nocturna en la capital</span>
+	</div>
+</font></div><script id="dxss_506447644">
+<!--
+ASPx.AddHoverItems('PageContent_BtnNocturnaCapital',[[['dxbButtonHover_Office365'],[''],[''],['','TC']]]);
+ASPx.AddPressedItems('PageContent_BtnNocturnaCapital',[[['dxbButtonPressed_Office365'],[''],[''],['','TC']]]);
+ASPx.AddSelectedItems('PageContent_BtnNocturnaCapital',[[['dxbf'],[''],['CD']]]);
+ASPx.createControl(ASPxClientButton,'PageContent_BtnNocturnaCapital','',{'autoPostBack':true,'uniqueID':'ctl00$PageContent$BtnNocturnaCapital','serverEvents':['Click']});
+
+//-->
+</script>
+                    <div class="dxbButton_Office365 filter-btn espacio dxbButtonSys dxbTSys" id="PageContent_BtnProvincia" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB">
+	<div class="dxb">
+		<input id="PageContent_BtnProvincia_I" class="dxb-hb" value="Guardia en la provincia" type="submit" name="ctl00$PageContent$BtnProvincia" /><span class="dx-vam">Guardia en la provincia</span>
+	</div>
+</font></div><script id="dxss_2142344283">
+<!--
+ASPx.AddHoverItems('PageContent_BtnProvincia',[[['dxbButtonHover_Office365'],[''],[''],['','TC']]]);
+ASPx.AddPressedItems('PageContent_BtnProvincia',[[['dxbButtonPressed_Office365'],[''],[''],['','TC']]]);
+ASPx.AddSelectedItems('PageContent_BtnProvincia',[[['dxbf'],[''],['CD']]]);
+ASPx.createControl(ASPxClientButton,'PageContent_BtnProvincia','',{'autoPostBack':true,'uniqueID':'ctl00$PageContent$BtnProvincia','serverEvents':['Click']});
+
+//-->
+</script>
+                </div>
+            </div>
+        </div>
+        <div style="display: inline-block; padding: 0px 5px 5px 0px; width: 100%; min-width: 320px; text-align: Left; font-size: 1.5em;" class="margin-map">
+            <div id="map" style="width: 100%; height: 400px;"></div>
+        </div>
+        <br />
+        <div class="divfecha">
+            <span class="dxeBase_Office365 marginLeft20 flotado_izda" id="PageContent_ASPxLabel1"><font face="FiraSansSB" size="2">Farmacias de guardia del:</font></span>
+            <script id="dxss_1224097483">
+<!--
+(function(){
+var a = {'currNegPattern':8,'currGroupSeparator':'.','abbrDayNames':['do.','lu.','ma.','mi.','ju.','vi.','sá.'],'monthNames':['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre',''],'numGroupSeparator':'.','shortTime':'H:mm','longTime':'H:mm:ss','currDecimalPoint':',','currPosPattern':3,'longDate':'dddd, d\' de \'MMMM\' de \'yyyy','abbrMonthNames':['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sep.','oct.','nov.','dic.',''],'pm':'','am':'','numPosInf':'∞','numNegInf':'-∞','monthDay':'d \'de\' MMMM','currency':'€ ','yearMonth':'MMMM\' de \'yyyy','numDecimalPoint':',','dayNames':['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],'genMonthNames':['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre',''],'shortDate':'dd/MM/yyyy'};
+for(var b in a) ASPx.CultureInfo[b] = a[b];
+})();
+
+
+//-->
+</script><table id="PageContent_BtnFecha_LP" class="dxeLoadingPanel_Office365 dxlpLoadingPanel_Office365" style="left:0px;top:0px;z-index:30000;display:none;">
+	<tr>
+		<td class="dx" style="padding-right:0px;"><font face="FiraSansSB"><img class="dxlp-loadingImage dxlp-imgPosLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="" style="vertical-align:middle;" /></font></td><td class="dx" style="padding-left:0px;"><font face="FiraSansSB"><span id="PageContent_BtnFecha_TL">Loading&hellip;</span></font></td>
+	</tr>
+</table><table class="dxeButtonEditSys dxeButtonEdit_Office365 flotado_izda marginLeft20" id="PageContent_BtnFecha">
+	<tr>
+		<td class="dxic" onmousedown="return ASPx.DDMC_MD(&#39;PageContent_BtnFecha&#39;, event)" width="100%"><font face="FiraSansSB"><input class="dxeEditArea_Office365 dxeEditAreaSys dxeHideDefaultIEClearBtnSys" id="PageContent_BtnFecha_I" name="ctl00$PageContent$BtnFecha" onchange="ASPx.ETextChanged(&#39;PageContent_BtnFecha&#39;)" value="15/12/2026" type="text" /></font></td><td id="PageContent_BtnFecha_B-100" class="dxHideContent dxeButton dxeButtonEditButton_Office365 dxeButtonEditClearButton_Office365" onmousedown="ASPx.BEClear(&#39;PageContent_BtnFecha&#39;, event)"><font face="FiraSansSB"><img id="PageContent_BtnFecha_B-100Img" class="dxEditors_edtClear_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="x" /></font></td><td id="PageContent_BtnFecha_B-1" class="dxeButton dxeButtonEditButton_Office365" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB"><img id="PageContent_BtnFecha_B-1Img" class="dxEditors_edtDropDown_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="v" /></font></td>
+	</tr>
+</table><div id="PageContent_BtnFecha_DDD_PW-1" class="dxpcDropDown_Office365 dxpclW dxpc-ddSys dxdd-root" style="z-index:10000;display:none;visibility:hidden;">
+	<div class="dxpc-mainDiv dxdd-cal dxpc-shadow"><font face="FiraSansSB">
+		<div class="dxpc-contentWrapper">
+			<div class="dxpc-content">
+				<table style="display:none;">
+					<tr>
+						<td id="PageContent_BtnFecha_DDD_C_EC_D" class="dxeCalendarDay_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DS" class="dxeCalendarSelected_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DH" class="dxeCalendarHover_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DA" class="dxeCalendarOtherMonth_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DO" class="dxeCalendarOutOfRange_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DDD" class="dxeCalendarDayDisabled_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DW" class="dxeCalendarWeekend_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DT" class="dxeCalendarToday_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_DD" class="dxeDisabled_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_FNI" class="dxeCalendarFastNavItem_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_FNIS" class="dxeCalendarFastNavItemSelected_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_FNIH" class="dxeCalendarFastNavItemHover_Office365"></td><td id="PageContent_BtnFecha_DDD_C_EC_FNIA" class="dxeCalendarFastNavItemOtherPeriod_Office365"></td>
+					</tr>
+				</table><table class="dxeCVC dxeCalendar_Office365" id="PageContent_BtnFecha_DDD_C">
+					<tr>
+						<td style="vertical-align:Top;"><font face="FiraSansSB"><table width="100%" style="border-collapse:collapse;">
+							<tr>
+								<td class="dxeCalendarHeader_Office365" style="border-top:0;"><font face="FiraSansSB"><table width="100%" style="border-collapse:collapse;">
+									<tr>
+										<td id="PageContent_BtnFecha_DDD_C_PTPC" class="dxe" style="display:none;"><font face="FiraSansSB"><img id="PageContent_BtnFecha_DDD_C_PTPCImg" class="dxEditors_edtCalendarFNPrevPeriod_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="Back" /></font></td><td id="PageContent_BtnFecha_DDD_C_PYC" class="dxe"><font face="FiraSansSB"><img id="PageContent_BtnFecha_DDD_C_PYCImg" class="dxEditors_edtCalendarPrevYear_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="Previous year" /></font></td><td class="dxeCHS"><font face="FiraSansSB"></font></td><td id="PageContent_BtnFecha_DDD_C_PMC" class="dxe"><font face="FiraSansSB"><img id="PageContent_BtnFecha_DDD_C_PMCImg" class="dxEditors_edtCalendarPrevMonth_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="Previous month" /></font></td><td id="PageContent_BtnFecha_DDD_C_TC" class="dxe" width="100%" style="cursor:default;"><font face="FiraSansSB"><span id="PageContent_BtnFecha_DDD_C_T" style="cursor:pointer;">diciembre de 2026</span></font></td><td id="PageContent_BtnFecha_DDD_C_NMC" class="dxe"><font face="FiraSansSB"><img id="PageContent_BtnFecha_DDD_C_NMCImg" class="dxEditors_edtCalendarNextMonth_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="Next month" /></font></td><td class="dxeCHS"><font face="FiraSansSB"></font></td><td id="PageContent_BtnFecha_DDD_C_NYC" class="dxe"><font face="FiraSansSB"><img id="PageContent_BtnFecha_DDD_C_NYCImg" class="dxEditors_edtCalendarNextYear_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="Next year" /></font></td><td id="PageContent_BtnFecha_DDD_C_NTPC" class="dxe" style="display:none;"><font face="FiraSansSB"><img id="PageContent_BtnFecha_DDD_C_NTPCImg" class="dxEditors_edtCalendarFNNextPeriod_Office365" src="/DXR.axd?r=1_87-ZLOgx" alt="Forward" /></font></td>
+									</tr>
+								</table></font></td>
+							</tr><tr>
+								<td id="PageContent_BtnFecha_DDD_C_mc" class="dxMonthGridWithWeekNumbers" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB"><table id="PageContent_BtnFecha_DDD_C_mt" width="100%" style="border-collapse:separate;">
+									<tr class="dx-ac">
+										<td><font face="FiraSansSB"></font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">lu.</font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">ma.</font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">mi.</font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">ju.</font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">vi.</font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">sá.</font></td><td class="dxeCalendarDayHeader_Office365"><font face="FiraSansSB">do.</font></td>
+									</tr><tr>
+										<td class="dxeCalendarWeekNumber_Office365"><font face="FiraSansSB">49</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">30</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">1</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">2</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">3</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">4</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">5</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">6</font></td>
+									</tr><tr>
+										<td class="dxeCalendarWeekNumber_Office365"><font face="FiraSansSB">50</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">7</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">8</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">9</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">10</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">11</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">12</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">13</font></td>
+									</tr><tr>
+										<td class="dxeCalendarWeekNumber_Office365"><font face="FiraSansSB">51</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">14</font></td><td class="dxeCalendarDay_Office365 dxeCalendarToday_Office365"><font face="FiraSansSB">15</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">16</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">17</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">18</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">19</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">20</font></td>
+									</tr><tr>
+										<td class="dxeCalendarWeekNumber_Office365"><font face="FiraSansSB">52</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">21</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">22</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">23</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">24</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">25</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">26</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365"><font face="FiraSansSB">27</font></td>
+									</tr><tr>
+										<td class="dxeCalendarWeekNumber_Office365"><font face="FiraSansSB">53</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">28</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">29</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">30</font></td><td class="dxeCalendarDay_Office365"><font face="FiraSansSB">31</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">1</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">2</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">3</font></td>
+									</tr><tr>
+										<td class="dxeCalendarWeekNumber_Office365"><font face="FiraSansSB">01</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">4</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">5</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">6</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">7</font></td><td class="dxeCalendarDay_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">8</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">9</font></td><td class="dxeCalendarDay_Office365 dxeCalendarWeekend_Office365 dxeCalendarOtherMonth_Office365"><font face="FiraSansSB">10</font></td>
+									</tr>
+								</table></font></td>
+							</tr><tr>
+								<td id="PageContent_BtnFecha_DDD_C_yc" class="dxFastNavGrid" style="display:none;"><font face="FiraSansSB"><table id="PageContent_BtnFecha_DDD_C_yt" class="dxeCalendarFastNav_Office365" height="100%" width="100%" style="border-collapse:separate;">
+									<tr>
+										<td class="dxeCalendarFastNavItemArea_Office365" height="100%" width="100%"><font face="FiraSansSB"><table id="PageContent_BtnFecha_DDD_C_yt_n" height="100%" width="100%" style="border-collapse:separate;">
+											<tr>
+												<td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Ene.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Feb.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Mar.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Abr.</font></td>
+											</tr><tr>
+												<td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">May.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Jun.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Jul.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Ago.</font></td>
+											</tr><tr>
+												<td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Sep.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Oct.</font></td><td class="dxeCalendarFastNavItem_Office365 dxeCalendarFastNavItemOtherPeriod_Office365"><font face="FiraSansSB">Nov.</font></td><td class="dxeCalendarFastNavItem_Office365"><font face="FiraSansSB">Dic.</font></td>
+											</tr>
+										</table></font></td>
+									</tr>
+								</table></font></td>
+							</tr>
+						</table></font></td>
+					</tr><tr>
+						<td id="PageContent_BtnFecha_DDD_C_F" class="dxeCalendarFooter_Office365"><font face="FiraSansSB"><button id="PageContent_BtnFecha_DDD_C_BT" class="dxeCalendarButton_Office365" type="button">Today</button><button id="PageContent_BtnFecha_DDD_C_BC" class="dxeCalendarButton_Office365" type="button">Clear</button></font></td>
+					</tr>
+				</table><script id="dxss_1842919740">
+<!--
+ASPx.AddHoverItems('PageContent_BtnFecha_DDD_C',[[['dxeCalendarButtonHover_Office365'],[''],['BT','BC','BO','BCN','FNP_BO','FNP_BC']]]);
+ASPx.AddPressedItems('PageContent_BtnFecha_DDD_C',[[['dxeCalendarButtonPressed_Office365'],[''],['BT','BC','BO','BCN','FNP_BO','FNP_BC']]]);
+ASPx.AddDisabledItems('PageContent_BtnFecha_DDD_C',[[['dxeDisabled_Office365'],[''],['']],[['dxeDisabled_Office365 dxeButtonDisabled_Office365'],[''],['BT','BC','BO','BCN','FNP_BO','FNP_BC']],[[''],[''],['PYC','PMC','NMC','NYC'],,[[{'spriteCssClass':'dxEditors_edtCalendarPrevYearDisabled_Office365'}],[{'spriteCssClass':'dxEditors_edtCalendarPrevMonthDisabled_Office365'}],[{'spriteCssClass':'dxEditors_edtCalendarNextMonthDisabled_Office365'}],[{'spriteCssClass':'dxEditors_edtCalendarNextYearDisabled_Office365'}]],['Img']]]);
+ASPx.createControl(ASPxClientCalendar,'PageContent_BtnFecha_DDD_C','',{'uniqueID':'ctl00$PageContent$BtnFecha$DDD$C','scStates':2,'scPostfix':'Office365','serverCurrentDate':new Date(2026,11,15,0,0,0,0),'visibleDate':new Date(2026,11,15,0,0,0,0),'firstDayOfWeek':1,'fastNavRollbackTexts':['Back To Days', 'Back To Months', 'Back To Years'],'isDateEditCalendar':true},null,null,{'decorationStyles':[{'key':'F','className':'dxeFocused_Office365','cssText':''}],'selection':[new Date(2026,11,15,0,0,0,0)]});
+
+//-->
+</script>
+			</div>
+		</div>
+	</font></div>
+</div><script id="dxss_1013086884">
+<!--
+ASPx.AddHoverItems('PageContent_BtnFecha_DDD',[[['dxpc-closeBtnHover'],[''],['HCB-1']]]);
+ASPx.createControl(ASPxClientPopupControl,'PageContent_BtnFecha_DDD','',{'uniqueID':'ctl00$PageContent$BtnFecha$DDD','adjustInnerControlsSizeOnShow':false,'popupAnimationType':'slide','closeAction':'CloseButton','popupHorizontalAlign':'LeftSides','popupVerticalAlign':'Below'},{'Shown':function (s, e) { ASPx.DDBPCShown('PageContent_BtnFecha', e); }});
+
+//-->
+</script><script id="dxss_2067632704">
+<!--
+ASPx.AddHoverItems('PageContent_BtnFecha',[[['dxeButtonEditButtonHover_Office365'],[''],['B-100','B-1']]]);
+ASPx.AddPressedItems('PageContent_BtnFecha',[[['dxeButtonEditButtonPressed_Office365'],[''],['B-100','B-1']]]);
+ASPx.createControl(ASPxClientDateEdit,'PageContent_BtnFecha','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$PageContent$BtnFecha',arg,ASPx.Callback,'PageContent_BtnFecha',ASPx.CallbackError,true); },'uniqueID':'ctl00$PageContent$BtnFecha','stateObject':{'rawValue':'1797292800000','useMinDateInsteadOfNull':false},'autoCompleteAttribute':{'name':'autocomplete','value':'off'},'outOfRangeWarningClassName':'dxeOutOfRWarn_Office365 dxeOutOfRWarnRight_Office365','outOfRangeWarningMessages':['The date must be in the range {0}...{1}', 'The date must be greater than or equal to {0}', 'The date must be less than or equal to {0}'],'date':new Date(2026,11,15,0,0,0,0),'dateFormatter':ASPx.DateFormatter.Create('dd/MM/yyyy')},null,null,{'decorationStyles':[{'key':'F','className':'dxeFocused_Office365','cssText':''}]});
+
+//-->
+</script>
+            <div class="dxbButton_Office365 flotado_izda marginLeft20 dxbButtonSys dxbTSys" id="PageContent_BtnBuscar" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;"><font face="FiraSansSB">
+	<div class="dxb">
+		<input id="PageContent_BtnBuscar_I" class="dxb-hb" value="Buscar" type="submit" name="ctl00$PageContent$BtnBuscar" /><span class="dx-vam">Buscar</span>
+	</div>
+</font></div><script id="dxss_787300062">
+<!--
+ASPx.AddHoverItems('PageContent_BtnBuscar',[[['dxbButtonHover_Office365'],[''],[''],['','TC']]]);
+ASPx.AddPressedItems('PageContent_BtnBuscar',[[['dxbButtonPressed_Office365'],[''],[''],['','TC']]]);
+ASPx.AddSelectedItems('PageContent_BtnBuscar',[[['dxbf'],[''],['CD']]]);
+ASPx.createControl(ASPxClientButton,'PageContent_BtnBuscar','',{'autoPostBack':true,'uniqueID':'ctl00$PageContent$BtnBuscar','serverEvents':['Click']});
+
+//-->
+</script>
+        </div>
+
+        <br />
+        <div class="textos-horarios1">
+            <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel2"><b><font color="#333333" size="5">Farmacias de guardia en Valladolid (Capital)</font></b></span>
+            <br />
+            <br />
+            <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel3"><b><font size="3">Horario: laborables de 9:30 a 22:00 - s&#225;bados, domingos y festivos de 10:00 a 22:00</font></b></span>
+
+        </div>
+
+        <br />
+        <span class="dxeBase_Office365 flotado_izda" id="PageContent_lbFecha" style="display:inline-block;"><b><font color="#333333" size="3">Fecha: 15/12/2026</font></b></span>
+        <script id="dxss_1371287295">
+<!--
+var _aspxHintTheme = 'Moderno'; window['PageContent_ASPxHint1'] = ASPxClientHint.Register('.dx-ellipsis', ({'theme':'Moderno','triggerAction':'hover','width':'150px','className':'fonte'}))
+//-->
+</script>
+
+        <!-- PC View Farmacias de guardia en Valladolid Capital (SOL) -->
+        <div class="forpc">
+            <table class="dxgvControl dxgv" id="PageContent_GridFarmacias" width="100%" style="border-collapse:separate;">
+	<tr>
+		<td><font face="FiraSansSB"><table id="PageContent_GridFarmacias_DXMainTable" class="dxgvTable dxMSTouchDraggable" oncontextmenu="return ASPx.GVContextMenu(&#39;PageContent_GridFarmacias&#39;,event);" width="100%" style="empty-cells:show;table-layout:fixed;overflow:hidden;">
+			<tr class="dxgvArm">
+				<td width="85%"><font face="FiraSansSB"></font></td><td width="40"><font face="FiraSansSB"></font></td><td width="20%"><font face="FiraSansSB"></font></td>
+			</tr><tr id="PageContent_GridFarmacias_DXHeadersRow0" class="dxgvMSDraggable">
+				<td id="PageContent_GridFarmacias_col3" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b>Farmacia</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmacias_col4" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b> </b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmacias_col6" class="dxgvHeader" bgcolor="#F2F2F2" style="text-align:Center;border-top-width:0px;border-left-width:0px;border-right-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis" style="text-align:Center;"><font face="FiraSansSB" color="#333333" size="3"><b>Ver Ficha</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td>
+			</tr><tr id="PageContent_GridFarmacias_DXEmptyRow" class="dxgvEmptyDataRow">
+				<td class="dxgv" colspan="3" style="border-bottom-width:0px;"><font face="FiraSansSB"><div>
+					No data to display
+				</div></font></td>
+			</tr>
+		</table><table id="PageContent_GridFarmacias_LP" class="dxgvLoadingPanel" style="left:0px;top:0px;z-index:30000;display:none;">
+			<tr>
+				<td class="dx" style="padding-right:0px;"><font face="FiraSansSB"><img class="dxlp-loadingImage dxlp-imgPosLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="" style="vertical-align:middle;" /></font></td><td class="dx" style="padding-left:0px;"><font face="FiraSansSB"><span id="PageContent_GridFarmacias_TL">Loading&hellip;</span></font></td>
+			</tr>
+		</table><div id="PageContent_GridFarmacias_LD" class="dxgvLoadingDiv" style="display:none;z-index:29999;position:absolute;">
+
+		</div><img id="PageContent_GridFarmacias_IADD" class="dxGridView_gvDragAndDropArrowDown" src="/DXR.axd?r=1_87-ZLOgx" alt="Down Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmacias_IADU" class="dxGridView_gvDragAndDropArrowUp" src="/DXR.axd?r=1_87-ZLOgx" alt="Up Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmacias_IADL" class="dxGridView_gvDragAndDropArrowLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="Left Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmacias_IADR" class="dxGridView_gvDragAndDropArrowRight" src="/DXR.axd?r=1_87-ZLOgx" alt="Right Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmacias_IDHF" class="dxGridView_gvDragAndDropHideColumn" src="/DXR.axd?r=1_87-ZLOgx" alt="Hide" style="position:absolute;visibility:hidden;top:-100px;" /></font></td>
+	</tr>
+</table><script id="dxss_227417428">
+<!--
+ASPx.createControl(ASPxClientGridView,'PageContent_GridFarmacias','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$PageContent$GridFarmacias',arg,ASPx.Callback,'PageContent_GridFarmacias',ASPx.CallbackError,true); },'uniqueID':'ctl00$PageContent$GridFarmacias','enableEllipsis':true,'stateObject':{'keys':[],'callbackState':'9ipT1VyNtiqJ8uaZL6M/23Nz8h2VGm7SB2pPGuw3QcH9hxmC4zdLJkXhCqyR7g96aqLfYpxKywvVEi3T9ZoFya/UpEoBtT01jHw2uVW0LxXKuTBM2b3I4iYielHkm5er9fAub/E5/n1E8HsP3zJc9PQgdOfq2Q42DE2o7XRM4rZ42MiavvS+uuDacucSXElQliiPWAqYI6sdKen6LShYPTEmXT8HCAJuKcqZWd+LTPnpTMHFG6owebrQNgeD/koQRv6qqJJkhvG1FSZB3/EnO8tX/HLwNFi5ofX1sq5dePHU9SimT3uthUEvSWi0u9YeWDdEYPEoe7qlk0/w15KcWrOgkzuZIfT4Bz0AlVMrY/GMNrjzj22t+fzgeSub0685','groupLevelState':{},'selection':''},'callBacksEnabled':false,'pageRowCount':0,'pageRowSize':10,'pageIndex':-1,'pageCount':0,'selectedWithoutPageRowCount':0,'visibleStartIndex':0,'focusedRowIndex':-1,'allowFocusedRow':false,'allowSelectByItemClick':false,'allowSelectSingleRowOnly':false,'callbackOnFocusedRowChanged':false,'callbackOnSelectionChanged':false,'editState':0,'editItemVisibleIndex':-1,'searchPanelFilter':'','allowDelete':true,'allowEdit':false,'allowInsert':false,'columnProp':[[0,0,,'Id',,,,,0,,,,,,,,1],[1,0,,'Base',,,,,0,,,,,,,,1],[2,0,,'Nombre',,,,,1,,,,,,,,1],[3,,,'Farmacia',,,,,2],[4,,,'Telefono',,,,,3],[5,0,,,0,,,,100,,,,,0,,,1],[6,,,,0,,,,200,,,,,0]],'shouldScrollToNewRow':false,'editMode':2,'indentColumnCount':0,'allowChangeColumnHierarchy':false,'allowMultiColumnAutoFilter':false});
+ASPxClientGridBase.PostponeInitialize('PageContent_GridFarmacias',({'commandButtonIDs':[],'styleInfo':{'ei':'<tr class="dxgvEditingErrorRow">\r\n\t<td class="dxgv" data-colSpan="3" style="border-right-width:0px;"></td>\r\n</tr>','fc':{'className':'dxgvFocusedCell'},'sc':{'className':'dxgvSelectedCell'},'bec':{'cssText':'color:#333333;background-color:Transparent;font-size:10pt;','className':'dxgvBatchEditCell dxgv'},'bemc':{'cssText':'color:#333333;background-color:Transparent;font-size:10pt;','className':'dxgvBatchEditModifiedCell dxgv'},'bemergmc':{'cssText':'color:#333333;background-color:Transparent;font-size:10pt;','className':'dxgvBatchEditModifiedCell dxgvBatchEditCell dxgv'},'bedi':{'className':'dxgvBatchEditDeletedItem dxgv'},'sel':{'className':'dxgvSelectedRow'},'fi':{'className':'dxgvFocusedRow'},'fgi':{'className':'dxgvFocusedGroupRow'},'beni':{'className':'dxgvBatchEditNewItem dxgv'}}}));
+
+//-->
+</script>
+        </div>
+
+
+        
+        <br />
+        <br />
+        <div class="textos-horarios2">
+            <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel4"><b><font color="#333333" size="5">Farmacias de guardia nocturna en Valladolid (Capital)</font></b></span>
+            <br />
+            <br />
+            <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel5"><b><font size="3">Horario: laborables de 22:00 a 9:30 - s&#225;bados, domingos y festivos de 22:00 a 10:00</font></b></span>
+        </div>
+        <br />
+        <span class="dxeBase_Office365 flotado_izda" id="PageContent_LbFecha1" style="display:inline-block;"><b><font color="#333333" size="3">Fecha: 15/12/2026</font></b></span>
+
+        <!-- PC View Farmacias de guardia en Valladolid Capital (LUNA) -->
+        <div class="forpc">
+            <table class="dxgvControl dxgv" id="PageContent_GridFarmaciasDiurnas" width="100%" style="border-collapse:separate;">
+	<tr>
+		<td><font face="FiraSansSB"><table id="PageContent_GridFarmaciasDiurnas_DXMainTable" class="dxgvTable dxMSTouchDraggable" oncontextmenu="return ASPx.GVContextMenu(&#39;PageContent_GridFarmaciasDiurnas&#39;,event);" width="100%" style="empty-cells:show;table-layout:fixed;overflow:hidden;">
+			<tr class="dxgvArm">
+				<td width="85%"><font face="FiraSansSB"></font></td><td width="40"><font face="FiraSansSB"></font></td><td width="20%"><font face="FiraSansSB"></font></td>
+			</tr><tr id="PageContent_GridFarmaciasDiurnas_DXHeadersRow0" class="dxgvMSDraggable">
+				<td id="PageContent_GridFarmaciasDiurnas_col3" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b>Farmacia</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasDiurnas_col4" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b> </b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasDiurnas_col6" class="dxgvHeader" bgcolor="#F2F2F2" style="text-align:Center;border-top-width:0px;border-left-width:0px;border-right-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis" style="text-align:Center;"><font face="FiraSansSB" color="#333333" size="3"><b>Ver Ficha</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td>
+			</tr><tr id="PageContent_GridFarmaciasDiurnas_DXEmptyRow" class="dxgvEmptyDataRow">
+				<td class="dxgv" colspan="3" style="border-bottom-width:0px;"><font face="FiraSansSB"><div>
+					No data to display
+				</div></font></td>
+			</tr>
+		</table><table id="PageContent_GridFarmaciasDiurnas_LP" class="dxgvLoadingPanel" style="left:0px;top:0px;z-index:30000;display:none;">
+			<tr>
+				<td class="dx" style="padding-right:0px;"><font face="FiraSansSB"><img class="dxlp-loadingImage dxlp-imgPosLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="" style="vertical-align:middle;" /></font></td><td class="dx" style="padding-left:0px;"><font face="FiraSansSB"><span id="PageContent_GridFarmaciasDiurnas_TL">Loading&hellip;</span></font></td>
+			</tr>
+		</table><div id="PageContent_GridFarmaciasDiurnas_LD" class="dxgvLoadingDiv" style="display:none;z-index:29999;position:absolute;">
+
+		</div><img id="PageContent_GridFarmaciasDiurnas_IADD" class="dxGridView_gvDragAndDropArrowDown" src="/DXR.axd?r=1_87-ZLOgx" alt="Down Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasDiurnas_IADU" class="dxGridView_gvDragAndDropArrowUp" src="/DXR.axd?r=1_87-ZLOgx" alt="Up Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasDiurnas_IADL" class="dxGridView_gvDragAndDropArrowLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="Left Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasDiurnas_IADR" class="dxGridView_gvDragAndDropArrowRight" src="/DXR.axd?r=1_87-ZLOgx" alt="Right Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasDiurnas_IDHF" class="dxGridView_gvDragAndDropHideColumn" src="/DXR.axd?r=1_87-ZLOgx" alt="Hide" style="position:absolute;visibility:hidden;top:-100px;" /></font></td>
+	</tr>
+</table><script id="dxss_1276812303">
+<!--
+ASPx.createControl(ASPxClientGridView,'PageContent_GridFarmaciasDiurnas','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$PageContent$GridFarmaciasDiurnas',arg,ASPx.Callback,'PageContent_GridFarmaciasDiurnas',ASPx.CallbackError,true); },'uniqueID':'ctl00$PageContent$GridFarmaciasDiurnas','enableEllipsis':true,'stateObject':{'keys':[],'callbackState':'T8wyNZQuLkP5KAqvYVjuLn9f7kUW/N84ZF8ng6BJThLsdwHfAJVdCTFkc67FYLJZ9q23IjuG46JRs5Zmwfh+VivkftBNk8vq3NUlL0gz/cShnQV97sVBoh6SUYqHgk+4EspuwCitAjliQMWtkkF0WsfOMO3TcpSyIRQy1SWkprzUH+Ogf65WD+fDpcuWhtc/Tn0K3k+Hp4Ikma5j8s+M1HlhIlHcgrf3PDQ/mg412mfTPeCwYG+HK1/3HME2RO1wiFzMGD5MQAVvVvbV3IWnx6UmkhQWl4MGZbJJ2AYJBVbeMKw6fjeHBzu1kzG/z4qAHfR+F4iMF54kh2QNsrXrPlgqI0ZIZiRdWnG5h06dJ7CHEyXFGOpuvidoPtywnFZp','groupLevelState':{},'selection':''},'callBacksEnabled':false,'pageRowCount':0,'pageRowSize':10,'pageIndex':-1,'pageCount':0,'selectedWithoutPageRowCount':0,'visibleStartIndex':0,'focusedRowIndex':-1,'allowFocusedRow':false,'allowSelectByItemClick':false,'allowSelectSingleRowOnly':false,'callbackOnFocusedRowChanged':false,'callbackOnSelectionChanged':false,'editState':0,'editItemVisibleIndex':-1,'searchPanelFilter':'','allowDelete':true,'allowEdit':false,'allowInsert':false,'columnProp':[[0,0,,'Id',,,,,0,,,,,,,,1],[1,0,,'Base',,,,,0,,,,,,,,1],[2,0,,'Nombre',,,,,1,,,,,,,,1],[3,,,'Farmacia',,,,,2],[4,,,'Telefono',,,,,3],[5,0,,,0,,,,100,,,,,0,,,1],[6,,,,0,,,,200,,,,,0]],'shouldScrollToNewRow':false,'editMode':2,'indentColumnCount':0,'allowChangeColumnHierarchy':false,'allowMultiColumnAutoFilter':false});
+ASPxClientGridBase.PostponeInitialize('PageContent_GridFarmaciasDiurnas',({'commandButtonIDs':[],'styleInfo':{'ei':'<tr class="dxgvEditingErrorRow">\r\n\t<td class="dxgv" data-colSpan="3" style="border-right-width:0px;"></td>\r\n</tr>','fc':{'className':'dxgvFocusedCell'},'sc':{'className':'dxgvSelectedCell'},'bec':{'cssText':'color:#333333;background-color:Transparent;font-size:10pt;','className':'dxgvBatchEditCell dxgv'},'bemc':{'cssText':'color:#333333;background-color:Transparent;font-size:10pt;','className':'dxgvBatchEditModifiedCell dxgv'},'bemergmc':{'cssText':'color:#333333;background-color:Transparent;font-size:10pt;','className':'dxgvBatchEditModifiedCell dxgvBatchEditCell dxgv'},'bedi':{'className':'dxgvBatchEditDeletedItem dxgv'},'sel':{'className':'dxgvSelectedRow'},'fi':{'className':'dxgvFocusedRow'},'fgi':{'className':'dxgvFocusedGroupRow'},'beni':{'className':'dxgvBatchEditNewItem dxgv'}}}));
+
+//-->
+</script>
+        </div>
+
+        
+        <br />
+        <br />
+        <div class="textos-horarios3">
+            <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel6"><b><font color="#333333" size="5">Farmacias de guardia en la provincia de Valladolid</font></b></span>
+            <br />
+            <div style="width: 100%; display: flex; align-items: flex-start; flex-wrap: wrap;">
+                <span class="dxeBase_Office365 flotado_izda marginLeft20" id="PageContent_ASPxLabel16" style="display:inline-block;background-image:url(Content/Images/Grid/Sol/ico_sol_peq.png);background-repeat:no-repeat;background-position:left center;"><b><font color="Transparent" size="3">.</font></b></span>
+                <span class="dxeBase_Office365 margen_especial flotado_izda" id="PageContent_ASPxLabel10" style="display:inline-block;"><b><font color="Transparent" size="3">.</font></b></span>
+                <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel7"><b><font size="3">Diurna : hasta las 22:00</font></b></span>
+
+                <span class="dxeBase_Office365 flotado_izda marginLeft20" id="PageContent_ASPxLabel13" style="display:inline-block;"><b><font color="Transparent" size="3">.</font></b></span>
+                <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel11" style="display:inline-block;"><b><font color="Transparent" size="3">.</font></b></span>
+                <span class="dxeBase_Office365 flotado_izda marginLeft20" id="PageContent_ASPxLabel17" style="display:inline-block;background-image:url(Content/Images/Grid/Sol/sol_luna_peq.png);background-repeat:no-repeat;background-position:left center;"><b><font color="Transparent" size="3">.</font></b></span>
+                <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel8"><b><font size="3">D&#237;a y noche: 24 horas</font></b></span>
+
+                <div style="margin-left: 4%;"></div>
+                <span class="dxeBase_Office365 flotado_izda marginLeft20" id="PageContent_ASPxLabel12" style="display:inline-block;background-image:url(../../../Content/Images/Grid/telephone-call-display.png);background-repeat:no-repeat;background-position:left center;"><b><font color="Transparent" size="3">.</font></b></span>
+
+                <span class="dxeBase_Office365 flotado_izda" id="PageContent_ASPxLabel9"><b><font size="3">Guardia no presencial (localizada)</font></b></span>
+
+
+
+
+            </div>
+
+        </div>
+
+        <br />
+        <span class="dxeBase_Office365 flotado_izda" id="PageContent_LbFecha2" style="display:inline-block;"><b><font color="#333333" size="3">Fecha: 15/12/2026</font></b></span>
+
+        
+        <div class="forpc">
+            <script id="dxss_801649592">
+<!--
+var _aspxHintTheme = 'Moderno'; window['PageContent_ASPxHint2'] = ASPxClientHint.Register('.dx-ellipsis', ({'theme':'Moderno','triggerAction':'hover','width':'10%','className':'fonte'}))
+//-->
+</script>
+            <table class="dxgvControl dxgv" id="PageContent_GridFarmaciasProvincia" width="100%" style="border-collapse:separate;">
+	<tr>
+		<td><font face="FiraSansSB"><table id="PageContent_GridFarmaciasProvincia_DXMainTable" class="dxgvTable dxMSTouchDraggable" oncontextmenu="return ASPx.GVContextMenu(&#39;PageContent_GridFarmaciasProvincia&#39;,event);" width="100%" style="empty-cells:show;table-layout:fixed;overflow:hidden;">
+			<tr class="dxgvArm">
+				<td width="20%"><font face="FiraSansSB"></font></td><td width="5%"><font face="FiraSansSB"></font></td><td width="30%"><font face="FiraSansSB"></font></td><td width="20"><font face="FiraSansSB"></font></td><td width="10%"><font face="FiraSansSB"></font></td><td width="20%"><font face="FiraSansSB"></font></td>
+			</tr><tr id="PageContent_GridFarmaciasProvincia_DXHeadersRow0" class="dxgvMSDraggable">
+				<td id="PageContent_GridFarmaciasProvincia_col1" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b>Municipio</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasProvincia_col2" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b>CP</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasProvincia_col4" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b>Farmacia</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasProvincia_col7" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b> </b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasProvincia_col8" class="dxgvHeader" bgcolor="#F2F2F2" style="border-top-width:0px;border-left-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis"><font face="FiraSansSB" color="#333333" size="3"><b> </b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td><td id="PageContent_GridFarmaciasProvincia_col10" class="dxgvHeader" bgcolor="#F2F2F2" style="text-align:Center;border-top-width:0px;border-left-width:0px;border-right-width:0px;"><font face="FiraSansSB" color="#333333" size="3"><b><table width="100%">
+					<tr>
+						<td><font face="FiraSansSB" color="#333333" size="3"><b><table class="dxgvHCEC">
+							<tr>
+								<td class="dx-ellipsis" style="text-align:Center;"><font face="FiraSansSB" color="#333333" size="3"><b>Ver Ficha</b></font></td>
+							</tr>
+						</table></b></font></td><td width="1" style="text-align:right;"><font face="FiraSansSB" color="#333333" size="3"><b><span class="dx-vam">&nbsp;</span></b></font></td>
+					</tr>
+				</table></b></font></td>
+			</tr><tr id="PageContent_GridFarmaciasProvincia_DXEmptyRow" class="dxgvEmptyDataRow">
+				<td class="dxgv" colspan="6" style="border-bottom-width:0px;"><font face="FiraSansSB"><div>
+					No data to display
+				</div></font></td>
+			</tr>
+		</table><table id="PageContent_GridFarmaciasProvincia_LP" class="dxgvLoadingPanel" style="left:0px;top:0px;z-index:30000;display:none;">
+			<tr>
+				<td class="dx" style="padding-right:0px;"><font face="FiraSansSB"><img class="dxlp-loadingImage dxlp-imgPosLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="" style="vertical-align:middle;" /></font></td><td class="dx" style="padding-left:0px;"><font face="FiraSansSB"><span id="PageContent_GridFarmaciasProvincia_TL">Loading&hellip;</span></font></td>
+			</tr>
+		</table><div id="PageContent_GridFarmaciasProvincia_LD" class="dxgvLoadingDiv" style="display:none;z-index:29999;position:absolute;">
+
+		</div><img id="PageContent_GridFarmaciasProvincia_IADD" class="dxGridView_gvDragAndDropArrowDown" src="/DXR.axd?r=1_87-ZLOgx" alt="Down Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasProvincia_IADU" class="dxGridView_gvDragAndDropArrowUp" src="/DXR.axd?r=1_87-ZLOgx" alt="Up Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasProvincia_IADL" class="dxGridView_gvDragAndDropArrowLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="Left Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasProvincia_IADR" class="dxGridView_gvDragAndDropArrowRight" src="/DXR.axd?r=1_87-ZLOgx" alt="Right Arrow" style="position:absolute;visibility:hidden;top:-100px;" /><img id="PageContent_GridFarmaciasProvincia_IDHF" class="dxGridView_gvDragAndDropHideColumn" src="/DXR.axd?r=1_87-ZLOgx" alt="Hide" style="position:absolute;visibility:hidden;top:-100px;" /></font></td>
+	</tr>
+</table><script id="dxss_1045057120">
+<!--
+ASPx.createControl(ASPxClientGridView,'PageContent_GridFarmaciasProvincia','',{'callBack':function(arg) { WebForm_DoCallback('ctl00$PageContent$GridFarmaciasProvincia',arg,ASPx.Callback,'PageContent_GridFarmaciasProvincia',ASPx.CallbackError,true); },'uniqueID':'ctl00$PageContent$GridFarmaciasProvincia','enableEllipsis':true,'stateObject':{'keys':[],'callbackState':'b3ytQa7guSJS8Nucsq8oW3Q1Ctel/UK+8vPEu7UqRAcFJrYx4WEhgGQQeeXGFSNo3XKp/IMoZdhMLknoU8dzyZjwkbJWsWTsHRobtiHGh2mQR2Yzz7fnkPjTjE+ZNgc5lOe7BzvOBAlDIusSdKyNvgQ7MKlmAn7t5eFlyRWyxTmu2BZVpNiZ8sNBOGkJYIP8bJQDNS/qFNXMFbbIcsU23UT78hZHWZNLTwMMfD+HQV++j/LsFhJw/n+znhEUFuKsNlTsJBpFOtLXxFhyTDKComO7vAHOKQnE87bEmff6NztDsUk4J8luPo83/JwxgbJVTYAoqrO9bBMQll3UhFJfDqq+9cJJt+HuQ0n2uSz1dnffXF3RT6NdOmQ93kWP7GUUCNpv7RRzgUus+8LGL6eECtNuHHhemx1qZBtnVeCZOGMtdgXjCyQiD+GQrjJgnHCA','groupLevelState':{},'selection':''},'callBacksEnabled':false,'pageRowCount':0,'pageRowSize':10,'pageIndex':-1,'pageCount':0,'selectedWithoutPageRowCount':0,'visibleStartIndex':0,'focusedRowIndex':-1,'allowFocusedRow':false,'allowSelectByItemClick':false,'allowSelectSingleRowOnly':false,'callbackOnFocusedRowChanged':false,'callbackOnSelectionChanged':false,'editState':0,'editItemVisibleIndex':-1,'searchPanelFilter':'','allowDelete':true,'allowEdit':false,'allowInsert':false,'columnProp':[[0,0,,'Id',,,,,0,,,,,,,,1],[1,,,'Municipio',,,,,2,,,,,,,,,,,,,1],[2,,,'CP',,,,,2,,,,,,,,,,,,,2],[3,0,,'Nombre',,,,,2,,,,,,,,1,,,,,3],[4,,,'Farmacia',,,,,3],[5,0,,'Base',,,,,3,,,,,,,,1],[6,0,,'GuardiaLocalizada',,,,,4,,,,,,,,1],[7,,,'Telefono',,,,,4],[8,,,'Id_Tipo_Guardia',,,,,5],[9,0,,,0,,,,100,,,,,0,,,1],[10,,,,0,,,,200,,,,,0]],'shouldScrollToNewRow':false,'editMode':2,'indentColumnCount':0,'allowChangeColumnHierarchy':false,'allowMultiColumnAutoFilter':false});
+ASPxClientGridBase.PostponeInitialize('PageContent_GridFarmaciasProvincia',({'commandButtonIDs':[],'styleInfo':{'ei':'<tr class="dxgvEditingErrorRow">\r\n\t<td class="dxgv" data-colSpan="6" style="border-right-width:0px;"></td>\r\n</tr>','fc':{'className':'dxgvFocusedCell'},'sc':{'className':'dxgvSelectedCell'},'bec':{'cssText':'color:#333333;font-size:10pt;','className':'dxgvBatchEditCell dxgv'},'bemc':{'cssText':'color:#333333;font-size:10pt;','className':'dxgvBatchEditModifiedCell dxgv'},'bemergmc':{'cssText':'color:#333333;font-size:10pt;','className':'dxgvBatchEditModifiedCell dxgvBatchEditCell dxgv'},'bedi':{'className':'dxgvBatchEditDeletedItem dxgv'},'sel':{'className':'dxgvSelectedRow'},'fi':{'className':'dxgvFocusedRow'},'fgi':{'className':'dxgvFocusedGroupRow'},'beni':{'className':'dxgvBatchEditNewItem dxgv'}}}));
+
+//-->
+</script>
+        </div>
+
+        
+
+
+        
+        <br />
+        <br />
+
+        <div id="PageContent_PopEditar_PW-1" class="dxpcLite_Office365 dxpclW" style="z-index:10000;display:none;visibility:hidden;">
+	<div class="dxpc-mainDiv dxpc-shadow">
+		<div class="dxpc-contentWrapper">
+			<div class="dxpc-content">
+				
+                    Editar Artículo:
+             
+                <div class="flotado_izda" style="width: 100%; height: 30px">
+                    <div class="dxbButton_Office365 flotado_dcha dxbButtonSys dxbTSys" id="PageContent_PopEditar_ASPxButton5" style="user-select:none;-khtml-user-select:none;-ms-user-select:none;">
+					<div class="dxb">
+						<input id="PageContent_PopEditar_ASPxButton5_I" class="dxb-hb" value="OK" type="submit" name="ctl00$PageContent$PopEditar$ASPxButton5" /><span class="dx-vam">OK</span>
+					</div>
+				</div><script id="dxss_1008093813">
+<!--
+ASPx.AddHoverItems('PageContent_PopEditar_ASPxButton5',[[['dxbButtonHover_Office365'],[''],[''],['','TC']]]);
+ASPx.AddPressedItems('PageContent_PopEditar_ASPxButton5',[[['dxbButtonPressed_Office365'],[''],[''],['','TC']]]);
+ASPx.AddDisabledItems('PageContent_PopEditar_ASPxButton5',[[['dxbDisabled_Office365'],[''],[''],['','TC']]]);
+ASPx.AddSelectedItems('PageContent_PopEditar_ASPxButton5',[[['dxbf'],[''],['CD']]]);
+ASPx.createControl(ASPxClientButton,'PageContent_PopEditar_ASPxButton5','',{'uniqueID':'ctl00$PageContent$PopEditar$ASPxButton5'},{'Click':function(s, e) {PopEditar.Hide(); editar();  }});
+
+//-->
+</script>
+                </div>
+                
+			</div>
+		</div>
+	</div>
+</div><div id="PageContent_PopEditar_DXPWMB-1" class="dxpcModalBackLite_Office365" style="z-index:9999;">
+
+</div><table id="PageContent_PopEditar_LP" class="dxpcLoadingPanel_Office365 dxlpLoadingPanel_Office365" style="left:0px;top:0px;z-index:30000;display:none;">
+	<tr>
+		<td class="dx" style="padding-right:0px;"><img class="dxlp-loadingImage dxlp-imgPosLeft" src="/DXR.axd?r=1_87-ZLOgx" alt="" style="vertical-align:middle;" /></td><td class="dx" style="text-align:Center;vertical-align:Middle;padding-left:0px;"><span id="PageContent_PopEditar_TL">Loading&hellip;</span></td>
+	</tr>
+</table><div id="PageContent_PopEditar_LD" class="dxpcLoadingDiv_Office365 dxlpLoadingDiv_Office365 dx-ft dxMSTouchDraggable" style="left:0px;top:0px;z-index:29999;display:none;position:absolute;">
+
+</div><script id="dxss_221704907">
+<!--
+ASPx.AddHoverItems('PageContent_PopEditar',[[['dxpc-closeBtnHover'],[''],['HCB-1']]]);
+ASPx.createControl(ASPxClientPopupControl,'PageContent_PopEditar','PopEditar',{'callBack':function(arg) { WebForm_DoCallback('ctl00$PageContent$PopEditar',arg,ASPx.Callback,'PageContent_PopEditar',ASPx.CallbackError,true); },'uniqueID':'ctl00$PageContent$PopEditar','popupAnimationType':'fade','popupHorizontalAlign':'WindowCenter','popupVerticalAlign':'WindowCenter','modal':true,'left':400,'top':200,'width':200,'widthFromServer':true,'height':60,'autoUpdatePosition':true});
+
+//-->
+</script>
+    </div>
+
+
+
+            
+            <script id="dxss_1808908143">
+<!--
+var dxo = ASPx.GetGlobalEvents();
+dxo.SetEvents({'ControlsInitialized':onControlsInitialized,'BrowserWindowResized':onBrowserWindowResized});
+
+//-->
+</script>
+
+        </form>
+    </section>
+
+    <footer>
+        <div class="footer-top-master">
+            <div class="column">
+                <div class="logo-block" id="block-3">
+                    <div style="width: fit-content; text-align: center;">
+                        <img decoding="async" height="113" width="76" src="Content/Images/Menu/logo_pie.png" alt="logo_pie">
+                        <div class="text-block" id="block-4">
+                            <p>
+                                Pza. de España, 13, izq.5º 47001
+                                 <br>
+                                Valladolid – España
+                                 <br>
+                                Tel.: +34 983 217 054
+                                 <br>
+                                cofvalladolid@redfarma.org
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+            <div class="column" style="padding: 1.5% 0 0 0; margin-right: 2%;">
+                <div id="block-12">
+                    <p></p>
+                </div>
+                <div class="link-block" id="block-13">
+                    <p><a href="https://www.farmaceuticosdevalladolid.es/aviso-legal/">AVISO LEGAL</a></p>
+                </div>
+                <div class="link-block" id="block-14">
+                    <p><a href="https://www.farmaceuticosdevalladolid.es/politica-de-privacidad">POLÍTICA DE PRIVACIDAD</a></p>
+                </div>
+                <div class="link-block" id="block-14">
+                    <p><a href="https://www.farmaceuticosdevalladolid.es/politica-de-privacidad-de-la-app/">POLÍTICA DE PRIVACIDAD DE LA APP</a></p>
+                </div>
+                <div class="link-block" id="block-15">
+                    <p><a href="https://www.farmaceuticosdevalladolid.es/politica-de-cookies/">POLÍTICA DE COOKIES</a></p>
+                </div>
+                <div class="link-block" id="block-16">
+                    <p><a href="#" class="pdcc-open-modal">PANEL DE COOKIES</a></p>
+                </div>
+                <div class="link-block" id="block-16">
+                    <p><a href="https://rs.canaldedenuncias.app/Formulario.aspx?Id=13&AspxAutoDetectCookieSupport=1">CANAL DE DENUNCIAS</a></p>
+                </div>
+            </div>
+            <div class="column" style="padding: 1.5% 0 0 0;">
+                <div id="block-12">
+                    <p></p>
+                </div>
+                <div class="link-block" id="block-13">
+                    <p><a href="./TramitesSecretaria.aspx">VENTANILLA ÚNICA</a></p>
+                </div>
+                <div class="link-block" id="block-14">
+                    <p><a href="https://farmaceuticos.farmaceuticosdevalladolid.es/Intranet/Farmaceuticos/FacturacionOnline/FacturacionOnlineView.aspx">FACTURACIÓN ONLINE</a></p>
+                </div>
+                <div class="link-block" id="block-15">
+                    <p><a href="http://aula.farmaceuticosdevalladolid.es/login/index.php">AULA VIRTUAL</a></p>
+                </div>
+                <div class="link-block" id="block-16">
+                    <p><a href="https://www.farmaceuticosdevalladolid.es/recuperar-password">CAMBIAR CONTRASEÑA</a></p>
+                </div>
+                <div class="link-block" id="block-17">
+                    <p><a href="https://www.farmaceuticosdevalladolid.es/sitemap">MAPA WEB</a></p>
+                </div>
+            </div>
+            <div class="column" style="margin-left: 1%; text-align: left">
+                <div id="block-20">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div id="block-21">
+                    <!-- SELLO CUMPLIMIENTO RGPD GARANTIZADO  -->
+                    <a title="RS Servicios Jurídicos" href="https://www.rsprivacidad.es" target="_blank">
+                        <img decoding="async" src="Content/Images/Menu/2024.png" alt="Sello Cumplimiento RGPD garantizado por RS Servicios Jurídicos"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-text">
+                <p><strong>©</strong> Copyright&nbsp; 2024 Colegio de Farmacéuticos de Valladolid | Servicio web&nbsp;<a href="https://www.indosmedia.com/" target="_blank" rel="noreferrer noopener" class="footer-link"><span style="font-family: 'FiraSansRegular'; font-style: normal;">Indosmedia</span></a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
+

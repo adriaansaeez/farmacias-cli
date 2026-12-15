@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<title>Buscador de farmacias - Colegio Oficial de Farmacéuticos de Madrid</title>
+		<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="white">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="black">
+<link rel="icon" type="image/png" sizes="16x16" href="/public/images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/public/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/public/images/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/public/images/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/public/images/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/public/images/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/public/images/apple-icon-180x180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://www.cofm.es/resources/img/portal/2024/11/22/cofm-en-rrss.jpg">
+					<meta name="publisher" content="webControl CMS">
+					<meta property="twitter:image" content="https://www.cofm.es/resources/img/portal/2024/11/22/cofm-en-rrss.jpg">
+					<script type="application/ld+json">
+			{
+  "@context" : "https://schema.org",
+  "@type" : "WebSite",
+  "image" : {
+    "@type" : "ImageObject",
+    "url" : "https://www.cofm.es/public/images/theme/logo.svg"
+  },
+  "inLanguage" : "es",
+  "name" : "Colegio Oficial de Farmacéuticos de Madrid",
+  "potentialAction" : {
+    "@type" : "SearchAction",
+    "query-input" : "required minlength=3 maxlength=250 name=search_term_string",
+    "target" : {
+      "@type" : "EntryPoint",
+      "urlTemplate" : "https://www.cofm.es/es/busqueda/?textoBusqueda={search_term_string}"
+    }
+  },
+  "url" : "https://www.cofm.es"
+}</script>
+		<script type="application/ld+json">
+		{
+  "@context" : "https://schema.org",
+  "@type" : "Organization",
+  "address" : {
+    "@type" : "PostalAddress",
+    "addressCountry" : "ES",
+    "addressLocality" : "Gijón",
+    "addressRegion" : "Asturias",
+    "postalCode" : "33203",
+    "streetAddress" : "Avda. del Jardín Botánico nº 1345. Edificio Grupo Intermark."
+  },
+  "email" : "info@thinkabit.es",
+  "image" : "https://www.cofm.es/public/images/theme/organization/image.png",
+  "logo" : "https://www.cofm.es/public/images/theme/organization/logo.png",
+  "name" : "Colegio Oficial de Farmacéuticos de Madrid",
+  "telephone" : "902195556"
+}</script>
+	<script type="application/ld+json">
+				{
+  "@context" : "https://schema.org",
+  "@type" : "BreadcrumbList",
+  "itemListElement" : [ {
+    "@type" : "ListItem",
+    "item" : {
+      "@id" : "https://www.cofm.es/es/",
+      "@type" : "Thing",
+      "name" : "Inicio"
+    },
+    "position" : 1
+  }, {
+    "@type" : "ListItem",
+    "item" : {
+      "@id" : "https://www.cofm.es/es/buscador-de-farmacias/",
+      "@type" : "Thing",
+      "name" : "Buscador de farmacias"
+    },
+    "position" : 2
+  } ]
+}</script>
+			<link rel="preload" as="style" href="/public/css/base.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="stylesheet" href="/public/css/base.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="preload" as="style" href="/public/css/pharmacywidget.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="stylesheet" href="/public/css/pharmacywidget.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="preload" as="style" href="/public/css/cookie.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="stylesheet" href="/public/css/cookie.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="preload" as="style" href="/public/css/plugin.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="stylesheet" href="/public/css/plugin.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="stylesheet" href="/public/css/pharmacy.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen"><link rel="preload" as="style" href="/public/css/lang/es.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="stylesheet" href="/public/css/lang/es.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="screen">
+<link rel="preload" as="style" href="/public/css/print.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="print">
+<link rel="stylesheet" href="/public/css/print.css?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA=" media="print">
+<!-- Google Analytics -->
+	<script async type="text/plain" data-type="application/javascript" data-src="https://www.googletagmanager.com/gtag/js?id=UA-26227921-1" data-name="google-analytics"></script>
+	<script type="text/plain" data-type="application/javascript" data-name="google-analytics" nonce="NONCE_OMITIDO">
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments)};
+		gtag('js', new Date());
+		gtag('config', 'UA-26227921-1');
+	</script>
+	<!-- End Google Analytics -->
+	<!-- Hotjar Tracking Code for COFM --> 
+	<script type="text/plain" data-type="application/javascript" data-name="hotjar" nonce="NONCE_OMITIDO"> 
+		(function(h,o,t,j,a,r){ h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)}; h._hjSettings={hjid:5028078,hjsv:6}; a=o.getElementsByTagName('head')[0]; r=o.createElement('script');r.async=1; r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv; a.appendChild(r); })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv='); 
+	</script>
+</head>
+	<body>
+		<p class="screen-reader-only"><a href="#section" accesskey="2">Saltar navegación. Ir directamente al contenido principal</a></p>
+		
+		<div class="headband"><div class="container">
+		<button class="headband_close bi bi-x" type="button">	 
+			Cerrar</button>
+		<div class="swiper swiper_headband">
+			<div class="swiper-wrapper">
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/error-en-el-cupon-precinto-del-medicamento-melatonina-cinfa-2-mg-comprimidos-de-liberacion-prolongada-efg/">Error en el cupón precinto del medicamento MELATONINA CINFA 2 MG COMPRIMIDOS DE LIBERACIÓN PROLONGADA EFG</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-retira-todas-las-formulas-magistrales-esteriles-elaboradas-por-una-oficina-de-farmacia-en-valencia/">La AEMPS retira todas las fórmulas magistrales estériles elaboradas por una oficina de farmacia en Valencia</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-sobre-un-posible-riesgo-de-complicaciones-neurologicas-graves-con-sevoflurano-en-pacientes-con-ascendencia-venezolana-por-linea-materna-ref-muhfv-052026/">La AEMPS informa sobre un posible riesgo de complicaciones neurológicas graves con sevoflurano en pacientes con ascendencia venezolana por línea materna Ref: MUH(FV), 05/2026</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-la-retirada-de-un-lote-del-medicamento-veterinario-camdolor-20mgml-solucion-inyectable-ref-alerta-vdc-052026/">La AEMPS informa de la retirada de un lote del medicamento veterinario Camdolor 20mg/ml solución inyectable Ref: Alerta VDC, 05/2026</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-retira-varios-lotes-de-formula-magistral-de-betametasona-114-mg-2ml-suspension-inyectable-elaborado-por-una-oficina-de-farmacia/">La AEMPS retira varios lotes de fórmula magistral de betametasona 11,4 mg / 2ml suspensión inyectable elaborado por una oficina de farmacia</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-una-incidencia-en-un-lote-de-medicamento-alopurinol-cinfamed-efg-300mg-30-comprimidos/">La AEMPS informa de una incidencia en un lote de medicamento ALOPURINOL CINFAMED EFG 300MG 30 COMPRIMIDOS </a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-posible-presencia-de-fragmentos-de-vidrio-en-frutos-secos/">Alerta por posible presencia de fragmentos de vidrio en frutos secos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-un-problema-en-la-aplicacion-para-la-diabetes-minimed-go-en-dispositivos-android-15-que-afecta-a-las-alertas-sonoras/">La AEMPS informa de un problema en la aplicación para la diabetes MiniMed Go en dispositivos Android 15 que afecta a las alertas sonoras</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-sobre-la-deteccion-de-un-certificado-de-marcado-ce-falsificado-de-la-empresa-nanjing-bestview-laser-st-co-ltd-ps-472026/">La AEMPS informa sobre la detección de un certificado de marcado CE falsificado de la empresa Nanjing Bestview Laser S&amp;T Co., Ltd (PS, 47/2026)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-determinadas-pastas-esenta-stomahesive-debido-a-la-posibilidad-de-contaminacion-con-material-extrano/">Retirada de determinadas pastas Esenta Stomahesive debido a la posibilidad de contaminación con material extraño</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-posible-presencia-de-salmonella-enteritidis-en-huevos-ref-es2026711/">Alerta por posible presencia de Salmonella Enteritidis en huevos. (Ref. ES2026/711)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-retira-un-lote-de-formula-magistral-de-betametasona-114mg2ml-suspension-inyectable-por-una-oficina-de-farmacia/">La AEMPS retira un lote de fórmula magistral de betametasona 11,4mg/2ml suspensión inyectable elaborada por una oficina de farmacia</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/error-en-el-cupon-precinto-del-medicamento-obodence-60-mg-1-jeringa-precargada-solucion-inyectable-1-ml/">Error en el cupón precinto del medicamento OBODENCE 60 MG 1 JERINGA PRECARGADA solución inyectable 1 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-listeria-monocytogenes-en-productos-lacteos-procedentes-de-espana-refes2026678/">Alerta por presencia de Listeria monocytogenes en productos lácteos procedentes de España. (Ref.ES2026/678)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/error-en-el-cupon-precinto-del-medicamento-tentin-5-mg-30-comprimidos/">Error en el cupón precinto del medicamento TENTIN 5 mg 30 COMPRIMIDOS</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-un-riesgo-en-ciertos-sistemas-de-elevacion-de-pacientes-de-techo-likorall/">La AEMPS informa de un riesgo en ciertos sistemas de elevación de pacientes de techo Likorall</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-listeria-monocytogenes-en-jamon-cocido-ref-es2026665/">Alerta por presencia de Listeria monocytogenes en jamón cocido (Ref. ES2026/665)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-un-posible-riesgo-de-atrapamiento-relacionado-con-el-uso-de-los-asideros-para-cama-lets-get-up-y-lets-get-up-l/">La AEMPS informa de un posible riesgo de atrapamiento relacionado con el uso de los asideros para cama Let’s Get Up y Let’s Get Up L</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-del-lote-20250620-del-cosmetico-smilekit-teeth-whitening-pen-referencia-cos-222026/">Retirada del lote 20250620 del cosmético Smilekit Teeth Whitening pen. Referencia: COS, 22/2026</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-retira-el-producto-enerup-premium-por-contener-sildenafilo-y-no-declararlo/">La AEMPS retira el producto Enerup Premium por contener sildenafilo y no declararlo</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/cese-de-comercializacion-y-retirada-del-mercado-de-parley-advanced-beauty-cream-parley-goldie-pearl-shine/">Cese de comercialización y retirada del mercado de Parley Advanced beauty cream - Parley Goldie Pearl Shine</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/error-en-el-cupon-precinto-del-medicamento-mirtazapina-sandoz-efg-15-mg-30-comprimidos-recubiertos/">Error en el cupón precinto del medicamento MIRTAZAPINA SANDOZ EFG 15 mg 30 COMPRIMIDOS RECUBIERTOS</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-salmonella-en-tahini-de-sesamo-ref-es2026648/">Alerta por presencia de Salmonella en tahini de sésamo. (Ref. ES2026/648)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-del-medicamento-mynzepli-40-mgml-solucion-inyectable-en-jeringa-precargada/">Retirada de lote del medicamento MYNZEPLI 40 MG/ML SOLUCION INYECTABLE EN JERINGA PRECARGADA</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-alerta-del-riesgo-de-que-los-animales-de-compania-entren-en-contacto-con-medicamentos-topicos-de-uso-humano-que-contengan-minoxidil/">La AEMPS alerta del riesgo de que los animales de compañía entren en contacto con medicamentos tópicos de uso humano que contengan minoxidil</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/comunicado-informativo-sobre-melagyn-hidratante-vaginal-1-aplicador-cn-175871/">Comunicado informativo sobre MELAGYN HIDRATANTE VAGINAL 1 APLICADOR (CN 175871)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-cuerpos-extranos-fragmentos-de-vidrio-en-salsa-ricotta-ref-es2026621/">Alerta por presencia de cuerpos extraños (fragmentos de vidrio) en Salsa Ricotta. (Ref. ES2026/621)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-la-presencia-de-listeria-monocytogenes-en-mejillones-cocidos-procedentes-de-espana-ref-es2026637/">Alerta por la presencia de Listeria monocytogenes en mejillones cocidos procedentes de España (Ref. ES2026/637)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-del-medicamento-campral-333-mg-84-comprimidos-recubiertos/">Retirada de un lote del medicamento CAMPRAL 333  mg 84 COMPRIMIDOS RECUBIERTOS</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-varios-lotes-del-medicamento-pedmarqsi-80-mgml-1-vial-solucion-para-perfusion-100ml/">Retirada de varios lotes del medicamento PEDMARQSI 80 mg/ml 1 VIAL SOLUCIÓN PARA PERFUSIÓN 100ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-retira-un-lote-de-formula-magistral-de-betametasona-114mg2ml-suspension-inyectable-elaborada-por-una-oficina-de-farmacia/">La AEMPS retira un lote de fórmula magistral de betametasona 11,4 mg/2 ml suspensión inyectable elaborada por una oficina de farmacia</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/problemas-en-el-funcionamiento-en-el-funcionamiento-de-determinadas-alertas-de-la-aplicacion-dexcom-g7/">Problemas en el funcionamiento en el funcionamiento de determinadas alertas de la aplicación Dexcom G7</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-retira-el-producto-el-toro/">La AEMPS retira el producto El Toro</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/advertencia-por-presencia-de-gluten-presencia-de-gluten-en-tostadas-de-trigo-sarraceno-procedentes-de-espana-ref-es2026597/">Advertencia por presencia de gluten en tostadas de trigo sarraceno procedentes de España (Ref ES2026/597)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/cese-de-comercializacion-retirada-del-mercado-y-recuperacion-de-varios-lotes-de-determinados-blanqueadores-dentales-7d-whiteteeth-whitening-strips-y-teeth-whitening-pen/">Cese de comercialización, retirada del mercado y recuperación de varios lotes de determinados blanqueadores dentales 7D WhiteTeeth Whitening Strips y Teeth Whitening Pen</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-los-productos-etumax-royal-honey-miel-soudan-vip-epimedyumlu-macum-y-organic-honey/">Retirada de los productos Etumax Royal Honey, Miel Soudan VIP, Epimedyumlu Macum y Organic Honey</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/cese-de-utilizacion-de-un-lote-del-aposito-aquacel-foam-pro-por-error-en-el-embalaje-ps-412026/">Cese de utilización de un lote del apósito Aquacel Foam Pro por error en el embalaje (PS, 41/2026)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-del-medicamento-duloxetina-pensa-pharma-efg-60-mg-capsulas-duras-gastrorresistentes/">Retirada de lotes del medicamento DULOXETINA PENSA PHARMA EFG 60 mg CAPSULAS DURAS GASTRORRESISTENTES</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/error-en-el-etiquetado-de-las-protesis-vasculares-silver-graft-y-silver-graft-helix/">Error en el etiquetado de las prótesis vasculares Silver Graft y Silver Graft Helix</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/posible-fallo-en-determinados-respiradores-newport-nt70-plus-y-piezas-de-recambio-pcba/">Posible fallo en determinados respiradores Newport NT70 plus y piezas de recambio PCBA</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-todas-las-unidades-distribuidas-del-lote-rd8232-de-tyverb-250-mg-comprimidos-recubiertos-con-pelicula-140-comprimidos-cn-665955/">Retirada de todas las unidades distribuidas del lote RD8232 de TYVERB 250 mg comprimidos recubiertos con pelicula, 140 comprimidos cn: 665955</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-afectados-de-flebogamma-dif-50-mgml-solucion-para-perfusion-1-vial-de-200-ml-cn-665770/">Retirada de lotes afectados de FLEBOGAMMA DIF 50 mg/ml SOLUCION PARA PERFUSION, 1 vial de 200 ml (CN: 665770)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/riesgo-de-acceso-no-autorizado-en-el-sistema-albert-e-motion-m25-de-accionamiento-adicional-para-sillas-de-ruedas/">Riesgo de acceso no autorizado en el sistema Albert e-motion M25 de accionamiento adicional para sillas de ruedas</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/cese-de-comercializacion-retirada-del-mercado-y-recuperacion-de-varios-lotes-de-fluorkin-infantil-fresa-enjuague-bucal/">Cese de comercialización, retirada del mercado y recuperación de varios lotes de FluorKin infantil fresa enjuague bucal</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-varios-productos-adelgazantes-por-contener-sibutramina-un-principio-activo-no-autorizado-en-la-ue-por-sus-efectos-adversos-graves/">Retirada de varios productos adelgazantes por contener sibutramina, un principio activo no autorizado en la UE por sus efectos adversos graves</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/posible-defecto-de-fabricacion-en-la-sonda-intermitente-uretral-hidrofilica-onli-referencia-ps-362026/">Posible defecto de fabricación en la sonda intermitente uretral hidrofílica Onli (Referencia: PS, 36/2026)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/actualizacion-informacion-sobre-alertas-relativas-a-gafas-para-la-observacion-de-eclipses-solares/">¡Actualización! Información sobre alertas relativas a gafas para la observación de eclipses solares</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/nuevo-informacion-sobre-alertas-relativas-a-gafas-para-la-observacion-de-eclipses-solares/">¡Nuevo! Información sobre alertas relativas a gafas para la observación de eclipses solares</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-movicol-138-g-20-sobres-polvo-para-solucion-oral/">Retirada de un lote de MOVICOL 13,8 g 20 SOBRES POLVO PARA SOLUCION ORAL</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/informacion-sobre-alertas-relativas-a-gafas-para-la-observacion-de-eclipses-solares/">Información sobre alertas relativas a gafas para la observación de eclipses solares</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/posible-fallo-en-un-componente-electrico-interno-de-determinados-ventiladores-astral-100-y-astral-150-referencia-ps-352026/">Posible fallo en un componente eléctrico interno de determinados ventiladores Astral 100 y Astral 150 (Referencia: PS, 35/2026)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-la-presencia-de-salmonella-spp-en-chips-de-fruta-ref-es2026473/">Alerta por la presencia de Salmonella spp. En chips de fruta (Ref. ES2026/473).</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-dos-lotes-de-movicol-138-g-30-sobres-polvo-para-solucion-oral/">Retirada de dos lotes de MOVICOL 13,8 g 30 SOBRES POLVO PARA SOLUCION ORAL</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-soluciones-para-perfusion-del-laboratorio-b-braun/">Retirada de lotes de varias soluciones para perfusión del laboratorio B. BRAUN</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/deteccion-de-unidades-falsificadas-del-producto-cosmetico-xhekpon-crema/">Detección de unidades falsificadas del producto cosmético Xhekpon crema</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-equipos-para-cicladora-personal-homechoice-con-cassette-y-4-lineas/">Retirada de equipos para Cicladora Personal HomeChoice con cassette y 4 líneas</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-del-medicamento-veterinario-tessie-03-mgml-solucion-oral-para-perros/">Retirada de un lote del medicamento veterinario Tessie 0,3 mg/ml solución oral para perros</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-del-riesgo-de-caidas-en-determinadas-gruas-winnmotion/">La AEMPS informa del riesgo de caídas en determinadas grúas Winn’Motion</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-del-robo-y-distribucion-ilegal-de-dos-lotes-de-sensores-dexcom-g7/">La AEMPS informa del robo y distribución ilegal de dos lotes de sensores Dexcom G7</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-un-posible-fallo-en-la-aplicacion-minimed-go-para-la-diabetes-que-afecta-al-funcionamiento-de-las-alertas-nocturnas/">La AEMPS informa de un posible fallo en la aplicación MiniMed Go para la diabetes que afecta al funcionamiento de las alertas nocturnas</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-la-retirada-del-mercado-de-determinadas-canulas-guedel-de-una-sola-pieza/">La AEMPS informa de la retirada del mercado de determinadas cánulas Guedel de una sola pieza</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-la-presencia-de-leche-en-crema-de-cacao-con-avellana-ecologica-ampliacion/">Alerta por la presencia de leche en crema de cacao con avellana ecológica. Ampliación</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-modulis-100mgml-solucion-oral-para-perros-mto-veterinario/">Retirada de lotes de Modulis 100mg/ml solución oral para perros (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/defecto-de-calidad-del-medicamento-xeplion-100mg-1-jeringa-precargada-suspension-inyectable-liberacion-prolongada-1ml-cn-700661/">Defecto de calidad del medicamento XEPLION 100mg 1 jeringa precargada suspensión inyectable liberación prolongada 1ml (CN: 700661)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-chloraprep-incoloro-20-mgml-070-mlml-solucion-cutanea-60-aplicadores-1-ml/">Retirada de lotes de CHLORAPREP INCOLORO 20 mg/ml + 0,70 ml/ml SOLUCION CUTANEA 60 APLICADORES 1 ml (CN: 727708)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-modulis-100mgml-solucion-oral-para-perrosmto-veterinario/">Retirada de lotes de MODULIS 100MG/ML SOLUCIÓN ORAL PARA PERROS (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-alerlisin-10mg-20-comprimidos-recubiertos-cn-991885/">Retirada de lotes de Alerlisin 10mg 20 comprimidos recubiertos (CN: 991885)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-salmonella-en-fuet-procedente-de-espana-ref-es2026369/">Alerta por presencia de Salmonella en fuet procedente de España (Ref. ES2026/369)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-y-prohibicion-de-comercializacion-de-erkexin/">Retirada y prohibición de comercialización de ERKEXIN</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/ampliacion-retirada-lotes-de-varias-presentaciones-de-emuliquen-laxante/">Ampliación. Retirada de lotes de varias presentaciones de EMULIQUEN LAXANTE</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-del-medicamento-clopidogrel-pharma-combix-efg-75-mg-28-comprimidos-recubiertos/">Retirada de lotes del medicamento CLOPIDOGREL PHARMA COMBIX EFG 75 mg 28 COMPRIMIDOS RECUBIERTOS</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-del-medicamento-citorsal-polvo-para-solucion-oral-5-bolsas-28g/">Retirada de un lote del medicamento CITORSAL POLVO PARA SOLUCIÓN ORAL 5 BOLSAS 28G.</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-un-riesgo-de-suspension-de-la-administracion-de-insulina-en-determinadas-bombas-minimed-780g/">La AEMPS informa de un riesgo de suspensión de la administración de insulina en determinadas bombas Minimed 780G</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-del-medicamento-imuldosa-130-mg-concentrado-para-solucion-para-perfusion-1-vial-de-26-ml/">Retirada de un lote del medicamento IMULDOSA 130 MG CONCENTRADO PARA SOLUCION PARA PERFUSION 1 vial de 26 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-listeria-monocytogenes-en-queso-fresco-refes2026300-ampliacion/">Alerta por presencia de Listeria monocytogenes en queso fresco (Ref.ES2026/300). Ampliación</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/cese-de-comercializacion-y-retirada-del-mercado-del-dispositivo-antiatragantamientos-daem/">Cese de comercialización y retirada del mercado del dispositivo antiatragantamientos DAEM</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-solucion-cardioplejica/">Retirada de lotes de varias presentaciones de SOLUCIÓN CARDIOPLÉJICA</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-oramorph-2-mgml-solucion-oral-1-frasco-100-ml/">Retirada de lotes de ORAMORPH 2 mg/ml SOLUCION ORAL 1 FRASCO 100 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-listeria-monocytogenes-en-queso-fresco-refes2026271-ampliacion/">Alerta por presencia de Listeria monocytogenes en queso fresco (Ref.ES2026/271). Ampliación</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-por-presencia-de-sildenafilo-en-complemento-alimenticio-procedente-de-china/">Alerta por presencia de sildenafilo en complemento alimenticio procedente de China</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-nicilan-40mg10mg-comprimidos-para-perros-y-gatos-mto-veterinario/">Retirada de lotes de Nicilan 40mg/10mg comprimidos para perros y gatos (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-lotes-de-febrinol-sp-650-mgg-polvo-oral-1-bolsa-1-kg-mto-veterinario/">Retirada lotes de FEBRINOL S.P. 650 mg/g POLVO ORAL 1 BOLSA 1 kg (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-lotes-de-varias-presentaciones-de-emuliquen-laxante/">Retirada lotes de varias presentaciones de EMULIQUEN LAXANTE</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-del-producto-cosmetico-suavinex-baby-cologne-memories/">Retirada de un lote del producto cosmético Suavinex Baby Cologne Memories</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-lote-allergovit-123-parietaria-100-susp-inyectable-mantenimiento-2-viales-conc-b/">Retirada lote Allergovit 123 Parietaria 100% susp. inyectable, mantenimiento 2 viales, conc. B</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-producto-bichota-medicamento-ilegal/">Retirada de producto BICHOTA (medicamento ilegal)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-lotes-varias-presentaciones-omnipaque-y-visipaque-sol-inyect-mto-hospitalario/">Retirada lotes varias presentaciones OMNIPAQUE y VISIPAQUE sol. inyect. (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-productos-la-pepa-negra-comp-y-royal-honey-sobres-medicamento-ilegal/">Retirada de productos LA PEPA NEGRA comp. y ROYAL HONEY sobres (medicamento ilegal)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-lotes-varias-presentaciones-urografin-370-mg-iodoml-sol-inyect-mto-hospitalario/">Retirada lotes varias presentaciones UROGRAFIN 370 mg iodo/ml sol. inyect. (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-gastrografin-370-mg-iodoml-sol-oral-y-rectal-100-ml-mto-hospitalario/">Retirada de lotes de GASTROGRAFIN 370 mg iodo/ml sol. oral y rectal, 100 ml (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-curosurf-240-1-vial-de-3-ml-mto-hospitalario/">Retirada de lote de CUROSURF 240, 1 vial de 3 ml (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-ikervis-1-mgml-colirio-en-emulsion-30-monodosis-03-ml/">Retirada de lote de IKERVIS 1 mg/ml colirio en emulsión 30 monodosis 0,3 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-presentaciones-de-duloxetina-pensa-pharma-capsulas/">Retirada de lotes de presentaciones de DULOXETINA PENSA PHARMA cápsulas</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-ibis-6mgml-colirio-1-frasco-de-5-ml/">Retirada de lotes de IBIS 6mg/ml colirio, 1 frasco de 5 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-bilaxten-6mgml-colirio-1-frasco-de-5-ml/">Retirada de lotes de BILAXTEN 6mg/ml colirio, 1 frasco de 5 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-alimentaria-posible-presencia-de-cereulida-en-formulas-infantiles-ampliacion/">Alerta alimentaria: Posible presencia de cereulida en fórmulas infantiles (ampliación)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/rybelsus-semaglutida-cambio-de-dosificacion-y-los-posibles-errores-de-medicacion/">Rybelsus (semaglutida): cambio de dosificación y los posibles errores de medicación</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/alerta-alimentaria-posible-presencia-de-cereulida-en-formulas-infantiles/">Alerta alimentaria: Posible presencia de cereulida en fórmulas infantiles</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/arixtra-fondaparinux-defecto-de-calidad-y-precauciones-a-adoptar/">Arixtra (fondaparinux): defecto de calidad y precauciones a adoptar</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-tirodril-5-mg-40-comprimidos/">Retirada de lote de TIRODRIL 5 mg, 40 comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-duloxetina-pensa-pharma-30-mg-y-60-mg-caps-duras/">Retirada de lotes de DULOXETINA PENSA PHARMA 30 mg y 60 mg cáps. duras</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-palmeux-susp-iny-en-jga-precargada-efg/">Retirada de lotes de varias presentaciones de PALMEUX susp. iny. en jga. precargada EFG</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-fingolimod-glenmark-05-mg-28-caps-mto-hospitalario/">Retirada de lotes de FINGOLIMOD GLENMARK 0,5 mg 28 cáps. (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-flebogamma-dif-50mgml-sol-perfusion-200-ml-mto-hospitalario/">Retirada de lote de FLEBOGAMMA DIF 50mg/ml sol. perfusión, 200 ml (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-carmustina-accord-100-mg-solucion-perfusion-efg-1-vial-mto-hospitalario/">Retirada de lote de Carmustina ACCORD 100 mg solución perfusión EFG, 1 vial (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-lamzede-10-mg-polvo-solucion-perfusion-efg-5-viales-mto-hospitalario/">Retirada de lote de LAMZEDE 10 mg polvo solución perfusión EFG, 5 viales (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-varias-presentaciones-de-blokium-diu-100-mg25-mg-comprimidos/">Retirada de lote de varias presentaciones de BLOKIUM-DIU 100 mg/25 mg comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-metojet-30-mg060-ml-sol-jeringa-precargada/">Retirada de lotes de varias presentaciones de Metojet 30 mg/0,60 ml sol. jeringa precargada</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-duloxetina-pensa-pharma-60-mg-caps-duras-efg/">Retirada de lotes de Duloxetina Pensa Pharma 60 mg, cáps. duras EFG</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-flebogamma-dif-50-mgml-sol-perfusion-vial-200ml-mto-hospitalario/">Retirada de lote de Flebogamma Dif 50 mg/ml sol. perfusión, vial 200ml (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/">Retirada de lote de Candesartan Sun 32 mg EFG, 28 comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-sitagliptinametformina-normon-501000-mg-efg-56-comprimidos/">Retirada de lotes de Sitagliptina/metformina Normon 50/1000 mg EFG, 56 comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-gamunex-100-mgml-sol-perfusion-vial-100-ml-mto-hospitalario/">Retirada de lote de Gamunex 100 mg/ml sol. perfusión, vial 100 ml (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-vey-tosal-sol-iny-para-caballos-bovino-y-perros-mto-veterinario/">Retirada de lotes de Vey Tosal  sol. iny. para caballos, bovino y perros (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-ciertos-antisepticos-de-laboratorios-montplet-slu/">Retirada de ciertos antisépticos de Laboratorios Montplet S.L.U</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-lenalidomida-mylan-caps-duras-mto-hospitalario/">Retirada de lotes de Lenalidomida Mylan cáps. duras (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-duloxetina-pensa-pharma-60-mg-caps-duras/">Retirada de lotes de Duloxetina Pensa Pharma 60 mg cáps. duras</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-apovomin-3-mgml-sol-iny-para-perros-mto-veterinario/">Retirada de un lote de Apovomin 3 mg/ml sol. iny. para perros (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-revozyn-400-mgml-susp-inyectable-para-bovino-mto-veterinario/">Retirada de lotes de Revozyn 400 mg/ml susp. inyectable para bovino (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-las-cremas-lemon-proaegis-y-dermasa-medicamento-ilegal/">Retirada de las cremas Lemon, Proaegis y Dermasa (medicamento ilegal)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-flebogamma-dif-100-mg-ml-1-vial-sol-perfusion-mto-hospitalario/">Retirada de un lote de Flebogamma DIF 100 mg/ ml 1 vial  sol. perfusión (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-rifen-100-mgml-sol-iny-para-caballos-bovino-y-porcino-mto-veterinario/">Retirada de lotes de Rifen 100 mg/ml sol. iny. para caballos, bovino y porcino (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-bentifen-025mgml-colirio/">Retirada de un lote de Bentifen 0,25mg/ml colirio</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-veo-peroxido-usp-36036-comp-para-lentes-de-contacto/">Retirada de lotes de Veo Peróxido USP 360+36 comp. para lentes de contacto</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-sistemas-de-peroxido-para-lentes-de-contacto-distribuidos-por-disop/">Retirada de lotes de sistemas de peróxido para lentes de contacto distribuidos por Disop</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-varios-lotes-de-varias-presentaciones-de-ludiomil-comprimidos/">Retirada de varios lotes de varias presentaciones de Ludiomil comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-kimmtrak-100-mcg05-ml-1-vial-conc-sol-perfusion-mto-hospitalario/">Retirada de un lote de Kimmtrak 100 mcg/0,5 ml 1 vial  conc. sol. perfusión (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-del-producto-nectar-del-amor-medicamento-ilegal/">Retirada del producto Nectar del Amor (medicamento ilegal)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-una-reaccion-adversa-ocular-muy-infrecuente-en-pacientes-tratados-con-semaglutida/">La AEMPS informa de una reacción adversa ocular muy infrecuente en pacientes tratados con semaglutida</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-varios-lotes-de-bilaxten-6mgml-colirio/">Retirada de varios lotes de Bilaxten 6mg/ml colirio</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-los-productos-scudo-collar-antiparasitario/">Retirada de los productos SCUDO COLLAR ANTIPARASITARIO</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/bisoprolol-pensa-25-mg-comprimidos-efg-28-comprimidos/">Retirada de BISOPROLOL PENSA 2,5 MG COMPRIMIDOS EFG, 28 comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-duloxetina-pensa-pharma-30-mg-efg-28-capsulas-gastrorresistentes/">Retirada de un lote de Duloxetina PENSA PHARMA 30 mg EFG, 28 cápsulas gastrorresistentes</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-tur-3-emulsion-inyectable-mto-veterinario/">Retirada de un lote de TUR-3 emulsión inyectable (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-del-test-sars-cov-2-influenza-ab-antigen-combo-rapid-test-kit-lfia-rapidfor/">Retirada del test SARS-CoV-2 &amp; Influenza A/B Antigen Combo Rapid Test Kit (LFIA) RapidFor</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/risperidona-solucion-oral-riesgo-de-sobredosificacion-accidental-en-poblacion-pediatrica/">Risperidona solución oral: riesgo de sobredosificación accidental en población pediátrica</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-diclofenaco-abamed-1mgml-colirio-unidosis-30-envases/">Retirada de un lote de Diclofenaco ABAMED 1mg/ml colirio unidosis, 30 envases</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-topiramato-teva-200-mg-efg-60-comprimidos/">Retirada de un lote de Topiramato TEVA 200 mg EFG, 60 comprimidos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-celsior-solucion-para-la-conservacion-de-organos-mto-hospitalario/">Retirada de lotes de Celsior solución para la conservación de órganos (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-cefixima-mabo-efg-comprimidos-recubiertos/">Retirada de lotes de varias presentaciones de Cefixima Mabo EFG comprimidos recubiertos</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-tacrolimus-stadafarma-capsulas/">Retirada de lotes de varias presentaciones de Tacrolimus Stadafarma cápsulas</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-un-lote-de-venlafaxina-retard-teva-75-mg-efg-30-capsulas/">Retirada de un lote de Venlafaxina Retard Teva 75 mg EFG, 30 cápsulas</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-pellets-de-testosterona-y-estradiol-fm-elaborados-por-otra-farmacia-de-valencia/">Retirada de pellets de testosterona y estradiol (FM) elaborados por otra farmacia de Valencia</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-del-producto-bikini-forte-capsulas-medicamento-ilegal/">Retirada del producto Bikini Forte cápsulas (medicamento ilegal).</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/posible-administracion-erronea-de-insulina-en-determinadas-bombas-minimed-pardigm/">Posible administración errónea de insulina en determinadas bombas Minimed Pardigm</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-genta-equine-100-mgml-sol-iny-caballos-mto-veterinario/">Retirada de lotes de Genta-Equine 100 mg/ml sol. iny. caballos (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-revozyn-400-mgml-susp-iny-para-bovino-mto-veterinario/">Retirada de lotes de Revozyn 400 mg/ml susp. iny. para bovino (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/ampliacion-de-la-retirada-de-formulas-magistrales-elaboradas-por-una-farmacia-de-granada/">Ampliación de la retirada de fórmulas magistrales elaboradas por una farmacia de Granada</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-neupogen-30-mu-sol-iny-5-viales-1-ml-mto-hospitalario/">Retirada de lotes de Neupogen 30 MU sol. iny, 5 viales 1 ml. (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/deteccion-de-unidades-falsificadas-de-preservativos-durex/">Detección de unidades falsificadas de preservativos Durex</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-pellets-de-testosterona-y-estradiol-fm-elaborados-por-una-farmacia-de-valencia/">Retirada de pellets de testosterona y estradiol (FM) elaborados por una farmacia de Valencia</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-triamcinolona-intravitrea-formula-magistral-elaborada-por-una-farmacia-de-granada/">Retirada de triamcinolona intravítrea (fórmula magistral) elaborada por una farmacia de Granada</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-everolimus-avalon-5-mg-comp-efg-mto-hospitalario/">Retirada de lote de Everolimus AVALON 5 mg comp. EFG (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-del-producto-vitafer-l-medicamento-ilegal/">Retirada del producto VITAFER-L (medicamento ilegal)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-borgal-solucion-inyectable-mto-veterinario/">Retirada de lote de Borgal solución inyectable (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-pomalidomida-viatris-caps-duras-efg-mto-hospitalario/">Retirada de lotes de varias presentaciones de Pomalidomida VIATRIS cáps. duras EFG (mto. hospitalario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lotes-de-varias-presentaciones-de-duloxetina-pensa-pharma-capsulas-duras-efg/">Retirada de lotes de varias presentaciones de Duloxetina Pensa Pharma cápsulas duras, EFG</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/cese-de-utilizacion-de-varios-lotes-de-cartuchos-accu-chek-spirit-de-315-ml/">Cese de utilización de varios lotes de cartuchos Accu-Chek Spirit de 3,15 ml</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/retirada-de-lote-de-novamune-concentrado-y-disolvente-susp-inyectable-pollos-mto-veterinario/">Retirada de lote de Novamune concentrado y disolvente susp. inyectable pollos (mto. veterinario)</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/la-aemps-informa-de-la-retirada-del-mercado-de-varios-lotes-del-medicamento-veterinario-apivar/">La AEMPS informa de la retirada del mercado de varios lotes del medicamento veterinario Apivar</a></p>
+					</div>
+				<div class="swiper-slide">
+						<p class="bi bi-bell-fill"><a href="https://www.cofm.es/es/alertas/fezolinetant-veoza-nuevas-recomendaciones-para-prevenir-el-dano-hepatico/">Fezolinetant (VEOZA): nuevas recomendaciones para prevenir el daño hepático</a></p>
+					</div>
+				</div>
+			<div class="swiper-button-next"></div>
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-pagination"></div>
+		</div>
+	</div></div>
+<header id="header" class="header">
+			<div class="container">
+				<p class="header_logo">
+					<a href="https://www.cofm.es/es/" accesskey="1">
+						<img src="/public/images/theme/logo.svg" height="77" width="197" alt="Colegio Oficial de Farmacéuticos de Madrid"><span class="screen-reader-only">Tecla de acceso 1</span>
+						</a>
+				</p>
+			<div>
+					<span class="open-searchcab bi bi-search bi--lg" tabindex="0" role="button" aria-controls="searchcab" title="Abrir buscador"></span>
+		<div class="searchcab" id="searchcab" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+			<span class="close-searchcab button-close bi bi-x" tabindex="0" role="button" title="Cerrar buscador"></span>
+			<form name="buscadorGeneralForm" method="get" action="/es/busqueda/" role="search" aria-label="En el sitio web"><h2 id="searchTitle">Buscador</h2>
+				<div class="searchcab_box">
+					<label class="searchcab_label" for="textoBusqueda">
+						<input type="search" name="textoBusqueda" maxlength="250" tabindex="0" value="" id="textoBusqueda" class="searchcab_control" autocorrect="off" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+					<span class="searchcab_boxbutton bi bi-search">
+						<input type="submit" value="Buscar" id="botonbuscador" class="searchcab_button" title="Buscar según estos parámetros"></span>
+				</div>
+			</form><p>
+				<strong>¿Estás buscando una farmacia?</strong>
+				<a href="/es/buscador-de-farmacias" class="button2">Buscador farmacias</a>
+			</p>
+		</div>
+	<p class="link-aux"><a class="color3 bi bi-person" href="https://www.cofm.es/canalcolegiados/" target="_blank">CANAL COLEGIADOS</a><a href="https://www.cofm.es/es/colegiate/">Colégiate</a> <a href="https://www.cofm.es/es/ventanilla-unica/" class="color2">Ventanilla única</a></p>
+					<button class="header_navbutton" type="button" id="menubutton" aria-haspopup="true" aria-controls="menu" aria-label="Mostrar Menu">
+						<svg width="21" height="16" viewBox="0 0 21 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path fill-rule="evenodd" clip-rule="evenodd" d="M3 1.45C3 1.06543 3.15277 0.696624 3.42469 0.424691C3.69662 0.152772 4.06543 0 4.45 0H18.85C19.2345 0 19.6034 0.152772 19.8753 0.424691C20.1472 0.696624 20.3 1.06543 20.3 1.45C20.3 1.83457 20.1472 2.20338 19.8753 2.47531C19.6034 2.74723 19.2345 2.9 18.85 2.9H4.45C4.06543 2.9 3.69662 2.74723 3.42469 2.47531C3.15277 2.20338 3 1.83457 3 1.45ZM0 7.7C0 7.31543 0.152772 6.94662 0.424691 6.67469C0.696624 6.40277 1.06543 6.25 1.45 6.25H18.85C19.2345 6.25 19.6034 6.40277 19.8753 6.67469C20.1472 6.94662 20.3 7.31543 20.3 7.7C20.3 8.08454 20.1472 8.45342 19.8753 8.7253C19.6034 8.99717 19.2345 9.15 18.85 9.15H1.45C1.06543 9.15 0.696624 8.99717 0.424691 8.7253C0.152772 8.45342 0 8.08454 0 7.7ZM8.7 13.95C8.7 13.5655 8.85277 13.1966 9.12469 12.9247C9.39662 12.6528 9.76543 12.5 10.15 12.5H18.85C19.2345 12.5 19.6034 12.6528 19.8753 12.9247C20.1472 13.1966 20.3 13.5655 20.3 13.95C20.3 14.3345 20.1472 14.7034 19.8753 14.9753C19.6034 15.2472 19.2345 15.4 18.85 15.4H10.15C9.76543 15.4 9.39662 15.2472 9.12469 14.9753C8.85277 14.7034 8.7 14.3345 8.7 13.95Z" fill="black"/>
+						</svg>						
+					</button>
+					<div class="boxnav">
+						<button class="header_navbutton-close button-close bi bi-x" type="button" id="navbutton-close" aria-haspopup="true" aria-controls="menu">	 
+							Cerrar menú</button>
+						<nav class="nav">
+							<span class="screen-reader-only">Menú principal</span>
+				<ul class="nav_list" role="menu" aria-labelledby="menubutton" id="menu">
+					<li class="nav_item has-child" role="menuitem" >
+								<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/" >
+		Sobre el COFM</a>
+<ul class="nav_list-level nav_list-level2">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/quienes-somos/junta-de-gobierno/" >
+		Junta de Gobierno</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/quienes-somos/organigrama/" >
+		Organigrama</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/quienes-somos/comision-deontologica/" >
+		Comisión deontológica</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/la-farmacia-madrilena-en-cifras/" >
+		La farmacia madrileña en cifras</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/archivo-historico/" >
+		Archivo histórico</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sobre-cofm/politicas-corporativas/" >
+		Políticas corporativas</a>
+</li>
+							</ul>
+			</li>
+						<li class="nav_item has-child" role="menuitem" >
+								<a class="nav_link" href="https://www.cofm.es/es/sostenibilidad/" >
+		Sostenibilidad</a>
+<ul class="nav_list-level nav_list-level2">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sostenibilidad/criterios-esg/" >
+		Criterios ESG</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sostenibilidad/accion-social/" >
+		Acción social</a>
+</li>
+							<li class="nav_item has-child">
+									<a class="nav_link" href="https://www.cofm.es/es/sostenibilidad/convenios-con-asociaciones-de-pacientes/" >
+		Espacio pacientes</a>
+<ul class="nav_list-level nav_list-level3">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/sostenibilidad/convenios-con-asociaciones-de-pacientes/convenios-con-asociaciones-de-pacientes/" >
+		Convenios con asociaciones de pacientes</a>
+</li>
+							</ul>
+			</li>
+							</ul>
+			</li>
+						<li class="nav_item has-child" role="menuitem" >
+								<a class="nav_link" href="https://www.cofm.es/es/transparencia/" >
+		Transparencia</a>
+<ul class="nav_list-level nav_list-level2">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/transparencia/informacion-corporativa/" >
+		Información corporativa</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/transparencia/informacion-economica/" >
+		Información económica</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/transparencia/informacion-de-gestioncodigo-etico-y-buenas-practicas/" >
+		Información de gestión/Código ético y buenas prácticas</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/transparencia/solicitud-de-informacion/" >
+		Solicitud de información</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/transparencia/listados-de-farmacias-formuladoras/" >
+		Listados de farmacias formuladoras</a>
+</li>
+							</ul>
+			</li>
+						<li class="nav_item has-child" role="menuitem" >
+								<a class="nav_link" href="https://www.cofm.es/es/comunicacion/" >
+		Comunicación</a>
+<ul class="nav_list-level nav_list-level2">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/comunicacion/alertas-y-retiradas/" >
+		Alertas y retiradas</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/comunicacion/notas-de-prensa/" >
+		Noticias y Notas de prensa</a>
+</li>
+							<li class="nav_item has-child">
+									<a class="nav_link" href="https://www.youtube.com/playlist?list=PLltwpUMTR_1VS8OpPedVoehPGwPydKLAV" >
+		Multimedia</a>
+<ul class="nav_list-level nav_list-level3">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/comunicacion/multimedia/videos-boletin/" >
+		Vídeo Boletín</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/cargarAplicacionMultimediaImagen.do?tipo=2" >
+		Imágenes</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.youtube.com/playlist?list=PLltwpUMTR_1VS8OpPedVoehPGwPydKLAV" rel="external">
+		Intervenciones en los medios</a>
+</li>
+							</ul>
+			</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/comunicacion/agenda/" >
+		Agenda</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/comunicacion/blog/" >
+		Blog</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/comunicacion/newsletters/" >
+		Newsletter COFM</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/publicaciones-y-documentos-de-interes/" >
+		Publicaciones y documentos de interés</a>
+</li>
+							</ul>
+			</li>
+						<li class="nav_item has-child" role="menuitem" >
+								<a class="nav_link" href="https://www.cofm.es/es/empleo/" >
+		Empleo</a>
+<ul class="nav_list-level nav_list-level2">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/empleo/busco-empleo/" >
+		Busco empleo</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/empleo/ofrezco-empleo/" >
+		Ofrezco empleo</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/empleo/empleo-publico/" >
+		Empleo público</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/empleo/trabaja-en-cofm/" >
+		Trabaja en COFM</a>
+</li>
+							</ul>
+			</li>
+						<li class="nav_item has-child" role="menuitem" >
+								<a class="nav_link" href="https://www.cofm.es/es/formacion/" >
+		Formación</a>
+<ul class="nav_list-level nav_list-level2">
+					<li class="nav_item has-child">
+									<a class="nav_link" href="https://www.cofm.es/es/formacion/oferta-formativa/" >
+		Oferta formativa</a>
+<ul class="nav_list-level nav_list-level3">
+					<li class="nav_item ">
+									<a class="nav_link" href="https://posgradomonitorizacion.cofm.es/" >
+		Posgrado Monitorización y Ensayos Clínicos</a>
+</li>
+							</ul>
+			</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.agorasanitaria.com/" >
+		Ágora Sanitaria</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/formacion/actividades-culturales/" >
+		Actividades culturales</a>
+</li>
+							<li class="nav_item ">
+									<a class="nav_link" href="https://www.cofm.es/es/formacion/otros-cursos/" >
+		Cursos externos</a>
+</li>
+							</ul>
+			</li>
+						</ul>
+				<span class="screen-reader-only">Fin menú principal</span>
+			</nav>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main id="main" class="main">
+			<section id="situation" class="situation">
+				</section>
+			<p class="screen-reader-only">Contenido principal</p>
+			<section id="section" class="section">
+				<div id="pharmacy-container"></div></section> 
+			<p class="screen-reader-only">Fin del contenido principal</p>
+		
+			</main>
+		<footer id="footer" class="footer">
+			<div id="shortcut" class="shortcut">
+	<p class="shortcut_item start"><a href="#main" class="bi bi-arrow-up-short">Inicio del contenido</a></p>
+</div><div class="footer_newsletter">
+				<div class="container">
+					<div class="newsletter_subscription_footer">
+	<h2>NEWSLETTER COFM</h2>
+	<p>Suscríbete a nuestra newsletter y mantente informado de todas las novedades.</p>
+	<form id="suscritoForm" method="get" action="/es/cargarAplicacionSuscripcion.do"><div id="subscription-container" class="newsletter_subscription_footer_form">
+			<input type="email" name="email" size="15" aria-label="email" maxlength="100" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"  />
+			<input type="submit" value="Suscribirme" class="button" alt="">
+		</div>
+	</form></div>
+
+</div>
+			</div>
+			<div class="footer_inf">
+				<div class="container">
+					<div class="info">
+						<div>
+							<p class="logo">
+								<a href="https://www.cofm.es/es/">
+									<img src="/public/images/theme/logoPie.webp" height="96" width="244" alt="Colegio Oficial de Farmacéuticos de Madrid" loading="lazy"></a>
+							</p>
+							<p class="text_xl3">Los farmacéuticos te ayudamos a cuidar tu salud</p>
+							<ul class="follow-rrss">
+	<li><a href="https://www.instagram.com/cofmadrid/" title="Instagram" rel="external" target="_blank"><span class="bi bi-instagram"></span></a></li>
+	<li><a href="https://x.com/cofmadrid?lang=es" title="Twitter" rel="external" target="_blank"><span class="bi bi-twitter-x"></span></a></li>
+	<li><a href="https://www.facebook.com/COFMadrid/" title="Facebook" rel="external" target="_blank"><span class="bi bi-facebook"></span></a></li>
+	<li><a href="https://es.linkedin.com/company/farmacia" title="linkedin" rel="external" target="_blank"><span class="bi bi-linkedin"></span></a></li>
+	<li><a href="https://www.youtube.com/c/COFMCOFMadrid" title="youtube" rel="external" target="_blank"><span class="bi bi-youtube"></span></a></li>
+</ul>
+</div>
+						<div class="info_content">
+							<div class="contenido">
+	<div> 
+ <h2>Puede interesarte</h2> 
+ <ul> 
+  <li><a class="menu_link" href="/es/buscador-de-farmacias/" hreflang="es-ES" id="menu_113_1727293721814" title="Buscador de farmacias">Buscador de farmacias</a></li> 
+  <li><a class="menu_link" href="/es/empleo/" hreflang="es-ES" id="menu_29_1724747536093" title="Empleo">Bolsa de empleo</a></li> 
+  <li><a class="menu_link" href="/es/formacion/" hreflang="es-ES" id="menu_28_1729086307298" title="Formación">Formación contínua</a></li> 
+  <li><a href="/publicaciones-y-documentos-de-interes/">Publicaciones y documentos de interés</a></li> 
+  <li><a class="menu_link" href="/es/ventanilla-unica/" hreflang="es-ES" id="menu_70_1724665549694" title="Ventanilla única">Ventanilla única</a></li> 
+  <li><a href="https://cofm.canaletico.app/" rel="noopener noreferrer" target="_blank">Canal ético</a></li> 
+ </ul> 
+</div> 
+<div> 
+ <h2>Servicios</h2> 
+ <ul> 
+  <li><a class="menu_link" href="/es/colegiate/servicios-colegiales/" hreflang="es-ES" id="menu_95_1724827634146" title="Servicios colegiales">Servicios colegiales</a></li> 
+  <li><a href="https://www.cofmservicios31.es/" rel="noopener noreferrer" target="_blank">NOVACOFM</a></li> 
+ </ul> 
+</div></div></div>
+						<nav class="footer_nav">
+					<span class="screen-reader-only">Menú pie</span>
+					<ul class="footer_nav_list">
+						<li class="footer_nav_item">
+									<a href="https://www.cofm.es/es/aviso-legal/" class="footer_nav_link " accesskey="8" >
+										Aviso legal<span class="screen-reader-only">Tecla de acceso 8</span>
+										</a>
+								</li>
+							<li class="footer_nav_item">
+									<a href="https://www.cofm.es/es/accesibilidad/" class="footer_nav_link " accesskey="" >
+										Accesibilidad</a>
+								</li>
+							<li class="footer_nav_item">
+									<a href="https://www.cofm.es/es/politica-de-cookies/" class="footer_nav_link " accesskey="" >
+										Cookies</a>
+								</li>
+							<li class="footer_nav_item">
+									<a href="https://www.cofm.es/es/mapa-web/" class="footer_nav_link " accesskey="" >
+										Mapa web</a>
+								</li>
+							<li class="footer_nav_item">
+									<a href="https://www.cofm.es/es/contacto/" class="footer_nav_link " accesskey="" >
+										Contacto</a>
+								</li>
+							</ul>
+					<span class="screen-reader-only">Fin menú pie</span>
+				</nav>
+			<p class="footer_copy">&copy Tue Dec 15 15:36:28 UTC 2026 Colegio Oficial de Farmacéuticos de Madrid. Derechos reservados.</p>
+</div>
+					<div class="banner">
+						<p><strong>&iquest;Te interesa el trabajo en Farmacia&quest;</strong></p>
+						<p><a href="https://www.cofm.es/es/empleo/">Ponemos en contacto a los mejores profesionales</a></p>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<button id="cookie-config-btn" class="cookie-btn bi bi-gear"><span>Cambiar configuración de cookies</span></button>
+		
+		<script type="application/json" data-selector="portal-config">
+		{
+			"contexto": "",
+			"codigoIdioma": "es",
+			"uri": "https://www.cofm.es",
+			"estadisticasActivas": true,
+			"apis": {
+				"reCaptcha": {
+					"activo": true,
+					"key": "CLAVE_RECAPTCHA_OMITIDA"
+				},
+				"google": {
+					"activo": true,
+					"key": "CLAVE_GOOGLE_MAPS_OMITIDA"
+				},
+				"facebook": {
+					"appId": "",
+					"accessToken": ""
+				},
+				"instagram": {
+					"accessToken": ""
+				}
+			},
+			"formatoFecha": "dd/MM/yyyy",
+			"formatoFechaHora": "dd/MM/yyyy HH:mm",
+			"texto": {
+				"titleVentanaNueva": "Se abre en ventana nueva",
+				"altPopupImagen": "(Clic en la imagen para ampliar)",
+				"altPopupCalendario": "Calendario",
+				"titleAlerta": "Advertencia",
+				"botonAlertaAceptar": "Aceptar",
+				"botonAlertaCancelar": "Cancelar",
+				"imprimir": "Imprimir",
+				"volver": "Volver",
+				"actualizacionDisponible": "Hay disponible una nueva actualización de la aplicación. Haz clic en Aceptar para actualizar.",
+				"verMas": "Ver más",
+				"selecciona": "Selecciona",
+				"limpiar": "Limpiar",
+				"placeHolderBuscadorGeneral": "Buscar ...",
+				"noSugerenciasBuscadorGeneral": "No hay sugerencias de búsqueda para",
+				"calendarNavPrev": "Mes anterior",
+				"calendarNavNext": "Mes siguiente"
+			}
+		}
+		</script>
+	<script src="/public/js/vendor.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script>
+<script defer src="/public/js/main.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script>
+<script src="/public/js/pwa.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script>
+<script async src="/public/js/cookie.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script>
+<script async src="/public/js/pharmacy.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script><script defer src="/public/js/validation.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script>
+<script defer src="/public/js/validations/es/search.js?ver=Q0I3QUI2RTYwQUY1RjZDM0YwODUyMTg2MzMwNDQ3MTA="></script>
+</body>
+</html>

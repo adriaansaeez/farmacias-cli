@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 15:30:21 GMT
+Server: Apache
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+X-Robots-Tag: noindex
+Link: <https://www.cofourense.es/wp-json/>; rel="https://api.w.org/"
+X-Content-Type-Options: nosniff
+Access-Control-Expose-Headers: X-WP-Total, X-WP-TotalPages, Link
+Access-Control-Allow-Headers: Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type
+Allow: GET
+Vary: Origin,Accept-Encoding
+Content-Encoding: gzip
+Set-Cookie: PHPSESSID=OMITIDO; path=/
+Content-Security-Policy: upgrade-insecure-requests;
+Transfer-Encoding: chunked
+Content-Type: application/json; charset=UTF-8
+

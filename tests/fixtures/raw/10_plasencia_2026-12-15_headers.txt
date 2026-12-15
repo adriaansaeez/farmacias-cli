@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 15:42:35 GMT
+Server: Apache
+X-Powered-By: PHP/7.4.33
+Cache-Control: no-cache, private
+Set-Cookie: XSRF-TOKEN=OMITIDO; expires=Tue, 15-Dec-2026 17:42:35 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: cof_caceres_session=OMITIDO; expires=Tue, 15-Dec-2026 17:42:35 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+Strict-Transport-Security: max-age=63072000;
+Vary: Accept-Encoding
+Content-Encoding: gzip
+X-Powered-By: PleskLin
+Content-Length: 6531
+Content-Type: text/html; charset=UTF-8
+

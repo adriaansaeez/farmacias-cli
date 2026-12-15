@@ -1,0 +1,207 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf8"/>
+<title>C.O.F PONTEVEDRA :: LISTADO DE GUARDIAS ::</title>
+<script type="text/javascript" src="scripts/jquery/jquery.js"></script>
+<script type="text/ecmascript" src="scripts/comunes.js"></script>
+
+<script type="text/javascript" src="scripts/jquery/plugins/jquery.validate.js"></script>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+<link href="css/Administrador.css" media="screen" rel="stylesheet" type="text/css" />
+<link href="css/jtip.css" media="screen" rel="stylesheet" type="text/css" />
+<link href="css/print.css" rel="stylesheet" type="text/css" media="print"  />
+<link href="css/datepicker.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/impresora.css" media="print" />
+<script type="text/javascript" src="scripts/jquery/plugins/jquery.form.js"></script>
+
+<script language="javascript">
+function seleccionMunicipio(){
+	var e = document.getElementById("municipio");
+	var mun = e.options[e.selectedIndex].text;
+	document.getElementById("municipio_nombre").value = mun;
+}
+
+	function pintaListado(municipio, municipio_nombre, ano){
+	
+		$("#misGuardias").fadeOut();
+		
+		$.ajax({
+			type: "POST",
+			url: "guardias_listado_ajax.php",
+			data: "municipio="+municipio+"&municipio_nombre="+municipio_nombre+"&ano="+ano,
+			timeout: 5000,
+			success: function(data) {
+				if (data.indexOf("sessionOut")==-1) {
+					
+					$("#misGuardias").html(data);
+					$("#misGuardias").fadeIn();
+									
+				} else {
+					location.href="index.php?msg=1";
+				}
+			}
+		});
+		
+	}
+</script>
+
+</head>
+<body>
+
+<div id="cabeceraAdmin">
+    
+</div>
+		
+<div id="miMenu"><a href="guardias_listado.php" class="activo">Calendario Guardias</a> | <a href="turnos_cartones.php" class="">Listado Turnos</a> | <a href="guardias_listado_prensa.php" class="">Listado Mensual</a></div><div id="contenedorInfo">
+	
+    <div style="padding-left:10px;" id="cabeza_listado">
+	<table width="95%" cellpadding=0 cellspacing=0>
+    <tr>
+        <td align="left">
+            <h3>LISTADO DE FARMACIAS DE GUARDIA</h3>
+        </td>            
+    </tr>
+  	</table>
+	</div>
+
+	<div style="padding-top:10px; padding-left:10px;" id="formulario">    
+    <table width="99%" cellpadding="2" cellspacing="2" border="0" style="border-bottom:2px solid #84BA94;">
+    <form name="principales" id="principales" method="post" action="guardias_listado_ajax.php">
+    <col width="5%" />
+    <col width="10%" />
+    <!--<col width="5%" />
+    <col width="10%" />    --> 
+    <col width="85%" />
+    <tr>
+    	<td align="left" valign="top"><label for="municipio">Municipio:</label></td>
+        <td valign="top">
+        	<select name="municipio" id="municipio" class="texto" style="width:150px;"  onchange="seleccionMunicipio();">
+                <option value="">Municipio ...</option>
+                                    <option value="5270" >Agolada</option>
+                                    <option value="5271" >Arbo</option>
+                                    <option value="5272" >Baiona</option>
+                                    <option value="5273" >Barro</option>
+                                    <option value="5274" >Bueu</option>
+                                    <option value="5275" >Caldas de Reis</option>
+                                    <option value="5276" >Cambados</option>
+                                    <option value="5277" >Campo Lameiro</option>
+                                    <option value="5278" >Cangas</option>
+                                    <option value="5279" >Cañiza, A</option>
+                                    <option value="5280" >Catoira</option>
+                                    <option value="5281" >Cerdedo</option>
+                                    <option value="8117" >Cerdedo-Cotobade</option>
+                                    <option value="5282" >Cotobade</option>
+                                    <option value="5283" >Covelo</option>
+                                    <option value="5284" >Crecente</option>
+                                    <option value="5285" >Cuntis</option>
+                                    <option value="5286" >Dozón</option>
+                                    <option value="5287" >Estrada, A</option>
+                                    <option value="5288" >Forcarei</option>
+                                    <option value="5289" >Fornelos de Montes</option>
+                                    <option value="5290" >Gondomar</option>
+                                    <option value="5291" >Grove, O</option>
+                                    <option value="5292" >Guarda, A</option>
+                                    <option value="5293" >Illa de Arousa, A</option>
+                                    <option value="5294" >Lalín</option>
+                                    <option value="5295" >Lama, A</option>
+                                    <option value="5296" >Marín</option>
+                                    <option value="5297" >Meaño</option>
+                                    <option value="5298" >Meis</option>
+                                    <option value="5299" >Moaña</option>
+                                    <option value="5300" >Mondariz</option>
+                                    <option value="5301" >Mondariz-Balneario</option>
+                                    <option value="5302" >Moraña</option>
+                                    <option value="5303" >Mos</option>
+                                    <option value="5304" >Neves, As</option>
+                                    <option value="5305" >Nigrán</option>
+                                    <option value="5306" >Oia</option>
+                                    <option value="5307" >Pazos de Borbén</option>
+                                    <option value="5308" >Poio</option>
+                                    <option value="5309" >Ponte Caldelas</option>
+                                    <option value="5310" >Ponteareas</option>
+                                    <option value="5311" >Pontecesures</option>
+                                    <option value="5312" >Pontevedra</option>
+                                    <option value="5313" >Porriño, O</option>
+                                    <option value="5314" >Portas</option>
+                                    <option value="5315" >Redondela</option>
+                                    <option value="5316" >Ribadumia</option>
+                                    <option value="5317" >Rodeiro</option>
+                                    <option value="5318" >Rosal, O</option>
+                                    <option value="5319" >Salceda de Caselas</option>
+                                    <option value="5320" >Salvaterra de Miño</option>
+                                    <option value="5321" >Sanxenxo</option>
+                                    <option value="5322" >Silleda</option>
+                                    <option value="5323" >Soutomaior</option>
+                                    <option value="5324" >Tomiño</option>
+                                    <option value="5325" >Tui</option>
+                                    <option value="5326" >Valga</option>
+                                    <option value="5327" >Vigo</option>
+                                    <option value="5328" >Vila de Cruces</option>
+                                    <option value="5329" >Vilaboa</option>
+                                    <option value="5330" >Vilagarcía de Arousa</option>
+                                    <option value="5331" >Vilanova de Arousa</option>
+                								
+            </select>
+			<input type="hidden" id="municipio_nombre" name="municipio_nombre" value="">
+        </td>
+    	<!--<td align="right" valign="top"><label for="search_ano">A&ntilde;o:</label></td>
+        <td valign="top">
+        	<select name="ano" id="ano" class="texto" style="width:100px;">
+                <option value="">A&ntilde;o ...</option>
+                                    <option value="2000" >2000</option>
+                                    <option value="2001" >2001</option>
+                                    <option value="2002" >2002</option>
+                                    <option value="2003" >2003</option>
+                                    <option value="2004" >2004</option>
+                                    <option value="2005" >2005</option>
+                                    <option value="2006" >2006</option>
+                                    <option value="2007" >2007</option>
+                                    <option value="2008" >2008</option>
+                                    <option value="2009" >2009</option>
+                                    <option value="2010" >2010</option>
+                                    <option value="2011" >2011</option>
+                                    <option value="2012" >2012</option>
+                                    <option value="2013" >2013</option>
+                                    <option value="2014" >2014</option>
+                                    <option value="2015" >2015</option>
+                                    <option value="2016" >2016</option>
+                                    <option value="2017" >2017</option>
+                                    <option value="2018" >2018</option>
+                                    <option value="2019" >2019</option>
+                                    <option value="2020" >2020</option>
+                                    <option value="2021" >2021</option>
+                                    <option value="2022" >2022</option>
+                                    <option value="2023" >2023</option>
+                                    <option value="2024" >2024</option>
+                                    <option value="2025" >2025</option>
+                                    <option value="2026"  selected >2026</option>
+                                    <option value="2027" >2027</option>
+                                    <option value="2028" >2028</option>
+                                    <option value="2029" >2029</option>
+                                    <option value="2030" >2030</option>
+                                    <option value="2031" >2031</option>
+                								
+            </select>
+        </td> -->
+        <td valign="top"><a href="javascript:;" id="mostrarListado"><img src="images/btn_buscar_off.gif" class="rollover" /></a></td>
+    </tr>
+    </form>
+    </table>    
+    </div>	   
+  	
+    <div id="misGuardias">
+    	        
+		<script language="javascript">
+			pintaListado(escape(0), escape(), 2026);
+        </script>        
+    
+    </div>
+    <div style="display: none; margin-top:10px; width:550px;" align="center" id="cargando">
+    	<img src="images/cargando.gif" border="0" />
+    </div>
+</div>
+</body>
+</html>

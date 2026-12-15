@@ -1,0 +1,31 @@
+HTTP/2 301 
+server: nginx/1.17.10
+date: Tue, 15 Dec 2026 15:29:57 GMT
+content-type: text/html
+content-length: 170
+location: https://cofalicante.com/ficheros/farmaciasguardia/guardias2026.xlsx
+
+HTTP/2 200 
+server: nginx
+date: Tue, 15 Dec 2026 15:29:57 GMT
+content-type: application/octetstream
+content-length: 2054444
+pragma: public
+expires: 0
+cache-control: public
+content-description: File Transfer
+content-disposition: attachment; filename=guardias2026.xlsx;
+content-transfer-encoding: binary
+access-control-allow-origin: *
+access-control-allow-methods: GET, OPTIONS
+access-control-allow-headers: *
+access-control-expose-headers: *
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+strict-transport-security: max-age=31536000
+content-security-policy: default-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' https:; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; frame-src 'self' https:;
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: autoplay=(), display-capture=(), encrypted-media=(), fullscreen=(self)
+cross-origin-resource-policy: same-site
+cross-origin-opener-policy: same-origin-allow-popups
+

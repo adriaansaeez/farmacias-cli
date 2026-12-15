@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+<meta content="text/html; charset=ISO-8859-1" http-equiv="Content-Type">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WEB DEL COFT | Col·legi Oficial de Farmacèutics de Tarragona">
+    <meta name="author" content="COFT">
+
+
+<link rel="icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="72x72" href="images/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png">
+
+    
+    
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilo-coft.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/simple-line-icons.css">
+<title>COFT | Col·legi Oficial de Farmacèutics de Tarragona</title>
+    
+    <script src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400,300,600,700,800"
+    rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,400italic"
+    rel="stylesheet" type="text/css">
+            <link href="css/font-awesome.css" rel="stylesheet">
+
+
+
+<script src="js/jquery.swipebox.min.js"></script>
+<link rel="stylesheet" href="css/swipebox.css">
+            
+              
+<script type="text/javascript" src="js/bootstrap-datetimepicker.min.js"></script>
+    <link href="css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    
+    
+   <script type="text/javascript" src="js/tweecool.js"></script>
+ 
+   <script type="text/javascript" src="js/losjasc.js"></script>
+
+    <!--[if lt IE 9]><script src="js/ie8-responsive-file-warning.js"></script><![endif]-->
+    <script src="js/ie-emulation-modes-warning.js"></script>
+
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+       <script src="js/respond.min.js"></script>
+        <script src="https://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+
+    <![endif]-->
+
+<script type="text/javascript" src="js/coft.js"></script>
+  </head>
+
+
+
+  <body id="publica">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="topmenu" class="">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12  hidden-xs" id="sidebar">
+           <form id="loginform" class="form-inline pull-right logintop" role="form" FORM NAME='VALIDATE' action='https://www.coft.cat/privat/font/login.php' METHOD='POST' ENCTYPE='x-www-form-urlencoded'>                     
+              <div class="form-group">
+                <label class="sr-only" for="exampleInputEmail3">Usuari</label>
+                <input type="text" name="USUARI" class="form-control input-xs" id="exampleInputEmail3" placeholder="Usuari" autocomplete="username">
+              </div>
+              <div class="form-group custom-login">
+                <label class="sr-only" for="exampleInputPassword3">Clau</label>
+                <input type="password" class="form-control input-xs" name="CLAUAC" id="exampleInputPassword3" placeholder="Clau" autocomplete="current-password">
+              </div>
+              <button type="submit" class="btn btn-primary btn-xs">Accedir</button>
+            </form>
+            <ul id="secodmenu" class="nav nav-pills navbar-right" >
+            <li><a href="lcontactar.php?CODMENU=11&CODMENUDEPE=11&EMAILDEP=colfarm@coft.cat"><i class="icon-envelope-open hidden-sm"></i> Contacte</a></li>
+            <li><a href="#"><i class="icon-map hidden-sm"></i> Mapa web</a></li>           
+            </ul>
+           
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section id="cabecera" class="hidden-xs">
+      <div class="container">
+        <div class="row">
+                    <div class="col-md-7 col-sm-7 col-xs-12 hidden-xs"> <a href="https://www.coft.cat"><img src="images/logo-coft.png" class="img-responsive" id="logosuperior"></a></div>
+
+          <div class="col-md-5 col-sm-5 col-xs-12 hidden-xs " id="formulariologin">
+           <FORM NAME='CercaRapid' ACTION='cercarapid.php' METHOD='POST' ENCTYPE='x-www-form-urlencoded'>
+           <div class="input-group add-on">
+      <input class="form-control" placeholder="Cercar" name="TEXT1" id="user2" type="text">
+        <input type='hidden' name='CONSULTA' value='CERRAPID'>
+		    <input type='hidden' name='INICIREG' value='0'>
+		    <input type='hidden' name='SALTO' value='20'>
+		    <input type='hidden' name='TIPUS' value='0'>
+      <div class="input-group-btn">
+        <button class="btn btn-default " onClick=\"document.CercaRapid.submit()\" type="submit"><i class="glyphicon glyphicon-search"></i></button>
+      </div>
+    </div>
+    </FORM>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="elmenu">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-132">
+            <div class="navbar navbar-inverse">
+              <div class="navbar-header">
+                <a class="navbar-brand hidden-lg hidden-md hidden-sm" href="#"><img src="images/logo-coft.png" class="img-responsive" id="logomovil">
+</a>
+                <a type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"> <span class="icon-list"> MENÚ</span></a>
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </div>
+              <div class="collapse navbar-collapse navbar-ex1-collapse" id="bs-example-navbar-collapse-1" >
+    <ul class="nav navbar-nav">
+                  <li>
+                    <a href="index.html">INICI</a>
+                  </li>
+                  
+                  <li class="dropdown">
+                    <a href="#" data-toggle="dropdown" class="dropdown-toggle">COL·LEGI<b class="caret"></b></a>
+                    <ul role="menu" class="dropdown-menu">
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=12&CODPAG=21"> Benvinguda </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODPAG=22"> El Col·legi </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=32"> Col.legiació </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=31"> Estatuts </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=33"> Horari i Calendari </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=17"> Òrgans de Govern </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=69"> Vocalies </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=11&CODMENUDEPE=77"> Personal </a></li>
+                      <li><a tabindex="-1" href="javascript:obreMemoria25();"> Memòria </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=115&CODPAG=82"> Codi Deontològic </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=225"> Directori de Col.legiats </a></li>
+                      <li><a tabindex="-1" href="farmadir.php"> Directori de Farmàcies </a></li>
+                      <li><a tabindex="-1" href="https://tramits.coft.cat" target="_blank"> Tràmits </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=14"> Formació </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=179"> Tauler d'anuncis Venda d'OF </a></li>
+                      <li><a tabindex="-1" href="https://segurdades.com/transparencia/coft" target="_blank"> Portal transparència </a></li>                      
+		    </ul>
+                  </li>
+                      <li>
+                    <a href="index.php?CODMENU=136&CODMENUDEPE=134&CODPAG=115">CONSELLS DE SALUT</a>
+                  </li>
+                  
+                  <li class="dropdown">
+                    <a href="#" data-toggle="dropdown" class="dropdown-toggle">SERVEIS A LA POBLACIÓ<b class="caret"></b></a>
+                    <ul role="menu" class="dropdown-menu">
+         			 <li><a tabindex="-1" href="index.php?CODMENU=157"> Activitats de Salut </a></li>
+         			 <li><a tabindex="-1" href="index.php?CODMENU=136&CODMENUDEPE=134&CODPAG=115"> Consells de Salut </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=136&CODPAG=117"> Serveis de salut i accions socials farmàcia </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=111&CODPAG=77"> ONG </a></li>
+                      <li><a tabindex="-1" href="index.php?CODMENU=14&CODMENUDEPE=62&CODPAG=109"> Oferta Educativa </a></li>
+		      <li><a tabindex="-1" href="index.php?CODMENU=166&CODPAG=164"> Medicaments amb problemes de subministrament </a></li>
+                    </ul>
+                  </li>
+               
+                    
+                  <li class="dropdown">
+                    <a href="#" data-toggle="dropdown" class="dropdown-toggle">NOTÍCIES<b class="caret"></b></a>
+                    <ul role="menu" class="dropdown-menu">
+                    <li><a href="index.php?CODMENU=66&CODMENUDEPE=67">Notes de Premsa</a></li>
+                    <li><a href="index.php?CODMENU=66&CODMENUDEPE=68">Reculls de Premsa</a></li>
+                    <li><a href="index.php?CODMENU=66&CODMENUDEPE=159">Activitats de Salut</a></li>
+                    <li><a href="index.php?CODMENU=66&CODMENUDEPE=72">Totes</a></li>
+                    </ul>
+                  </li>
+                    <li>
+                    <a href="index.php?CODMENU=25">BORSA DE TREBALL</a>
+                  </li>
+                    <li>
+                    <a href="https://segurdades.com/transparencia/coft/" target="_blank">TRANSPARÈNCIA</a>
+                  </li>                  
+                  <li>
+                   <a href="https://tramits.coft.cat" target="_blank">TRÀMITS</a>
+                  </li>
+                    <!-- M -->
+
+            <li class="hidden-lg hidden-md hidden-sm"><a href="lcontactar.php?CODMENU=11&CODMENUDEPE=11&EMAILDEP=colfarm@coft.cat"><i class="icon-envelope-open"></i> Contacte</a></li>
+           <li class="hidden-lg hidden-md hidden-sm"><a href="#"><i class="icon-map"></i> Mapa web</a></li>
+            <li class="hidden-lg hidden-md hidden-sm"><a href="https://www.coft.cat/privat/font/login.php"><i class="icon-lock"></i> Login</a></li>
+            <li class="hidden-lg hidden-md hidden-sm"><a href="https://portal.coft.cat" target="_blank"><i class="icon-lock"></i> Àrea personal</a></li>
+            <li class="hidden-lg hidden-md hidden-sm"><a href="https://mail.coft.cat" target="_blank"><i class="icon-envelope"></i> Coft mail</a></li>
+             <!-- M-->
+            </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    
+
+
+
+
+    <section id="imagensuperior">
+    </section>
+    
+    
+<section>
+      <div class="container">
+        <div class="row">
+  
+
+
+          <div id="DERECHA" class="col-md-9">
+          
+          
+
+
+
+          <ul class="breadcrumb" id="MIGAS">
+              <li>
+                <a href="https://www.coft.cat">INICI</a>
+              </li>
+           
+              <li class="active">Farmàcies de Guàrdia</li>
+            </ul>     
+   
+   <h1><strong>Farmàcies de Guàrdia</strong> de la Província de Tarragona</h1>
+
+
+<div class="row">
+        <div class="col-md-12 contingut">
+        <!-- <div class="pull-left hidden-lg col-xs-6 foto-derecha"><img src="images/comarques-tarragona.gif" name="fototop" class="img-responsive"></div>
+ -->
+ 
+         <div class="pull-left col-sm-6 col-lg-6 hidden-xs foto-derecha"><img src="images/comarques-tarragona.gif" name="fototop" class="img-responsive"></div>
+ 
+
+ <div class="col-sm-6 col-lg-6"> <h4>Comarques (Capitals):</h4>
+  <div class="panel-group" id="accordion-panel">
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=4">
+                    L'Alt Camp</a> (<A HREF="gpobles.php?CODI=70" class="guardies" target="_self">Valls</A>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=1">
+                    El Baix Camp</a> (<A HREF="gpobles.php?CODI=20" class="guardies" target="_self">Reus</a>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=2">
+                    El Baix Ebre</a> (<A HREF="gpobles.php?CODI=34" class="guardies" target="_self">Tortosa</a>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=3">
+                    El Baix Penedès</a> (<A HREF="gpobles.php?CODI=57" class="guardies" target="_self">El Vendrell</a>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=5">
+                    La Conca de Barberà</a> (<A HREF="gpobles.php?CODI=88" class="guardies" target="_self">Montblanc</a>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=6">
+                    El Montsià</a> (<A HREF="gpobles.php?CODI=105" class="guardies" target="_self">Amposta</a>)
+                  </a>
+                </span>
+              </div>
+            </div> 
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=7">
+                    El Priorat</a> (<A HREF="gpobles.php?CODI=170" class="guardies" target="_self">Falset</a>)
+                  </a>
+                </span>
+              </div>
+            </div> 
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=10">
+                    La Ribera d'Ebre</a> (<A HREF="gpobles.php?CODI=157" class="guardies" target="_self">Móra d'Ebre</a>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=8">
+                    El Tarragonès</a> (<A HREF="gpobles.php?CODI=130" class="guardies" target="_self">Tarragona</a>)
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="panel panel-default">
+              <div class="colorvideo">
+                <span class="panel-title">
+                  <a class="collapsed" href="gcomarques.php?CODICOMARCA=9">
+                    La Terra Alta</a> (<A HREF="gpobles.php?CODI=146" class="guardies" target="_self">Gandesa</a>)
+                  </a>
+                </span>
+              </div>
+            </div>            
+    </div> 
+    
+    	<h4>Poblacions (totes):</h4>
+     <FORM ACTION="gpobles.php" METHOD="GET" NAME="GuardiesForm">
+		<select name="CODI" class="form-control">
+			<option name='CODI'  value='58'>Aiguamúrcia-Santes</option><option name='CODI'  value='190'>Albarca</option><option name='CODI'  value='44'>Albinyana</option><option name='CODI'  value='104'>Alcanar</option><option name='CODI'  value='62'>Alcover</option><option name='CODI'  value='30'>Aldover</option><option name='CODI'  value='29'>Alfara de Carles</option><option name='CODI'  value='3'>Alforja</option><option name='CODI'  value='65'>Alió</option><option name='CODI'  value='4'>Almoster</option><option name='CODI'  value='117'>Altafulla</option><option name='CODI'  value='105'>Amposta</option><option name='CODI'  value='5'>Arbolí</option><option name='CODI'  value='143'>Arnes</option><option name='CODI'  value='151'>Ascó</option><option name='CODI'  value='46'>Banyeres del Penedès</option><option name='CODI'  value='82'>Barberà de la Conca</option><option name='CODI'  value='140'>Batea</option><option name='CODI'  value='165'>Bellmunt del Priorat</option><option name='CODI'  value='47'>Bellvei</option><option name='CODI'  value='31'>Benifallet</option><option name='CODI'  value='152'>Benissanet</option><option name='CODI'  value='83'>Blancafort</option><option name='CODI'  value='49'>Bonastre</option><option name='CODI'  value='145'>Bot</option><option name='CODI'  value='8'>Botarell</option><option name='CODI'  value='68'>Bràfim</option><option name='CODI'  value='167'>Cabacés</option><option name='CODI'  value='71'>Cabra del Camp</option><option name='CODI'  value='50'>Calafell</option><option name='CODI'  value='32'>Camarles</option><option name='CODI'  value='9'>Cambrils</option><option name='CODI'  value='10'>Capafonts</option><option name='CODI'  value='168'>Capçanes</option><option name='CODI'  value='141'>Caseres</option><option name='CODI'  value='191'>Cases d'Alcanar</option><option name='CODI'  value='11'>Castellvell del Camp</option><option name='CODI'  value='12'>Colldejou</option><option name='CODI'  value='84'>Conesa</option><option name='CODI'  value='131'>Constantí</option><option name='CODI'  value='148'>Corbera d'Ebre</option><option name='CODI'  value='169'>Cornudella de Montsant</option><option name='CODI'  value='135'>Creixell</option><option name='CODI'  value='195'>Cubelles</option><option name='CODI'  value='51'>Cunit</option><option name='CODI'  value='40'>Deltebre</option><option name='CODI'  value='13'>Duesaigües</option><option name='CODI'  value='127'>El Catllar</option><option name='CODI'  value='174'>El Lloar</option><option name='CODI'  value='177'>El Masroig</option><option name='CODI'  value='60'>El Milà</option><option name='CODI'  value='178'>El Molar</option><option name='CODI'  value='54'>El Montmell</option><option name='CODI'  value='118'>El Morell</option><option name='CODI'  value='33'>El Perelló</option><option name='CODI'  value='147'>El Pinell de Brai</option><option name='CODI'  value='72'>El Pla de Sta. Maria</option><option name='CODI'  value='75'>El Pont d'Armentera</option><option name='CODI'  value='67'>El Rourell</option><option name='CODI'  value='57'>El Vendrell</option><option name='CODI'  value='77'>Els Garidells</option><option name='CODI'  value='173'>Els Guiamets</option><option name='CODI'  value='106'>Els Muntells</option><option name='CODI'  value='128'>Els Pallaresos</option><option name='CODI'  value='170'>Falset</option><option name='CODI'  value='74'>Figuerola del Camp</option><option name='CODI'  value='153'>Flix</option><option name='CODI'  value='86'>Forès</option><option name='CODI'  value='107'>Freginals</option><option name='CODI'  value='146'>Gandesa</option><option name='CODI'  value='154'>Garcia</option><option name='CODI'  value='155'>Ginestar</option><option name='CODI'  value='108'>Godall</option><option name='CODI'  value='172'>Gratallops</option><option name='CODI'  value='142'>Horta de Sant Joan</option><option name='CODI'  value='38'>Jesús</option><option name='CODI'  value='1'>L'Albiol</option><option name='CODI'  value='41'>L'Aldea</option><option name='CODI'  value='2'>L'Aleixar</option><option name='CODI'  value='35'>L'Ametlla de Mar</option><option name='CODI'  value='43'>L'Ampolla</option><option name='CODI'  value='45'>L'Arboç</option><option name='CODI'  value='6'>L'Argentera</option><option name='CODI'  value='85'>L'Espluga de Francolí</option><option name='CODI'  value='166'>La Bisbal de Falset</option><option name='CODI'  value='48'>La Bisbal del Penedès</option><option name='CODI'  value='122'>La Canonja</option><option name='CODI'  value='150'>La Fatarella</option><option name='CODI'  value='14'>La Febró</option><option name='CODI'  value='171'>La Figuera</option><option name='CODI'  value='109'>La Galera</option><option name='CODI'  value='80'>La Masó</option><option name='CODI'  value='179'>La Morera de Montsant</option><option name='CODI'  value='123'>La Nou de Gaià</option><option name='CODI'  value='159'>La Palma d'Ebre</option><option name='CODI'  value='136'>La Pobla de Mafumet</option><option name='CODI'  value='139'>La Pobla de Massaluca</option><option name='CODI'  value='119'>La Pobla de Montornès</option><option name='CODI'  value='64'>La Riba</option><option name='CODI'  value='129'>La Riera de Gaià</option><option name='CODI'  value='125'>La Secuita</option><option name='CODI'  value='24'>La Selva del Camp</option><option name='CODI'  value='110'>La Sénia</option><option name='CODI'  value='185'>La Torre de Fontaubella</option><option name='CODI'  value='163'>La Torre de l'Espanyol</option><option name='CODI'  value='188'>La Vilella Alta</option><option name='CODI'  value='189'>La Vilella Baixa</option><option name='CODI'  value='7'>Les Borges del Camp</option><option name='CODI'  value='90'>Les Piles</option><option name='CODI'  value='87'>Llorac</option><option name='CODI'  value='52'>Llorenç del Penedès</option><option name='CODI'  value='175'>Marçà</option><option name='CODI'  value='176'>Margalef de Montsant</option><option name='CODI'  value='112'>Mas de Barberans</option><option name='CODI'  value='111'>Masdenverge</option><option name='CODI'  value='53'>Masllorenç</option><option name='CODI'  value='15'>Maspujols</option><option name='CODI'  value='194'>Miami-platja</option><option name='CODI'  value='156'>Miravet</option><option name='CODI'  value='69'>Mont-ral</option><option name='CODI'  value='17'>Mont-roig del Camp</option><option name='CODI'  value='88'>Montblanc</option><option name='CODI'  value='16'>Montbrió del Camp</option><option name='CODI'  value='63'>Montferri</option><option name='CODI'  value='157'>Móra d'Ebre</option><option name='CODI'  value='158'>Móra la Nova</option><option name='CODI'  value='66'>Nulles</option><option name='CODI'  value='89'>Passanant</option><option name='CODI'  value='39'>Paüls</option><option name='CODI'  value='132'>Perafort</option><option name='CODI'  value='91'>Pira</option><option name='CODI'  value='180'>Poboleda</option><option name='CODI'  value='92'>Pontils</option><option name='CODI'  value='181'>Porrera</option><option name='CODI'  value='182'>Pradell de la Teixeta</option><option name='CODI'  value='18'>Prades</option><option name='CODI'  value='144'>Prat de Comte</option><option name='CODI'  value='19'>Pratdip</option><option name='CODI'  value='81'>Puigpelat</option><option name='CODI'  value='78'>Querol</option><option name='CODI'  value='160'>Rasquera</option><option name='CODI'  value='124'>Renau</option><option name='CODI'  value='20'>Reus</option><option name='CODI'  value='161'>Riba-roja d'Ebre</option><option name='CODI'  value='21'>Riudecanyes</option><option name='CODI'  value='22'>Riudecols</option><option name='CODI'  value='23'>Riudoms</option><option name='CODI'  value='93'>Rocafort de Queralt</option><option name='CODI'  value='133'>Roda de Barà</option><option name='CODI'  value='61'>Rodonyà</option><option name='CODI'  value='42'>Roquetes</option><option name='CODI'  value='113'>S. Carles de la Ràpita</option><option name='CODI'  value='114'>S. Jaume d'Enveja</option><option name='CODI'  value='137'>Salomó</option><option name='CODI'  value='120'>Salou</option><option name='CODI'  value='55'>Sant Jaume dels Domenys</option><option name='CODI'  value='115'>Santa Bàrbara</option><option name='CODI'  value='56'>Santa Oliva</option><option name='CODI'  value='192'>Santes Creus</option><option name='CODI'  value='95'>Sarral</option><option name='CODI'  value='96'>Savallà del Comtat</option><option name='CODI'  value='184'>Scala-dei</option><option name='CODI'  value='97'>Senan</option><option name='CODI'  value='183'>Siurana</option><option name='CODI'  value='98'>Solivella</option><option name='CODI'  value='94'>Sta. Coloma de Queralt</option><option name='CODI'  value='130'>Tarragona</option><option name='CODI'  value='37'>Tivenys</option><option name='CODI'  value='162'>Tivissa</option><option name='CODI'  value='134'>Torredembarra</option><option name='CODI'  value='186'>Torroja del Priorat</option><option name='CODI'  value='34'>Tortosa</option><option name='CODI'  value='116'>Ulldecona</option><option name='CODI'  value='187'>Ulldemolins</option><option name='CODI'  value='99'>Vallclara</option><option name='CODI'  value='100'>Vallfogona de Riucorb</option><option name='CODI'  value='73'>Vallmoll</option><option name='CODI'  value='70'>Valls</option><option name='CODI'  value='25'>Vandellòs i L'Hospitalet de L'Infant</option><option name='CODI'  value='138'>Vespella de Gaià</option><option name='CODI'  value='79'>Vila-rodona</option><option name='CODI'  value='121'>Vila-seca</option><option name='CODI'  value='76'>Vilabella</option><option name='CODI'  value='149'>Vilalba dels Arcs</option><option name='CODI'  value='126'>Vilallonga del camp</option><option name='CODI'  value='26'>Vilanova d'Escornalbou</option><option name='CODI'  value='101'>Vilanova de Prades</option><option name='CODI'  value='27'>Vilaplana</option><option name='CODI'  value='102'>Vilaverd</option><option name='CODI'  value='103'>Vimbodí</option><option name='CODI'  value='164'>Vinebre</option><option name='CODI'  value='28'>Vinyols i Els Arcs</option><option name='CODI'  value='36'>Xerta</option>		</select>
+		<input name="carca" onClick="document.GuardiesForm.submit()" type="button" class="btn btn-primary btn-sm btn-block" id="carca" value="cerca" />
+		</form> 
+		
+  </div>      
+   
+   
+      
+        
+        
+        
+        
+        </div>
+      </div>
+
+
+
+
+
+
+</div>
+</div>
+</div>
+</section>
+</br></br>
+
+<section id="xarxassociales">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center">
+	    <a href="https://www.youtube.com/channel/UC1lF_wH3piu41Vcx1kAxqpg/" target="_blank"><i class="icon-social-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/coft-tarragona" target="_blank"><i class="icon-social-linkedin"></i></a>
+	    <a href="https://www.instagram.com/coftarragona/" target="_blank"><i class="icon-social-instagram"></i></a>
+            <a href="https://www.facebook.com/COFTarragona" target="_blank"><i class="icon-social-facebook"></i></a>
+            <a href="https://twitter.com/COFTarragona" target="_blank">
+            
+            <svg xmlns="https://www.w3.org/2000/svg" height="52" width="50" viewBox="0 0 520 500">
+<path fill="#ffffff" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path></svg>
+            
+            </a>
+            <a href="lgaleria.php"><i class="icon-camera"></i></a>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-5 col-sm-6 col-xs-12 datos">
+            <p class="text-uppercase">Col.legi Oficial de Farmacèutics de Tarragona</p>
+            <p>
+              <i class="icon-pointer"></i> Enric d'Ossó, 1. 43005 Tarragona</p>
+            <p>
+              <i class="icon-envelope"></i> E-mail: colfarm@coft.cat</p>
+            <p>
+              <i class="icon-call-in"></i> Telèfon: 977 25 09 37 / Fax: 977 23 16 05</p>
+            <p>
+              <a href="index.php?CODOBJ=3108"> Avís legal</a> | <a href="lcontactar.php?CODMENU=11&CODMENUDEPE=11&EMAILDEP=colfarm@coft.cat"> Contacte</a> | <a href="https://centinela.lefebvre.es/public/concept/1756632?access=LjRRWp7O1bf%2fCSqZ%2bWUv5LFDboZ7kxS25II7nS40BNY%3d" target="_blank"> Canal intern de denúncies</a>
+            </p>
+          </div>
+          <div class="col-md-3  hidden-sm hidden-xs"></div>
+          <div class="col-md-4 col-sm-6 hidden-xs text-center"> <a href="https://www.coft.cat"><img src="images/logo-coft.png" class="img-responsive center-block"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+</body>
+</html>
+

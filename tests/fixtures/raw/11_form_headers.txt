@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 15:27:02 GMT
+Server: Apache
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Link: <https://www.cofcadiz.es/wp-json/>; rel="https://api.w.org/", <https://www.cofcadiz.es/wp-json/wp/v2/pages/25261>; rel="alternate"; type="application/json", <https://www.cofcadiz.es/?p=25261>; rel=shortlink
+Content-Encoding: gzip
+Vary: Accept-Encoding
+Set-Cookie: PHPSESSID=OMITIDO; path=/
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=UTF-8
+

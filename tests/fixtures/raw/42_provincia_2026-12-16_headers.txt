@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 15 Dec 2026 15:40:05 GMT
+Content-Type: text/html; charset=UTF-8
+Content-Length: 28763
+Connection: keep-alive
+X-Powered-By: PHP/8.2.36
+Link: <https://www.cofsoria.es/wp-json/>; rel="https://api.w.org/", <https://www.cofsoria.es/wp-json/wp/v2/pages/8390>; rel="alternate"; title="JSON"; type="application/json", <https://www.cofsoria.es/?p=8390>; rel=shortlink
+Vary: Accept-Encoding
+Content-Encoding: gzip
+X-Content-Type-Options: nosniff
+X-Frame-Options: sameorigin
+X-Cache-Status: MISS
+

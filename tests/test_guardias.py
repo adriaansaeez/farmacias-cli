@@ -142,11 +142,19 @@ def test_con_fecha_explicita_no_mezcla_dias(monkeypatch):
     assert r["total"] == 63
 
 
-def test_madrid_otro_municipio_da_enlace(hoy_es_15):
+def test_madrid_otro_municipio_por_el_colegio(hoy_es_15):
+    t, _ = transporte({"cofm.es/rest/farmacias": raw("cofm_farmacias_2026-12-15.json")})
+    r = guardias.guardia("madrid", "2026-12-15", "Tres Cantos", transport=t)
+    assert r["cobertura"] == "turnos" and {f["municipio"] for f in r["farmacias"]} == {"TRES CANTOS"}
+    f = next(f for f in r["farmacias"] if f["id_fuente"] == "3049")
+    assert f["direccion"].startswith("AV COMUNIDAD VALENCIANA, 19") and f["telefono"] == "914596275"
+    assert f["horario"]["inicio"] == "2026-12-15T09:30" and f["horario"]["fin"] == "2026-12-16T09:30"
+
+
+def test_madrid_otro_municipio_otra_fecha_da_enlace(hoy_es_15):
     t, llamadas = transporte({})
-    r = guardias.guardia("madrid", "2026-12-15", "Alcalá de Henares", transport=t)
+    r = guardias.guardia("madrid", "2026-12-20", "Tres Cantos", transport=t)
     assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None and not llamadas
-    assert "Madrid capital" in r["aviso"]
 
 
 # --- Castellón ---------------------------------------------------------------------------------------
@@ -160,9 +168,14 @@ def test_castellon_hoy(hoy_es_15):
     assert f["horario"]["inicio"] == "2026-12-15T09:00" and f["horario"]["fin"] == "2026-12-16T09:00"
 
 
-def test_castellon_otra_fecha_da_enlace(hoy_es_15):
-    r = guardias.guardia("castellon", "2026-12-24")
-    assert r["cobertura"] == "enlace_oficial" and "hoy" in r["aviso"]
+def test_castellon_otra_fecha_por_el_colegio(hoy_es_15):
+    t, llamadas = transporte({"cofcastellon.org/Farmacias": raw("castellon_todos_2026-12-16.json")})
+    r = guardias.guardia("castellon", "2026-12-16", "Vinaròs", transport=t)
+    assert llamadas[0].method == "POST" and b"fecha=16%2F12%2F2026" in llamadas[0].content
+    f = r["farmacias"][-1]
+    assert f["nombre"] == "VALLS GOMBAU , TERESA" and f["telefono"] == "964453366"
+    assert f["horario"]["inicio"] == "2026-12-16T09:00" and f["horario"]["fin"] == "2026-12-17T09:00"
+    assert 40 < f["lat"] < 41 and 0 < f["lon"] < 1  # la web los da cambiados
 
 
 # --- Asturias ----------------------------------------------------------------------------------------
@@ -188,9 +201,13 @@ def test_asturias_toda_la_region_y_otra_fecha_por_post(hoy_es_15):
 
 # --- Comunes -----------------------------------------------------------------------------------------
 
-def test_sin_adaptador_da_enlace():
-    r = guardias.guardia("alicante", "2026-12-15")
+@pytest.mark.parametrize("provincia,motivo", [
+    ("barcelona", "rechaza"), ("lugo", "captcha"), ("leon", "no respondía"), ("palencia", "PDF"), ("granada", "PDF"),
+])
+def test_sin_adaptador_da_enlace_y_dice_por_que(provincia, motivo):
+    r = guardias.guardia(provincia, "2026-12-15")
     assert r["cobertura"] == "enlace_oficial" and r["adaptador"] is None and r["farmacias"] is None
+    assert motivo in r["aviso"] and "112" in r["aviso"]
 
 
 def test_fallo_de_la_fuente_es_upstream():
@@ -199,9 +216,16 @@ def test_fallo_de_la_fuente_es_upstream():
         guardias.guardia("toledo", "2026-12-15", transport=t)
 
 
+@pytest.mark.parametrize("nombre,codigo", [("Baleares", "07"), ("Vizcaya", "48"), ("Guipúzcoa", "20"), ("Lérida", "25"),
+                                           ("Gerona", "17"), ("Orense", "32"), ("La Coruña", "15")])
+def test_provincias_en_castellano(nombre, codigo):
+    from farmacias.territorio import provincia
+    assert provincia(nombre)["codigo"] == codigo
+
+
 def test_resumen_de_provincias():
     p = guardias.provincias()
-    assert p["total"] == 52 and p["con_turnos"] == 17
+    assert p["total"] == 52 and p["con_turnos"] == 47
 
 
 @pytest.mark.parametrize("texto,esperado", [
@@ -245,7 +269,7 @@ def test_municipio_en_varias_provincias_pide_provincia():
     with pytest.raises(UsageError) as e:
         guardias.guardia(None, "2026-12-15", "Arroyomolinos")
     assert {c["provincia"] for c in e.value.details["candidatas"]} == {"Cáceres", "Madrid"}
-    r = guardias.guardia("caceres", "2026-12-15", "Arroyomolinos")
+    r = guardias.guardia("caceres", "2020-01-01", "Arroyomolinos")  # otra fecha: no llega a consultar la web
     assert r["municipio_ine"]["codigo"].startswith("10")
 
 

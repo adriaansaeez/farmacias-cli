@@ -1,0 +1,18 @@
+HTTP/2 200 
+date: Tue, 15 Dec 2026 15:36:28 GMT
+content-type: text/html;charset=UTF-8
+vary: accept-encoding
+permissions-policy: geolocation=(self), microphone=(), camera=()
+referrer-policy: no-referrer-when-downgrade
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+set-cookie: JSESSIONID=OMITIDO; Path=/; Secure; HttpOnly; SameSite=None
+cache-control: no-store
+content-security-policy: block-all-mixed-content; connect-src 'self' data: https://*.gstatic.com https://*.google-analytics.com https://*.googleapis.com https://*.google.com https://*.doubleclick.net/j/collect https://cdn.plyr.io https://noembed.com https://*.facebook.com https://embedr.flickr.com https://*.hotjar.com https://*.hotjar.io wss://ws.hotjar.com; font-src 'self' data: *.gstatic.com; frame-ancestors 'self'; frame-src 'self' *.google.com/recaptcha/ *.gstatic.com/recaptcha/ *.googletagmanager.com https://*.google.com youtube.com *.youtube.com youtube-nocookie.com *.youtube-nocookie.com https://*.vimeo.com/video/ https://www.facebook.com https://platform.twitter.com https://www.instagram.com https://*.slideshare.net https://open.spotify.com https://*.flickr.com https://*.staticflickr.com; img-src 'self' data: *.ggpht.com *.google-analytics.com https://*.google.com/ads/ga-audiences *.googletagmanager.com *.gstatic.com *.doubleclick.net/r/ *.googleapis.com *.vimeocdn.com *.ytimg.com https://live.staticflickr.com https://*.hotjar.com; manifest-src 'self' https://accounts.google.com/o/oauth2/auth; script-src 'self' 'nonce-88c9741d8bd03a9639fd62ee45b6744a1bfbc9d9' 'wasm-unsafe-eval' https://*.google.com/recaptcha/ https://*.gstatic.com/recaptcha/ google-analytics.com *.google-analytics.com googletagmanager.com *.googletagmanager.com *.google.com *.doubleclick.net https://*.googleapis.com/ https://*.youtube.com/iframe_api https://*.youtube.com/s/player/ https://*.vimeo.com/api/ https://*.facebook.net/ https://*.facebook.com/ https://*.twitter.com/ https://*.instagram.com/ https://*.flickr.com https://static.hotjar.com https://*.hotjar.io https://*.hotjar.com; style-src 'self' 'unsafe-inline' *.google.com fonts.googleapis.com; worker-src 'self' * blob:;
+cf-cache-status: DYNAMIC
+content-encoding: gzip
+server: cloudflare
+cf-ray: a6a686276af66356-MAD
+

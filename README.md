@@ -26,17 +26,50 @@ farmacias --help
 | `guardia -m MUNICIPIO [-p PROVINCIA] [--fecha YYYY-MM-DD]` | Farmacias de guardia con dirección, horario (`inicio`/`fin`) y, según la fuente, nombre, teléfono y coordenadas. Donde no se pueden leer, da la web oficial (`cobertura: "enlace_oficial"`, `farmacias: null`) | Ver tabla de cobertura |
 | `mcp` | Arranca el servidor MCP por stdio con las mismas funciones | – |
 
-## Cobertura de guardias (17 de 52 provincias)
+## Cobertura de guardias (47 de 52 provincias)
+
+Comprobado contra las webs reales el 15/12/2026. «Fechas» es lo que publica la fuente, no un límite del CLI.
 
 | Adaptador | Provincias | Nombre | Teléfono | Coordenadas | Fechas |
 |---|---|---|---|---|---|
-| `cgcof` (motor del Consejo General) | Ávila, Badajoz, Burgos, La Rioja, Málaga, Salamanca, Zaragoza, Ceuta, Melilla | no | no | no | cualquiera; pide `--municipio` |
+| `cgcof` (motor del Consejo General) | Badajoz, Burgos, La Rioja, Málaga, Salamanca, Zaragoza, Ceuta, Melilla | no | no | no | cualquiera |
 | `cofcam` (API de Castilla-La Mancha) | Albacete, Ciudad Real, Cuenca, Guadalajara, Toledo | sí | sí | sí | cualquiera |
-| `madrid` (datos abiertos, CC BY 4.0) | Madrid **capital** | no (nº de farmacia) | sí | no | año en curso |
-| `castellon` (datos abiertos, CC BY) | Castellón | sí | sí | sí | **solo hoy** |
-| `asturias` (buscador del colegio) | Asturias | sí | sí | no | cualquiera |
+| `vcomm` (plugin de WordPress compartido) | Almería, Cádiz, Las Palmas, Ourense, Sevilla | sí | sí | salvo Almería | cualquiera |
+| `madrid` (datos abiertos, CC BY 4.0) | Madrid capital | no (nº de farmacia) | sí | no | año en curso |
+| `madrid` (buscador del colegio) | Resto de la Comunidad de Madrid | no | sí | sí | **solo hoy** |
+| `castellon` | Castellón | sí | sí | sí | cualquiera (hoy, datos abiertos CC BY; otras, el colegio) |
+| `coruna`, `pontevedra`, `gipuzkoa`, `huesca`, `valladolid` | Una cada uno | sí | sí | sí | cualquiera |
+| `alava` | Álava | sí | sí | sí | las del calendario publicado |
+| `asturias`, `balears`, `bizkaia`, `girona`, `lleida`, `navarra` | Una cada uno | sí | sí | no | cualquiera |
+| `cantabria` | Cantabria | sí | sí | no | las del calendario publicado |
+| `tarragona` | Tarragona | sí | sí | no | año en curso |
+| `alicante`, `teruel` | Una cada uno | sí | no | no | cualquiera |
+| `cordoba` | Córdoba | no | sí | no | año en curso |
+| `soria` | Soria | no | no | no | cualquiera |
+| `murcia` | Murcia | sí | sí | no | hoy; otras fechas, solo en municipios con pocas farmacias |
+| `valencia` | Valencia | no | sí | sí | cualquiera: son las **abiertas a las 23:00** |
+| `caceres` | Cáceres | sí | sí | sí | **solo ahora**: son las abiertas en este momento |
+| `tenerife` (PDF mensual por zona) | Santa Cruz de Tenerife, **salvo la capital** | sí | sí | no | meses publicados |
+| `avila` | Ávila capital (PDF mensual) y otras nueve poblaciones (solo la noche de hoy) | sí | sí | no | meses publicados; fuera de la capital, hoy |
+| `segovia` (PDF) | **Solo** Segovia capital | sí | sí | no | año publicado |
+| `zamora` | **Solo** Zamora capital | sí | sí | no | las del calendario publicado |
+| `jaen`, `huelva` (PDF mensual) | **Solo** las capitales | no | no | no | meses publicados |
 
-El resto de provincias, y las consultas fuera de lo que publica cada fuente, devuelven la web oficial del colegio.
+Sin lectura de turnos, con enlace a la web oficial y el motivo en `avisos`:
+
+| Provincia | Por qué |
+|---|---|
+| Barcelona | Su web rechaza las consultas automáticas (HTTP 403) |
+| Lugo | Su buscador pide un captcha |
+| León | El servicio de guardias del colegio no respondía |
+| Granada | Un PDF por localidad, con excepciones en texto libre |
+| Palencia | PDF con columnas mezcladas |
+
+Las consultas fuera de lo que publica cada fuente también devuelven la web oficial y el motivo. Muchos pueblos no
+salen en la web de su colegio porque no tienen farmacia de guardia propia: en ese caso el error lista las poblaciones que sí
+están, o el aviso dice dónde las hay ese día. Si una web cambia o responde sin ninguna farmacia, tampoco se da por «ninguna de
+guardia»: sale el enlace oficial.
+
 Las peticiones a cada web van a una por segundo como mucho, y lo que cambia poco (CSV anual de Madrid, listas de
 municipios) se guarda en caché en `~/.cache/farmacias` (`FARMACIAS_CACHE_DIR`).
 
@@ -70,7 +103,7 @@ como JSON con `error`, `message` y `hint`.
 
 El estudio de fuentes está en [docs/reconocimiento-fuentes.md](docs/reconocimiento-fuentes.md) y las capturas
 reales de cada portal, con notas de cómo se consultan, en [tests/fixtures/raw](tests/fixtures/raw). Siguiente paso:
-`buscar --cerca-de` con OpenStreetMap + Nominatim y más colegios provinciales.
+`buscar --cerca-de` con OpenStreetMap + Nominatim y las provincias que faltan.
 
 ## Desarrollo
 

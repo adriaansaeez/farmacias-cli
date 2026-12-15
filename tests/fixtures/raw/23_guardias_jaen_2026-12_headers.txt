@@ -1,0 +1,21 @@
+HTTP/1.1 302 Object moved
+Cache-Control: private
+Content-Type: text/html
+Location: ../documentos/Temporales/12-GUARDIAS%20JAEN%20DICIEMBRE%202026.pdf
+Server: Microsoft-IIS/10.0
+Set-Cookie: ASPSESSIONIDAGDQASCC=OMITIDO; secure; path=/
+X-Powered-By: ASP.NET
+Date: Tue, 15 Dec 2026 15:31:41 GMT
+Content-Length: 194
+
+HTTP/1.1 200 OK
+Cache-Control: no-cache
+Content-Type: application/pdf
+Last-Modified: Tue, 24 Nov 2026 06:55:01 GMT
+Accept-Ranges: bytes
+ETag: "226ccbb9e07bdd1:0"
+Server: Microsoft-IIS/10.0
+X-Powered-By: ASP.NET
+Date: Tue, 15 Dec 2026 15:31:41 GMT
+Content-Length: 356021
+

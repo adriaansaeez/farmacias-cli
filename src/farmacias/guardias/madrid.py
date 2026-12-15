@@ -1,4 +1,5 @@
-"""Ciudad de Madrid: datos abiertos del Ayuntamiento (origen: Colegio de Farmacéuticos de Madrid), CC BY 4.0.
+"""Madrid. La capital, con los datos abiertos del Ayuntamiento (origen: Colegio de Farmacéuticos de Madrid), CC BY 4.0.
+El resto de la Comunidad, con el buscador del Colegio (cofm.py), solo para hoy.
 
 El CSV trae todo el año, solo de Madrid capital, y la farmacia viene como número (sin nombre).
 """
@@ -13,6 +14,7 @@ from typing import Any
 import httpx
 
 from ..http import cached_bytes, client
+from . import cofm
 from .comun import SinCobertura, coincide, farmacia, hhmm, hoy, tramo
 
 CSV_URL = ("https://datos.madrid.es/dataset/214440-0-farmacias-guardia/resource/"
@@ -42,11 +44,11 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
               transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     avisos = ["Esta fuente no publica el nombre de la farmacia: id_fuente es su número en el colegio."]
     if municipio and not coincide(municipio, "Madrid"):
-        raise SinCobertura("Los datos abiertos solo cubren Madrid capital; para el resto de la Comunidad "
-                           "consulta la web del Colegio.")
+        if dia != hoy():
+            raise SinCobertura("Fuera de Madrid capital, el Colegio solo publica las guardias de hoy.")
+        return cofm.consultar(prov, dia, municipio, transport)
     if not municipio:
-        avisos.insert(0, "Solo Madrid capital: para otros municipios de la Comunidad, pasa --municipio y te daré "
-                         "la web oficial.")
+        avisos.insert(0, "Solo Madrid capital: para otros municipios de la Comunidad, pasa --municipio.")
     if dia.year != hoy().year:
         raise SinCobertura("El fichero de datos abiertos solo trae el año en curso.")
     with client(transport) as c:

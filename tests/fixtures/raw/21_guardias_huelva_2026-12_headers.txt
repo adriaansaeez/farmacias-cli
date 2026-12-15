@@ -1,0 +1,12 @@
+HTTP/2 200 
+pragma: public
+expires: 0
+cache-control: public
+content-description: File Transfer
+content-transfer-encoding: Binary
+content-disposition: attachment; filename="Farmacias de guardia en Huelva Diciembre 2026.pdf"
+set-cookie: PHPSESSID=OMITIDO; path=/
+content-type: application/pdf
+date: Tue, 15 Dec 2026 15:31:24 GMT
+server: Apache
+

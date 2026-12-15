@@ -1,0 +1,397 @@
+<script src="https://kit.fontawesome.com/1847f05bf4.js" crossorigin="anonymous"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!--<link href="estilos.css" rel="stylesheet" type="text/css" />-->
+<link href="http://cofco.org/web2017/wp-content/themes/Avada/assets/css/style.min.css" rel="stylesheet" type="text/css" />
+<!--<link rel='stylesheet' id='ls-google-fonts-css' href='http://fonts.googleapis.com/css?family=Lato:100,300,regular,700,900%7COpen+Sans:300%7CIndie+Flower:regular%7COswald:300,regular,700&#038;subset=latin%2Clatin-ext' type='text/css' media='all' />-->
+<link href="https://fonts.googleapis.com/css?family=Titillium+Web" rel="stylesheet">
+ <!-- FANCYBOX - para popus como divs superpuestos -->
+   <script src="https://code.jquery.com/jquery-3.0.0.js"></script>
+  <script src="https://code.jquery.com/jquery-migrate-3.0.0.js"></script>
+    <link  href="../librerias/fancybox-3.0/dist/jquery.fancybox.min.css" rel="stylesheet">
+	<script src="../librerias/fancybox-3.0/dist/jquery.fancybox.min.js"></script>
+
+    <style type="text/css">
+
+        body {
+
+            font-family: 'Titillium Web', sans-serif;
+            font-size:10px;
+        }
+
+        .direccionfarmacia {
+        	
+        }
+
+	input[type=text] {
+	    font-family: 'Titillium Web', sans-serif;
+		padding:5px !important;
+		border:1px solid #ccc;
+		margin-bottom: 7px;
+	}
+ 
+	select {
+	    font-family: 'Titillium Web', sans-serif;
+	    padding:4px !important;
+		border:1px solid #ccc;
+		margin: 0px 7px 7px 7px;
+	}
+
+	input[type=submit] {
+        font-family: 'Titillium Web', sans-serif;
+		padding:7px 15px;
+		background:#ddd;
+		border:0 none;
+		cursor:pointer;
+		color: black;
+	}
+	.direccionfarmacia{
+	    cursor:pointer;
+	    text-decoration: none;
+	    color: green;
+	}
+
+	.direccionfarmacia:hover{
+	   font-weight:bolder;
+	}
+
+    </style>
+
+	<script>
+		jQuery(document).ready(function() {
+
+			$("a#notificacion").fancybox({
+						'width': 500,
+						'height': 600,
+						'type': 'iframe'/*,
+						'hideOnOverlayClick'	: false*/
+					});
+
+		});
+		function resultados2026(d,m,a,c){
+			newWindow=window.open("imprime2026.php?dia="+d+"&mes="+m+"&ano="+a+"&sltCiudad="+c,"guardias","left=200,top=100,height=600,width=670,scrollbars=1,menubar=0,resizable=0,status=0,titlebar=0,toolbar=0,target=_blank");
+			newWindow.focus();
+		}
+	</script>
+</head>
+	<table width="100%" border="0" cellspacing="5" cellpadding="0">
+	  <tr>
+		<form name="form1" method="post" action="">
+		  <td class="textonormalcontenido" align="right"> <b>FECHA </b>
+		  <select name="dia" id="dia" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required">
+			  <option value="01" selected>1</option>
+			  <option value="02" >2</option>
+			  <option value="03" >3</option>
+			  <option value="04" >4</option>
+			  <option value="05" >5</option>
+			  <option value="06" >6</option>
+			  <option value="07" >7</option>
+			  <option value="08" >8</option>
+			  <option value="09" >9</option>
+			  <option value="10" >10</option>
+			  <option value="11" >11</option>
+			  <option value="12" >12</option>
+			  <option value="13" >13</option>
+			  <option value="14" >14</option>
+			  <option value="15" >15</option>
+			  <option value="16" selected>16</option>
+			  <option value="17" >17</option>
+			  <option value="18" >18</option>
+			  <option value="19" >19</option>
+			  <option value="20" >20</option>
+			  <option value="21" >21</option>
+			  <option value="22" >22</option>
+			  <option value="23" >23</option>
+			  <option value="24" >24</option>
+			  <option value="25" >25</option>
+			  <option value="26" >26</option>
+			  <option value="27" >27</option>
+			  <option value="28" >28</option>
+			  <option value="29" >29</option>
+			  <option value="30" >30</option>
+			  <option value="31" >31</option>
+			</select>
+			/
+			<select name="mes" id="mes" class="textonormalcontenido">
+			  <option value="01" selected>1</option>
+			  <option value="02" >2</option>
+			  <option value="03" >3</option>
+			  <option value="04" >4</option>
+			  <option value="05" >5</option>
+			  <option value="06" >6</option>
+			  <option value="07" >7</option>
+			  <option value="08" >8</option>
+			  <option value="09" >9</option>
+			  <option value="10" >10</option>
+			  <option value="11" >11</option>
+			  <option value="12" selected>12</option>
+			</select>/
+			<select name="ano" id="ano" class="textonormalcontenido">
+			  <option value="2026" selected>2026</option>
+			</select></td>
+		  <td class="textonormalcontenido" colspan="2"  align="center"><b>POBLACIÓN </b>
+			<select name="sltCiudad" id="select" class="textonormalcontenido"><option value="31" >ADAMUZ</option><option value="20" >AGUILAR DE LA FRONTERA</option><option value="77" >ALBENDIN</option><option value="92" >ALCARACEJOS</option><option value="28" >ALMEDINILLA</option><option value="21" >ALMODOVAR DEL RIO</option><option value="94" >AÑORA</option><option value="35" >BAENA</option><option value="30" >BELALCAZAR</option><option value="27" >BELMEZ</option><option value="48" >BENAMEJI</option><option value="36" >BUJALANCE</option><option value="98" >CABRA</option><option value="78" >CAÑADA DEL RABADAN</option><option value="87" >CAÑETE DE LAS TORRES</option><option value="3" >CARCABUEY</option><option value="91" >CARDEÑA</option><option value="40" >CASTRO DEL RIO</option><option value="41" >CONQUISTA</option><option value="4" selected>CORDOBA</option><option value="93" >CORDOBA  (ALCOLEA)</option><option value="89" >CORDOBA (ENCINAREJO)</option><option value="38" >CORDOBA (SANTA CRUZ)</option><option value="32" >DOÑA MENCIA</option><option value="51" >DOS TORRES</option><option value="2" >EL CARPIO</option><option value="46" >EL GUIJO</option><option value="11" >EL VISO</option><option value="47" >ENCINAS REALES</option><option value="61" >ESPEJO</option><option value="59" >ESPIEL</option><option value="6" >FERNAN NUÑEZ</option><option value="82" >FUENTE LA LANCHA</option><option value="68" >FUENTE OBEJUNA</option><option value="80" >FUENTE PALMERA</option><option value="83" >FUENTE TOJAR</option><option value="54" >GUADALCAZAR</option><option value="17" >HINOJOSA DEL DUQUE</option><option value="23" >HORNACHUELOS</option><option value="14" >IZNAJAR</option><option value="39" >LA CARLOTA</option><option value="85" >LA GRANJUELA</option><option value="9" >LA RAMBLA</option><option value="74" >LA VICTORIA</option><option value="97" >LLANOS DEL ESPINAR</option><option value="22" >LOS BLAZQUEZ</option><option value="13" >LUCENA</option><option value="29" >LUQUE</option><option value="42" >MONTALBAN</option><option value="33" >MONTEMAYOR</option><option value="10" >MONTILLA</option><option value="18" >MONTORO</option><option value="24" >MONTURQUE</option><option value="69" >MORILES</option><option value="12" >NUEVA CARTEYA</option><option value="96" >OBEJO</option><option value="88" >PALENCIANA</option><option value="5" >PALMA DEL RIO</option><option value="66" >PEDRO ABAD</option><option value="71" >PEDROCHE</option><option value="25" >PEÑARROYA-PNVO</option><option value="26" >POSADAS</option><option value="45" >POZOBLANCO</option><option value="1" >PRIEGO</option><option value="7" >PUENTE GENIL</option><option value="50" >RUTE</option><option value="19" >S.SEBASTIAN BALLLESTEROS</option><option value="37" >SANTA EUFEMIA</option><option value="56" >SANTAELLA</option><option value="81" >TORRECAMPO</option><option value="34" >VALENZUELA</option><option value="58" >VALSEQUILLO</option><option value="8" >VILLA DEL RIO</option><option value="60" >VILLAFRANCA</option><option value="84" >VILLAHARTA</option><option value="15" >VILLANUEVA DE CORDOBA</option><option value="72" >VILLANUEVA DEL DUQUE</option><option value="16" >VILLANUEVA DEL REY</option><option value="63" >VILLARALTO</option><option value="75" >VILLAVICIOSA</option><option value="67" >ZUHEROS</option>			</select>
+			 <input type="submit" name="Submit" value="BUSCAR" class="textonormalcontenido"></td>
+		</form>
+	  </tr>
+	  <tr>
+		<td colspan="3" class="textonormalcontenido">
+    		<hr style="border-top: 1px dashed #8c8b8b; margin:20px 0px;">
+    		Puede acceder a la ubicación de cada farmacia, mostrada en un mapa, pulsando sobre la dirección en los resultados.<br>
+    		Este colegio no se hace responsable de las consultas realizadas en los turnos de guardia con una antelación superior a 30 días
+            <hr style="border-top: 1px dashed #8c8b8b; margin-top:20px;">
+		</td>
+	  </tr>
+    <tr>
+			    <td width="40%">&nbsp;</td>
+				<td class="textonormalcontenido" align="center">
+					<div style="background-color:#00b300; padding:10px 0px; margin:20px 0px;">
+					    <a style="color:white; text-decoration:none;" href="javascript:resultados2026(16,12,2026,4)">VERSIÓN PARA IMPRIMIR</a>
+					</div>
+				</td>
+				<td width="40%">&nbsp;</td>
+			  </tr>		  <tr>
+				<td colspan="3" align="center" class="textonormalcontenido" bgcolor="#F5F5F5">
+					<div style="margin:12px 0px;"><h2>FARMACIAS DE GUARDIA EN CORDOBA EL DÍA 16 DE DICIEMBRE [ Miercoles ]</h2></div></td>
+		  </tr>
+		  <tr>
+				<td colspan="3">&nbsp;</td>
+		    </tr>
+
+		  <tr>
+							<td colspan="3">
+								<table width="100%" border="1" align="center" cellpadding="2" cellspacing="0" bordercolor="#999999" bgcolor="#FFFFFF" class="textosecundario">
+									  <tr>
+										<td colspan="3" bgcolor="#EFEFEF">
+										  <div align="center" class="textosubtitular">FARMACIA DE GUARDIA EN HORARIO <b>DE 9:30 DE LA MAÑANA A 22:00 DE LA NOCHE</b></b></div>
+										</td>
+									  </tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=2" class="direccionfarmacia">LUCANO, 17</a> | <a href='tel:957482404'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957482404"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CASCO ANTIGUO</td>
+														<td class="textofarmacias">&nbsp;Junto a Plaza `El Potro`</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=3" class="direccionfarmacia">CONDE DE GONDOMAR, 2 (ESQUINA TENDILLAS)</a> | <a href='tel:957472620'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957472620"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Plaza de las Tendillas (Centro)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=6" class="direccionfarmacia">MARMOL DE BAÑUELOS, 4</a> | <a href='tel:957474024'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957474024"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Farmacia El Globo (Esquina a Alfonso XIII)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=7" class="direccionfarmacia">AVDA. RONDA TEJARES, 2</a> | <a href='tel:957228227'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957228227"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Esquina con Plaza de Colón</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=14" class="direccionfarmacia">ANGEL DE SAAVEDRA, 4</a> | <a href='tel:957472451'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957472451"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Final Jesús María (frente al Conservatorio de Música)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=24" class="direccionfarmacia">CONCEPCION, 6</a> | <a href='tel:957470272'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957470272"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Farmacia Concepción</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=27" class="direccionfarmacia">AV. DE MEDINA AZAHARA, 29</a> | <a href='tel:957232746'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957232746"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Esquina a Alcalde Sanz Noguer (Junto a Mercadona)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=30" class="direccionfarmacia">RODRIGUEZ MARIN, 8</a> | <a href='tel:957472763'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957472763"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Farmacia de la Espartería (Próxima al Ayuntamiento)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=68" class="direccionfarmacia">HISTORIADOR JAEN MORENTE, 4</a> | <a href='tel:957264242'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957264242"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA VIRGEN DE FATIMA</td>
+														<td class="textofarmacias">&nbsp;Tras la Prisión Provincial</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=194" class="direccionfarmacia">AVENIDA DEL AEROPUERTO 44-46</a> | <a href='tel:957232330'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957232330"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Esquina C/ Escritor Conde de Zamora</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=195" class="direccionfarmacia">CALLE LIBERTADOR MATIAS DELGADO, 2P</a> | <a href='tel:957250235'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957250235"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA SECTOR SUR </td>
+														<td class="textofarmacias">&nbsp;Centro Comercial Parque Guadalquivir</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=205" class="direccionfarmacia">CARRETERA TRASSIERRA, 41</a> | <a href='tel:957610184'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957610184"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA FIGUEROA-TRASSIERRA</td>
+														<td class="textofarmacias">&nbsp;Glorieta Hipercor</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=207" class="direccionfarmacia">DOLORES IBARRURI, 5</a> | <a href='tel:957404043'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957404043"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA TABLERO BAJO</td>
+														<td class="textofarmacias">&nbsp;Farmacia La Sierra 365 (Junto a Carrefour Sierra)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=208" class="direccionfarmacia">AVDA. DE LAS OLLERIAS, 11</a> | <a href='tel:957480686'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957480686"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Esquina a Cuesta de San Cayetano</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=212" class="direccionfarmacia">GLORIETA AMADORA ESQUINA ISLA FORMENTERA</a> | <a href='tel:957462305'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957462305"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA ARROYO DEL MORO</td>
+														<td class="textofarmacias">&nbsp;Frente a Mercadona</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=225" class="direccionfarmacia">INFANTA DOÑA MARIA, 5</a> | <a href='tel:957231324'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957231324"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Frente Iglesia La Inmaculada</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=230" class="direccionfarmacia">GONZALO XIMENEZ DE QUESADA, 19</a> | <a href='tel:957233677'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957233677"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Esquina con Antonio Maura </td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=233" class="direccionfarmacia">AVDA. DEL 28 DE FEBRERO, 4</a> | <a href='tel:957252798'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957252798"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CARLOS III-SAGUNTO</td>
+														<td class="textofarmacias">&nbsp;Frente al Ambulatorio Benito de Baños</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=243" class="direccionfarmacia">CRUZ CONDE, 21</a> | <a href='tel:957475421'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957475421"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Esquina a Ronda de los Tejares</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=249" class="direccionfarmacia">JEREZ, 1</a> | <a href='tel:957293472'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957293472"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA SECTOR SUR</td>
+														<td class="textofarmacias">&nbsp;Junto al Ambulatorio</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=251" class="direccionfarmacia">CARRETERA DE TRASSIERRA, 38</a> | <a href='tel:957273491'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957273491"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA FIGUEROA-TRASSIERRA</td>
+														<td class="textofarmacias">&nbsp;Frente Bar Pireo</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=265" class="direccionfarmacia">JOSE Mª MARTORELL, 4</a> | <a href='tel:957450074'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957450074"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Junto a Zoco Córdoba</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=268" class="direccionfarmacia">AVDA. DE AMERICA, 3</a> | <a href='tel:957472095'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957472095"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Junto al Ambulatorio</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=272" class="direccionfarmacia">ISLA ALEGRANZA, 10</a> | <a href='tel:957467127'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957467127"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA NOREÑA</td>
+														<td class="textofarmacias">&nbsp;Frente Ciclos Chofle</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=273" class="direccionfarmacia">LOPE DE HOCES, 7</a> | <a href='tel:957293570'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957293570"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA PASEO DE LA VICTORIA</td>
+														<td class="textofarmacias">&nbsp;Esq. a Paseo de la Victoria  - Junto a la Zona</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=275" class="direccionfarmacia">HUERTA DEL RECUERO S/N</a> | <a href='tel:957465759'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957465759"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA NOREÑA</td>
+														<td class="textofarmacias">&nbsp;Farmacia Noreña - Junto a Arroyo del Moro</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=276" class="direccionfarmacia">CINCO CABALLEROS, 9</a> | <a href='tel:957252084'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957252084"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CARLOS III-SAGUNTO</td>
+														<td class="textofarmacias">&nbsp;&nbsp;</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=281" class="direccionfarmacia">ESPEJO BLANCAS, 2</a> | <a href='tel:957271235'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957271235"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA SANTA ROSA-VALDEOLLEROS</td>
+														<td class="textofarmacias">&nbsp;Esquina Almogavares (Junto al Ambulatorio)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=287" class="direccionfarmacia">AVDA. DEL BRILLANTE, 58</a> | <a href='tel:957098017'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957098017"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA BRILLANTE</td>
+														<td class="textofarmacias">&nbsp;Farmauto</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=291" class="direccionfarmacia">SAGUNTO, 13</a> | <a href='tel:957250728'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957250728"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CARLOS III-SAGUNTO</td>
+														<td class="textofarmacias">&nbsp;Junto Centro Salud de Lepanto</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=302" class="direccionfarmacia">AVDA.ALMOGAVARES, 46</a> | <a href='tel:957272292'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957272292"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA SANTA ROSA-VALDEOLLEROS</td>
+														<td class="textofarmacias">&nbsp;Junto a Parada Taxi Valdeolleros</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=314" class="direccionfarmacia">AV.BARCELONA ESQ.A PLATERO S.CRUZ</a> | <a href='tel:957256499'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957256499"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA A.BARCELONA-CTRA.MADRID</td>
+														<td class="textofarmacias">&nbsp;&nbsp;</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=321" class="direccionfarmacia">AVDA. VIRGEN DE LOS DOLORES, 23</a> | <a href='tel:957761001'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957761001"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA PARQUE CRUZ CONDE</td>
+														<td class="textofarmacias">&nbsp;Explanada - Junto a Parque Infantil</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=330" class="direccionfarmacia">MURCIA, 4</a> | <a href='tel:957256688'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957256688"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA A.BARCELONA-CTRA.MADRID</td>
+														<td class="textofarmacias">&nbsp;Entre Avda. Barcelona y Ronda de la Manca</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=339" class="direccionfarmacia">AVDA. VIRGEN DE FATIMA, 57</a> | <a href='tel:957252069'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957252069"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA VIRGEN DE FATIMA</td>
+														<td class="textofarmacias">&nbsp;Final de calle</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=341" class="direccionfarmacia">FRANCISCO PIZARRO, 8</a> | <a href='tel:957257676'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957257676"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA FUENSANTA</td>
+														<td class="textofarmacias">&nbsp;Junto al Ambulatorio - Plaza de la Juventud</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=344" class="direccionfarmacia">AVDA. GRAN CAPITAN, 21 </a> | <a href='tel:957474283'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957474283"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CENTRO</td>
+														<td class="textofarmacias">&nbsp;Junto al Corte Ingles</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=347" class="direccionfarmacia">AVDA. REPUBLICA ARGENTINA, 12</a> | <a href='tel:957230128'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957230128"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Pabellones Militares (junto a esquina Medina Azahara)</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=351" class="direccionfarmacia">AVDA. VIRGEN DE FATIMA, 9</a> | <a href='tel:957251366'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957251366"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA VIRGEN DE FATIMA</td>
+														<td class="textofarmacias">&nbsp;&nbsp;</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=353" class="direccionfarmacia">DAMASCO, 21</a> | <a href='tel:957233623'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957233623"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Esquina a Avda. del Aeropuerto</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a id="notificacion" href="../farmacias/ampliada.php?id=362" class="direccionfarmacia">MANUEL DE FALLA, 6</a> | <a href='tel:957275362'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957275362"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA BRILLANTE</td>
+														<td class="textofarmacias">&nbsp;Junto Camping del Brillante</td>
+												</tr>								</table></td>
+						</tr>
+						<tr>
+							<td colspan="3" class="textonormalcontenido"><br></td>
+						</tr><tr>
+							<td colspan="3">
+								<table width="100%" border="1" align="center" cellpadding="2" cellspacing="0" bordercolor="#999999" bgcolor="#FFFFFF" class="textosecundario">
+									  <tr>
+										<td colspan="3"  bgcolor="#EFEFEF">
+										  <div align="center" class="textosubtitular">FARMACIA DE GUARDIA EN HORARIO DE <b>DE 22:00 DE LA NOCHE A 9:30 DEL DIA SIGUIENTE</b></b></div>
+										</td>
+									  </tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a class="direccionfarmacia" id="notificacion" href="../farmacias/ampliada.php?id=259" style="cursor:pointer">AV.JESUS RESCATADO, S/N | <a href='tel:957250083'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957250083"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA A.BARCELONA-CTRA.MADRID</td>
+														<td class="textofarmacias">&nbsp;Mercado del Marrubial</td>
+												</tr><tr>
+														<td class="textofarmacias">
+														&nbsp;<a class="direccionfarmacia" id="notificacion" href="../farmacias/ampliada.php?id=289" style="cursor:pointer">GRAN VIA PARQUE, 59 | <a href='tel:957235284'><i class="fa-solid fa-phone-flip" data-toggle="tooltip" data-placement="right" title="957235284"style="color: green;"></i></a>														</td>
+														<td class="textofarmacias">&nbsp;ZONA CIUDAD JARDIN</td>
+														<td class="textofarmacias">&nbsp;Esquina a Avenida Aeropuerto</td>
+												</tr>								</table></td>
+						</tr>
+						<tr>
+							<td colspan="3"><br></td>
+						</tr>	</table>

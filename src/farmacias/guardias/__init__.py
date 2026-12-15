@@ -17,11 +17,26 @@ from ..errors import CLIError, UsageError
 from ..territorio import PROVINCIAS
 from ..territorio import buscar_municipio, provincia_de_municipio
 from ..territorio import provincia as buscar_provincia
-from . import asturias, castellon, cgcof, cofcam, madrid
-from .comun import MADRID, FormatoDesconocido, SinCobertura, hoy
+from . import (
+    alava, alicante, asturias, avila, balears, bizkaia, caceres, cantabria, castellon, cgcof, cofcam, cordoba,
+    coruna, gipuzkoa, girona, huelva, huesca, jaen, lleida, madrid, murcia, navarra, pontevedra, segovia,
+    soria, tarragona, tenerife, teruel, valencia, valladolid, vcomm, zamora)
+from .comun import HORAS_SUPUESTAS, MADRID, FormatoDesconocido, SinCobertura, hoy
 
-ADAPTADORES: list[ModuleType] = [cgcof, cofcam, madrid, castellon, asturias]
+ADAPTADORES: list[ModuleType] = [
+    cgcof, cofcam, vcomm, madrid, castellon, asturias, alava, alicante, avila, balears, bizkaia, caceres,
+    cantabria, cordoba, coruna, gipuzkoa, girona, huelva, huesca, jaen, lleida, murcia, navarra, pontevedra,
+    segovia, soria, tarragona, tenerife, teruel, valencia, valladolid, zamora]
 POR_PROVINCIA: dict[str, ModuleType] = {cod: m for m in ADAPTADORES for cod in m.PROVINCIAS}
+
+# Provincias sin adaptador en las que se sabe por qué.
+MOTIVOS = {
+    "08": "La web de guardias de Barcelona rechaza las consultas automáticas.",
+    "18": "Granada publica un PDF por localidad, con excepciones en texto libre, que no se puede leer con seguridad.",
+    "24": "El servicio de guardias de León no respondía cuando se estudió (15/12/2026) y todavía no se puede leer.",
+    "27": "El buscador de Lugo exige un captcha, y esta herramienta no los resuelve.",
+    "34": "Palencia publica un PDF por zona que no se puede leer con seguridad.",
+}
 
 # Antes de esta hora siguen abiertas guardias que empezaron ayer (los turnos cambian entre las 9:00 y las 10:00).
 HORA_CAMBIO_TURNO = dt.time(10, 0)
@@ -62,7 +77,7 @@ def guardia(provincia: str | None = None, fecha: str | None = None, municipio: s
         "guardias_url": p["guardias_url"],
     }
     modulo = POR_PROVINCIA.get(p["codigo"])
-    motivo = "Todavía no leo los turnos de esta provincia."
+    motivo = MOTIVOS.get(p["codigo"], "Todavía no leo los turnos de esta provincia.")
     if modulo is not None:
         try:
             r = modulo.consultar(p, dia, municipio, transport=transport)
@@ -84,6 +99,9 @@ def guardia(provincia: str | None = None, fecha: str | None = None, municipio: s
             if dia == ahora.date():
                 for f in farmacias:
                     f["abierta_ahora"] = _abierta(f, ahora)
+            if HORAS_SUPUESTAS not in avisos and any(
+                    f["tipo"] == "presencial" and not f["horario"]["inicio"] for f in farmacias):
+                avisos.append(HORAS_SUPUESTAS)
             if not farmacias:
                 avisos.insert(0, "La fuente oficial no lista ninguna farmacia de guardia para esta consulta. "
                                  "Comprueba el municipio y la fecha, o consulta guardias_url.")
@@ -132,8 +150,17 @@ def _de_ayer_aun_abiertas(modulo: ModuleType, p: dict[str, str], dia: dt.date, m
     except CLIError as e:
         return [], ("No he podido leer las guardias que empezaron ayer y pueden seguir abiertas ahora "
                     f"({e.message}). Puede faltar la de esta noche: consulta guardias_url o llama antes.")
-    return [f for f in r["farmacias"]
-            if f["horario"]["fin"] and dt.datetime.fromisoformat(f["horario"]["fin"]) > ahora], None
+    out = []
+    for f in r["farmacias"]:
+        h = f["horario"]
+        if h["fin"]:
+            if dt.datetime.fromisoformat(h["fin"]) > ahora:
+                out.append(f)
+        elif not (h["texto"] or "").lower().startswith("diurn"):
+            # Sin hora de fin no se puede descartar: mejor enseñarla diciendo de qué día es.
+            h["texto"] = f"{h['texto'] or 'Sin horario'} (guardia que empezó el {dia - dt.timedelta(days=1)})"
+            out.append(f)
+    return out, None
 
 
 def provincias() -> dict[str, Any]:

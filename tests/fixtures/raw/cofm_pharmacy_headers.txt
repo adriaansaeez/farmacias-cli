@@ -1,0 +1,15 @@
+HTTP/2 200 
+date: Tue, 15 Dec 2026 15:40:04 GMT
+content-type: application/javascript;charset=UTF-8
+cache-control: public, max-age=31557600, must-revalidate
+expires: Fri, 26 Nov 2027 21:47:10 GMT
+vary: Accept-Encoding
+accept-ranges: bytes
+etag: W/"69809-1793799526000"
+last-modified: Wed, 04 Nov 2026 13:38:46 GMT
+content-encoding: gzip
+age: 1641174
+cf-cache-status: HIT
+server: cloudflare
+cf-ray: a6a68b716b16713d-MAD
+

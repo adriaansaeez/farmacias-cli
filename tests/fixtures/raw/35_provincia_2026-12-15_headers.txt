@@ -1,0 +1,20 @@
+HTTP/2 200 
+date: Tue, 15 Dec 2026 15:41:16 GMT
+content-type: application/json; charset=UTF-8
+set-cookie: AWSALB=OMITIDO; Expires=Tue, 22 Dec 2026 15:41:15 GMT; Path=/
+set-cookie: AWSALBCORS=OMITIDO; Expires=Tue, 22 Dec 2026 15:41:15 GMT; Path=/; SameSite=None; Secure
+server: Apache
+pragma: no-cache
+x-robots-tag: noindex
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: frame-ancestors 'self';
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=0, no-store, private
+set-cookie: PHPSESSID=OMITIDO; path=/
+x-xss-protection: 1; mode=block
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+referrer-policy: no-referrer-when-downgrade
+
