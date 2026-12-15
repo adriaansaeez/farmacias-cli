@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+X-Powered-By: Servlet/3.0 JSP/2.2 (GlassFish Server Open Source Edition 3.1.2.2 Java/Oracle Corporation/1.7)
+Server: GlassFish Server Open Source Edition 3.1.2.2
+Content-Type: application/json;charset=ISO-8859-1
+Transfer-Encoding: chunked
+Date: Tue, 15 Dec 2026 15:41:13 GMT
+

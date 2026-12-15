@@ -1,0 +1,14 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 15 Dec 2026 15:41:18 GMT
+content-type: text/html; charset=UTF-8
+content-length: 25888
+x-powered-by: PHP/7.4.33
+permissions-policy: private-state-token-redemption=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com"), private-state-token-issuance=(self "https://www.google.com" "https://www.gstatic.com" "https://recaptcha.net" "https://challenges.cloudflare.com" "https://hcaptcha.com")
+link: <https://www.cofbizkaia.eus/wp-json/>; rel="https://api.w.org/"
+set-cookie: __wpdm_client=OMITIDO; path=/; domain=www.cofbizkaia.eus; secure; HttpOnly
+vary: Accept-Encoding
+content-encoding: gzip
+referrer-policy: no-referrer-when-downgrade
+x-powered-by: PleskLin
+

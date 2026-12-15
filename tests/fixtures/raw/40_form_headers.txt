@@ -1,0 +1,12 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 15 Dec 2026 15:27:01 GMT
+content-type: text/html; charset=UTF-8
+x-powered-by: PHP/8.4.28
+x-ua-compatible: IE=edge
+link: <https://cofsegovia.com/wp-json/>; rel="https://api.w.org/", <https://cofsegovia.com/wp-json/wp/v2/pages/297>; rel="alternate"; title="JSON"; type="application/json", <https://cofsegovia.com/?p=297>; rel=shortlink
+x-tec-api-version: v1
+x-tec-api-root: https://cofsegovia.com/wp-json/tribe/events/v1/
+x-tec-api-origin: https://cofsegovia.com
+x-powered-by: PleskLin
+

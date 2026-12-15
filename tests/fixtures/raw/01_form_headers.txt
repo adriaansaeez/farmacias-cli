@@ -1,0 +1,12 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 15 Dec 2026 15:27:02 GMT
+content-type: text/html; charset=UTF-8
+vary: Accept-Encoding
+x-cache-enabled: True
+link: <https://cofalava.org/?p=62237>; rel=shortlink
+x-httpd-modphp: 1
+host-header: 8441280b0c35cbc1147f8ba998a563a7
+x-proxy-cache: HIT
+content-encoding: gzip
+

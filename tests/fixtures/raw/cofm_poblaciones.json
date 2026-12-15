@@ -1,0 +1,541 @@
+[ {
+  "identificador" : "ACEBEDA, LA",
+  "nombre" : "ACEBEDA, LA"
+}, {
+  "identificador" : "AJALVIR",
+  "nombre" : "AJALVIR"
+}, {
+  "identificador" : "ALAMEDA DEL VALLE",
+  "nombre" : "ALAMEDA DEL VALLE"
+}, {
+  "identificador" : "ÁLAMO, EL",
+  "nombre" : "ÁLAMO, EL"
+}, {
+  "identificador" : "ALCALÁ DE HENARES",
+  "nombre" : "ALCALÁ DE HENARES"
+}, {
+  "identificador" : "ALCOBENDAS",
+  "nombre" : "ALCOBENDAS"
+}, {
+  "identificador" : "ALCORCÓN",
+  "nombre" : "ALCORCÓN"
+}, {
+  "identificador" : "ALDEA DEL FRESNO",
+  "nombre" : "ALDEA DEL FRESNO"
+}, {
+  "identificador" : "ALGETE",
+  "nombre" : "ALGETE"
+}, {
+  "identificador" : "ALPEDRETE",
+  "nombre" : "ALPEDRETE"
+}, {
+  "identificador" : "AMBITE",
+  "nombre" : "AMBITE"
+}, {
+  "identificador" : "ANCHUELO",
+  "nombre" : "ANCHUELO"
+}, {
+  "identificador" : "ARANJUEZ",
+  "nombre" : "ARANJUEZ"
+}, {
+  "identificador" : "ARGANDA DEL REY",
+  "nombre" : "ARGANDA DEL REY"
+}, {
+  "identificador" : "ARROYOMOLINOS",
+  "nombre" : "ARROYOMOLINOS"
+}, {
+  "identificador" : "ATAZAR, EL",
+  "nombre" : "ATAZAR, EL"
+}, {
+  "identificador" : "BATRES",
+  "nombre" : "BATRES"
+}, {
+  "identificador" : "BECERRIL DE LA SIERRA",
+  "nombre" : "BECERRIL DE LA SIERRA"
+}, {
+  "identificador" : "BELMONTE DE TAJO",
+  "nombre" : "BELMONTE DE TAJO"
+}, {
+  "identificador" : "BERRUECO, EL",
+  "nombre" : "BERRUECO, EL"
+}, {
+  "identificador" : "BERZOSA DEL LOZOYA",
+  "nombre" : "BERZOSA DEL LOZOYA"
+}, {
+  "identificador" : "BOADILLA DEL MONTE",
+  "nombre" : "BOADILLA DEL MONTE"
+}, {
+  "identificador" : "BOALO, EL",
+  "nombre" : "BOALO, EL"
+}, {
+  "identificador" : "BRAOJOS",
+  "nombre" : "BRAOJOS"
+}, {
+  "identificador" : "BREA DE TAJO",
+  "nombre" : "BREA DE TAJO"
+}, {
+  "identificador" : "BRUNETE",
+  "nombre" : "BRUNETE"
+}, {
+  "identificador" : "BUITRAGO DEL LOZOYA",
+  "nombre" : "BUITRAGO DEL LOZOYA"
+}, {
+  "identificador" : "BUSTARVIEJO",
+  "nombre" : "BUSTARVIEJO"
+}, {
+  "identificador" : "CABANILLAS DE LA SIERRA",
+  "nombre" : "CABANILLAS DE LA SIERRA"
+}, {
+  "identificador" : "CABRERA, LA",
+  "nombre" : "CABRERA, LA"
+}, {
+  "identificador" : "CADALSO DE LOS VIDRIOS",
+  "nombre" : "CADALSO DE LOS VIDRIOS"
+}, {
+  "identificador" : "CAMARMA DE ESTERUELAS",
+  "nombre" : "CAMARMA DE ESTERUELAS"
+}, {
+  "identificador" : "CAMPO REAL",
+  "nombre" : "CAMPO REAL"
+}, {
+  "identificador" : "CANENCIA",
+  "nombre" : "CANENCIA"
+}, {
+  "identificador" : "CARABAÑA",
+  "nombre" : "CARABAÑA"
+}, {
+  "identificador" : "CASARRUBUELOS",
+  "nombre" : "CASARRUBUELOS"
+}, {
+  "identificador" : "CENICIENTOS",
+  "nombre" : "CENICIENTOS"
+}, {
+  "identificador" : "CERCEDILLA",
+  "nombre" : "CERCEDILLA"
+}, {
+  "identificador" : "CERVERA DE BUITRAGO",
+  "nombre" : "CERVERA DE BUITRAGO"
+}, {
+  "identificador" : "CHAPINERÍA",
+  "nombre" : "CHAPINERÍA"
+}, {
+  "identificador" : "CHINCHÓN",
+  "nombre" : "CHINCHÓN"
+}, {
+  "identificador" : "CIEMPOZUELOS",
+  "nombre" : "CIEMPOZUELOS"
+}, {
+  "identificador" : "COBEÑA",
+  "nombre" : "COBEÑA"
+}, {
+  "identificador" : "COLLADO MEDIANO",
+  "nombre" : "COLLADO MEDIANO"
+}, {
+  "identificador" : "COLLADO VILLALBA",
+  "nombre" : "COLLADO VILLALBA"
+}, {
+  "identificador" : "COLMENAR DE OREJA",
+  "nombre" : "COLMENAR DE OREJA"
+}, {
+  "identificador" : "COLMENAR DEL ARROYO",
+  "nombre" : "COLMENAR DEL ARROYO"
+}, {
+  "identificador" : "COLMENAR VIEJO",
+  "nombre" : "COLMENAR VIEJO"
+}, {
+  "identificador" : "COLMENAREJO",
+  "nombre" : "COLMENAREJO"
+}, {
+  "identificador" : "CORPA",
+  "nombre" : "CORPA"
+}, {
+  "identificador" : "COSLADA",
+  "nombre" : "COSLADA"
+}, {
+  "identificador" : "CUBAS DE LA SAGRA",
+  "nombre" : "CUBAS DE LA SAGRA"
+}, {
+  "identificador" : "DAGANZO DE ARRIBA",
+  "nombre" : "DAGANZO DE ARRIBA"
+}, {
+  "identificador" : "ESCORIAL, EL",
+  "nombre" : "ESCORIAL, EL"
+}, {
+  "identificador" : "ESTREMERA",
+  "nombre" : "ESTREMERA"
+}, {
+  "identificador" : "FRESNEDILLAS DE LA OLIVA",
+  "nombre" : "FRESNEDILLAS DE LA OLIVA"
+}, {
+  "identificador" : "FRESNO DE TOROTE",
+  "nombre" : "FRESNO DE TOROTE"
+}, {
+  "identificador" : "FUENLABRADA",
+  "nombre" : "FUENLABRADA"
+}, {
+  "identificador" : "FUENTE EL SAZ DE JARAMA",
+  "nombre" : "FUENTE EL SAZ DE JARAMA"
+}, {
+  "identificador" : "FUENTIDUEÑA DE TAJO",
+  "nombre" : "FUENTIDUEÑA DE TAJO"
+}, {
+  "identificador" : "GALAPAGAR",
+  "nombre" : "GALAPAGAR"
+}, {
+  "identificador" : "GARGANTA DE LOS MONTES",
+  "nombre" : "GARGANTA DE LOS MONTES"
+}, {
+  "identificador" : "GARGANTILLA DEL LOZOYA Y PINILLA DE BUITRAGO",
+  "nombre" : "GARGANTILLA DEL LOZOYA Y PINILLA DE BUITRAGO"
+}, {
+  "identificador" : "GASCONES",
+  "nombre" : "GASCONES"
+}, {
+  "identificador" : "GETAFE",
+  "nombre" : "GETAFE"
+}, {
+  "identificador" : "GRIÑÓN",
+  "nombre" : "GRIÑÓN"
+}, {
+  "identificador" : "GUADALIX DE LA SIERRA",
+  "nombre" : "GUADALIX DE LA SIERRA"
+}, {
+  "identificador" : "GUADARRAMA",
+  "nombre" : "GUADARRAMA"
+}, {
+  "identificador" : "HIRUELA, LA",
+  "nombre" : "HIRUELA, LA"
+}, {
+  "identificador" : "HORCAJO DE LA SIERRA-AOSLOS",
+  "nombre" : "HORCAJO DE LA SIERRA-AOSLOS"
+}, {
+  "identificador" : "HORCAJUELO DE LA SIERRA",
+  "nombre" : "HORCAJUELO DE LA SIERRA"
+}, {
+  "identificador" : "HOYO DE MANZANARES",
+  "nombre" : "HOYO DE MANZANARES"
+}, {
+  "identificador" : "HUMANES DE MADRID",
+  "nombre" : "HUMANES DE MADRID"
+}, {
+  "identificador" : "LAS ROZAS",
+  "nombre" : "LAS ROZAS"
+}, {
+  "identificador" : "LEGANÉS",
+  "nombre" : "LEGANÉS"
+}, {
+  "identificador" : "LOECHES",
+  "nombre" : "LOECHES"
+}, {
+  "identificador" : "LOZOYA",
+  "nombre" : "LOZOYA"
+}, {
+  "identificador" : "LOZOYUELA-NAVAS-SIETEIGLESIAS",
+  "nombre" : "LOZOYUELA-NAVAS-SIETEIGLESIAS"
+}, {
+  "identificador" : "MADARCOS",
+  "nombre" : "MADARCOS"
+}, {
+  "identificador" : "MADRID",
+  "nombre" : "MADRID"
+}, {
+  "identificador" : "MAJADAHONDA",
+  "nombre" : "MAJADAHONDA"
+}, {
+  "identificador" : "MANZANARES EL REAL",
+  "nombre" : "MANZANARES EL REAL"
+}, {
+  "identificador" : "MECO",
+  "nombre" : "MECO"
+}, {
+  "identificador" : "MEJORADA DEL CAMPO",
+  "nombre" : "MEJORADA DEL CAMPO"
+}, {
+  "identificador" : "MIRAFLORES DE LA SIERRA",
+  "nombre" : "MIRAFLORES DE LA SIERRA"
+}, {
+  "identificador" : "MOLAR, EL",
+  "nombre" : "MOLAR, EL"
+}, {
+  "identificador" : "MOLINOS, LOS",
+  "nombre" : "MOLINOS, LOS"
+}, {
+  "identificador" : "MONTEJO DE LA SIERRA",
+  "nombre" : "MONTEJO DE LA SIERRA"
+}, {
+  "identificador" : "MORALEJA DE ENMEDIO",
+  "nombre" : "MORALEJA DE ENMEDIO"
+}, {
+  "identificador" : "MORALZARZAL",
+  "nombre" : "MORALZARZAL"
+}, {
+  "identificador" : "MORATA DE TAJUÑA",
+  "nombre" : "MORATA DE TAJUÑA"
+}, {
+  "identificador" : "MÓSTOLES",
+  "nombre" : "MÓSTOLES"
+}, {
+  "identificador" : "NAVACERRADA",
+  "nombre" : "NAVACERRADA"
+}, {
+  "identificador" : "NAVALAFUENTE",
+  "nombre" : "NAVALAFUENTE"
+}, {
+  "identificador" : "NAVALAGAMELLA",
+  "nombre" : "NAVALAGAMELLA"
+}, {
+  "identificador" : "NAVALCARNERO",
+  "nombre" : "NAVALCARNERO"
+}, {
+  "identificador" : "NAVARREDONDA Y SAN MAMÉS",
+  "nombre" : "NAVARREDONDA Y SAN MAMÉS"
+}, {
+  "identificador" : "NAVAS DEL REY",
+  "nombre" : "NAVAS DEL REY"
+}, {
+  "identificador" : "NUEVO BAZTÁN",
+  "nombre" : "NUEVO BAZTÁN"
+}, {
+  "identificador" : "OLMEDA DE LAS FUENTES",
+  "nombre" : "OLMEDA DE LAS FUENTES"
+}, {
+  "identificador" : "ORUSCO DE TAJUÑA",
+  "nombre" : "ORUSCO DE TAJUÑA"
+}, {
+  "identificador" : "PARACUELLOS DE JARAMA",
+  "nombre" : "PARACUELLOS DE JARAMA"
+}, {
+  "identificador" : "PARLA",
+  "nombre" : "PARLA"
+}, {
+  "identificador" : "PATONES",
+  "nombre" : "PATONES"
+}, {
+  "identificador" : "PEDREZUELA",
+  "nombre" : "PEDREZUELA"
+}, {
+  "identificador" : "PELAYOS DE LA PRESA",
+  "nombre" : "PELAYOS DE LA PRESA"
+}, {
+  "identificador" : "PERALES DE TAJUÑA",
+  "nombre" : "PERALES DE TAJUÑA"
+}, {
+  "identificador" : "PEZUELA DE LAS TORRES",
+  "nombre" : "PEZUELA DE LAS TORRES"
+}, {
+  "identificador" : "PINILLA DEL VALLE",
+  "nombre" : "PINILLA DEL VALLE"
+}, {
+  "identificador" : "PINTO",
+  "nombre" : "PINTO"
+}, {
+  "identificador" : "PIÑUÉCAR-GANDULLAS",
+  "nombre" : "PIÑUÉCAR-GANDULLAS"
+}, {
+  "identificador" : "POZUELO DE ALARCÓN",
+  "nombre" : "POZUELO DE ALARCÓN"
+}, {
+  "identificador" : "POZUELO DEL REY",
+  "nombre" : "POZUELO DEL REY"
+}, {
+  "identificador" : "PRÁDENA DEL RINCÓN",
+  "nombre" : "PRÁDENA DEL RINCÓN"
+}, {
+  "identificador" : "PUEBLA DE LA SIERRA",
+  "nombre" : "PUEBLA DE LA SIERRA"
+}, {
+  "identificador" : "PUENTES VIEJAS",
+  "nombre" : "PUENTES VIEJAS"
+}, {
+  "identificador" : "QUIJORNA",
+  "nombre" : "QUIJORNA"
+}, {
+  "identificador" : "RASCAFRÍA",
+  "nombre" : "RASCAFRÍA"
+}, {
+  "identificador" : "REDUEÑA",
+  "nombre" : "REDUEÑA"
+}, {
+  "identificador" : "RIBATEJADA",
+  "nombre" : "RIBATEJADA"
+}, {
+  "identificador" : "RIVAS-VACIAMADRID",
+  "nombre" : "RIVAS-VACIAMADRID"
+}, {
+  "identificador" : "ROBLEDILLO DE LA JARA",
+  "nombre" : "ROBLEDILLO DE LA JARA"
+}, {
+  "identificador" : "ROBLEDO DE CHAVELA",
+  "nombre" : "ROBLEDO DE CHAVELA"
+}, {
+  "identificador" : "ROBREGORDO",
+  "nombre" : "ROBREGORDO"
+}, {
+  "identificador" : "ROZAS DE MADRID, LAS",
+  "nombre" : "ROZAS DE MADRID, LAS"
+}, {
+  "identificador" : "ROZAS DE PUERTO REAL",
+  "nombre" : "ROZAS DE PUERTO REAL"
+}, {
+  "identificador" : "SAN AGUSTÍN DEL GUADALIX",
+  "nombre" : "SAN AGUSTÍN DEL GUADALIX"
+}, {
+  "identificador" : "SAN FERNANDO DE HENARES",
+  "nombre" : "SAN FERNANDO DE HENARES"
+}, {
+  "identificador" : "SAN LORENZO DE EL ESCORIAL",
+  "nombre" : "SAN LORENZO DE EL ESCORIAL"
+}, {
+  "identificador" : "SAN MARTÍN DE LA VEGA",
+  "nombre" : "SAN MARTÍN DE LA VEGA"
+}, {
+  "identificador" : "SAN MARTÍN DE VALDEIGLESIAS",
+  "nombre" : "SAN MARTÍN DE VALDEIGLESIAS"
+}, {
+  "identificador" : "SAN SEBASTIÁN DE LOS REYES",
+  "nombre" : "SAN SEBASTIÁN DE LOS REYES"
+}, {
+  "identificador" : "SANTA MARÍA DE LA ALAMEDA",
+  "nombre" : "SANTA MARÍA DE LA ALAMEDA"
+}, {
+  "identificador" : "SANTORCAZ",
+  "nombre" : "SANTORCAZ"
+}, {
+  "identificador" : "SANTOS DE LA HUMOSA, LOS",
+  "nombre" : "SANTOS DE LA HUMOSA, LOS"
+}, {
+  "identificador" : "SERNA DEL MONTE, LA",
+  "nombre" : "SERNA DEL MONTE, LA"
+}, {
+  "identificador" : "SERRANILLOS DEL VALLE",
+  "nombre" : "SERRANILLOS DEL VALLE"
+}, {
+  "identificador" : "SEVILLA LA NUEVA",
+  "nombre" : "SEVILLA LA NUEVA"
+}, {
+  "identificador" : "SOMOSIERRA",
+  "nombre" : "SOMOSIERRA"
+}, {
+  "identificador" : "SOTO DEL REAL",
+  "nombre" : "SOTO DEL REAL"
+}, {
+  "identificador" : "TALAMANCA DE JARAMA",
+  "nombre" : "TALAMANCA DE JARAMA"
+}, {
+  "identificador" : "TIELMES",
+  "nombre" : "TIELMES"
+}, {
+  "identificador" : "TITULCIA",
+  "nombre" : "TITULCIA"
+}, {
+  "identificador" : "TORREJÓN DE ARDOZ",
+  "nombre" : "TORREJÓN DE ARDOZ"
+}, {
+  "identificador" : "TORREJÓN DE LA CALZADA",
+  "nombre" : "TORREJÓN DE LA CALZADA"
+}, {
+  "identificador" : "TORREJÓN DE VELASCO",
+  "nombre" : "TORREJÓN DE VELASCO"
+}, {
+  "identificador" : "TORRELAGUNA",
+  "nombre" : "TORRELAGUNA"
+}, {
+  "identificador" : "TORRELODONES",
+  "nombre" : "TORRELODONES"
+}, {
+  "identificador" : "TORREMOCHA DE JARAMA",
+  "nombre" : "TORREMOCHA DE JARAMA"
+}, {
+  "identificador" : "TORRES DE LA ALAMEDA",
+  "nombre" : "TORRES DE LA ALAMEDA"
+}, {
+  "identificador" : "TRES CANTOS",
+  "nombre" : "TRES CANTOS"
+}, {
+  "identificador" : "VALDARACETE",
+  "nombre" : "VALDARACETE"
+}, {
+  "identificador" : "VALDEAVERO",
+  "nombre" : "VALDEAVERO"
+}, {
+  "identificador" : "VALDELAGUNA",
+  "nombre" : "VALDELAGUNA"
+}, {
+  "identificador" : "VALDEMANCO",
+  "nombre" : "VALDEMANCO"
+}, {
+  "identificador" : "VALDEMAQUEDA",
+  "nombre" : "VALDEMAQUEDA"
+}, {
+  "identificador" : "VALDEMORILLO",
+  "nombre" : "VALDEMORILLO"
+}, {
+  "identificador" : "VALDEMORO",
+  "nombre" : "VALDEMORO"
+}, {
+  "identificador" : "VALDEOLMOS-ALALPARDO",
+  "nombre" : "VALDEOLMOS-ALALPARDO"
+}, {
+  "identificador" : "VALDEPIÉLAGOS",
+  "nombre" : "VALDEPIÉLAGOS"
+}, {
+  "identificador" : "VALDETORRES DE JARAMA",
+  "nombre" : "VALDETORRES DE JARAMA"
+}, {
+  "identificador" : "VALDILECHA",
+  "nombre" : "VALDILECHA"
+}, {
+  "identificador" : "VALVERDE DE ALCALÁ",
+  "nombre" : "VALVERDE DE ALCALÁ"
+}, {
+  "identificador" : "VELILLA DE SAN ANTONIO",
+  "nombre" : "VELILLA DE SAN ANTONIO"
+}, {
+  "identificador" : "VELLÓN, EL",
+  "nombre" : "VELLÓN, EL"
+}, {
+  "identificador" : "VENTURADA",
+  "nombre" : "VENTURADA"
+}, {
+  "identificador" : "VILLA DEL PRADO",
+  "nombre" : "VILLA DEL PRADO"
+}, {
+  "identificador" : "VILLACONEJOS",
+  "nombre" : "VILLACONEJOS"
+}, {
+  "identificador" : "VILLALBILLA",
+  "nombre" : "VILLALBILLA"
+}, {
+  "identificador" : "VILLAMANRIQUE DE TAJO",
+  "nombre" : "VILLAMANRIQUE DE TAJO"
+}, {
+  "identificador" : "VILLAMANTA",
+  "nombre" : "VILLAMANTA"
+}, {
+  "identificador" : "VILLAMANTILLA",
+  "nombre" : "VILLAMANTILLA"
+}, {
+  "identificador" : "VILLANUEVA DE LA CAÑADA",
+  "nombre" : "VILLANUEVA DE LA CAÑADA"
+}, {
+  "identificador" : "VILLANUEVA DE PERALES",
+  "nombre" : "VILLANUEVA DE PERALES"
+}, {
+  "identificador" : "VILLANUEVA DEL PARDILLO",
+  "nombre" : "VILLANUEVA DEL PARDILLO"
+}, {
+  "identificador" : "VILLAR DEL OLMO",
+  "nombre" : "VILLAR DEL OLMO"
+}, {
+  "identificador" : "VILLAREJO DE SALVANÉS",
+  "nombre" : "VILLAREJO DE SALVANÉS"
+}, {
+  "identificador" : "VILLAVICIOSA DE ODÓN",
+  "nombre" : "VILLAVICIOSA DE ODÓN"
+}, {
+  "identificador" : "VILLAVIEJA DEL LOZOYA",
+  "nombre" : "VILLAVIEJA DEL LOZOYA"
+}, {
+  "identificador" : "ZARZALEJO",
+  "nombre" : "ZARZALEJO"
+} ]

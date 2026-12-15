@@ -27,3 +27,27 @@ Dificultad: fácil = petición directa con farmacias en la respuesta; media = fu
 | 46 | Valencia | GET, HTML | dirección, teléfono, horario, coordenadas | sí, con hora | media |
 
 Motores compartidos: Almería y Sevilla (`vcomm-buscador-farmacias`); Cádiz y Ourense (`wp-json/vcomm/v1`); Jaén y Granada (ASP con PDF).
+
+## Tanda 2
+
+| Cód. | Provincia | Método | Campos | Otras fechas | Dificultad |
+|---|---|---|---|---|---|
+| 01 | Álava | GET, JSON anual embebido en el HTML (6,5 MB) | nombre, dirección, teléfono, horario, coordenadas | sí | fácil |
+| 10 | Cáceres | POST con token y cookies, HTML | nombre, dirección, teléfono, horario, coordenadas; abiertas ahora, sin marca de guardia | no | media |
+| 20 | Gipuzkoa | POST JSON | nombre, dirección, teléfono, horario, coordenadas | sí | fácil |
+| 22 | Huesca | POST, JSON | nombre, dirección, teléfono, coordenadas | sí | fácil |
+| 24 | León | POST, HTML | sin datos: el servicio no respondió | sí, según el formulario | pendiente |
+| 30 | Murcia | GET, JSON de toda la Región | nombre, dirección, teléfono, horario, UTM | una petición por farmacia | media |
+| 31 | Navarra | ASP.NET, HTML | nombre, dirección, teléfono, horario, presencial | sí | fácil |
+| 34 | Palencia | PDF por zona | nombre, dirección (capital) | las del PDF | difícil |
+| 35 | Las Palmas | POST con nonce, JSON (vcomm nuevo) | nombre, dirección, teléfono, inicio y fin, coordenadas | sí | fácil |
+| 38 | Santa Cruz de Tenerife | PDF con texto, por zona y mes | nombre, dirección, teléfono, horario | sí, por mes | media |
+| 39 | Cantabria | GET, JSON anual por zona | nombre, dirección, horario, teléfono aparte | sí | fácil |
+| 40 | Segovia | PDF | nombre, dirección, teléfono (capital) | las del PDF | difícil |
+| 42 | Soria | GET, HTML de toda la provincia | municipio, dirección, tipo de horario; sin nombre | sí | fácil |
+| 44 | Teruel | GET, HTML | nombre, localidad, distancia; sin dirección | sí | fácil |
+| 47 | Valladolid | ASP.NET, datos en JavaScript | nombre, dirección, teléfono, coordenadas | sí | fácil |
+| 48 | Bizkaia | GET, HTML | nombre, dirección, teléfono, horario | sí | fácil |
+| 49 | Zamora | POST, HTML mensual | nombre, dirección, teléfono, diurna o nocturna; solo la capital | sí | media |
+| - | Comunidad de Madrid (COFM) | GET, JSON | dirección, teléfono, guardia, coordenadas; sin nombre | no | fácil |
+| - | Castellón | POST, JSON | nombre, dirección, teléfono, horario, coordenadas | sí | fácil |

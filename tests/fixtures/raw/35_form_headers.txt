@@ -1,0 +1,19 @@
+HTTP/2 200 
+content-type: text/html; charset=UTF-8
+date: Tue, 15 Dec 2026 15:27:03 GMT
+x-content-type-options: nosniff
+referrer-policy: no-referrer-when-downgrade
+set-cookie: AWSALB=OMITIDO; Expires=Tue, 22 Dec 2026 15:27:03 GMT; Path=/
+set-cookie: AWSALBCORS=OMITIDO; Expires=Tue, 22 Dec 2026 15:27:03 GMT; Path=/; SameSite=None
+server: Apache
+cache-control: max-age=3, must-revalidate
+content-encoding: gzip
+last-modified: Tue, 15 Dec 2026 15:14:32 GMT
+x-xss-protection: 1; mode=block
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding,Cookie
+x-cache: Miss from cloudfront
+via: 1.1 979084a90b32fe3f5fdc377fb6e67b76.cloudfront.net (CloudFront)
+x-amz-cf-pop: IAD89-P1
+x-amz-cf-id: OsySf_JGUyUrO61ySSJ8DhoQQ_brGWPvoVDxZSbOVNK3jRFe89Xx2g==
+

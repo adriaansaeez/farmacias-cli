@@ -1,0 +1,10 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 15 Dec 2026 15:42:26 GMT
+content-type: application/pdf
+content-length: 1263401
+last-modified: Tue, 15 Sep 2026 07:35:53 GMT
+etag: "6aa8f559-134729"
+x-powered-by: PleskLin
+accept-ranges: bytes
+

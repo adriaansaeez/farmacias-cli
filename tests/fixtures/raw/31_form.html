@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta name="description" content="&lt;%= Resources.EntradillasYTitulos.FarmaciasDeGuardiaNavarra%>" /><link href="/FarmaciasGuardia/Content/themes/base/jquery-ui.min.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/bootstrap.min.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/themes/base/autocomplete.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/DataTables/css/responsive.bootstrap.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/DGSDataTable.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/Fonts.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/Site.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/Check.css" rel="stylesheet"/>
+<script src="/FarmaciasGuardia/Scripts/jquery-3.7.1.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/moment.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/moment-with-locales.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/jquery.dataTables.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/dataTables.responsive.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/responsive.bootstrap.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/dataTables.buttons.min.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/dataTableDefault.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/ordenacionEspecial.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/datatableMoment.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/dataTables.checkboxes.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/jquery-ui-1.14.1.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/bootstrap.bundle.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/Varios.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/session-timeout.js"></script>
+
+    <script type="text/javascript">
+        var contLoading;
+        var vieneDeCta;
+
+        $.sessionTimeout({
+            keepAlive: false,
+            redirUrl: getAbsolutePath() + 'Otros/SesionCaducada.aspx',
+            warnAfter: 0,
+            redirAfter: 1000000
+        });
+
+        $(document).ready(function () {
+            LoadAutoComplete();
+            ObtenerLocalizacion();
+        });
+
+        $(document).ready(function () {
+            if (typeof (Sys) !== 'undefined') {
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            }
+            function EndRequestHandler(sender, args) {
+                LoadAutoComplete();
+                ObtenerLocalizacion();
+            }
+
+            if (typeof (Storage) !== "undefined") {
+                vieneDeCta = "ctaFarmaciaDeGuardia.aspx";
+                localStorage.setItem("vieneDeCta", JSON.stringify(vieneDeCta));
+                var prueba = JSON.parse(localStorage.getItem("vieneDeCta"));
+                $("#ctl00_cphCuerpoPagina_hidVieneDe").val(prueba);
+            }
+        });
+
+        function LoadAutoComplete() {
+            $("#ctl00_cphCuerpoPagina_txtNombreLocalidad").autocomplete({
+                source: function (request, response) {
+                    var texto;
+                    $("#ctl00_cphCuerpoPagina_codLocalidad").val("");
+
+                    if (this.element.attr("divLoading") != '') {
+                        contLoading = $('#' + this.element.attr("divLoading"));
+                        contLoading.show();
+                    }
+
+                    texto = request.term;// + '%';
+                    texto = texto.replace(String.fromCharCode(92), String.fromCharCode(92, 92));
+                    texto = texto.replace(/'/g, "\\'");
+                    enBusqueda = true;
+
+                    $.ajax({
+                        url: '/FarmaciasGuardia/Servicio/ctaLocalidad.aspx/ObtenerLocalidad',
+                        data: { nombre: JSON.stringify(texto) },
+                        dataType: "json",
+                        type: "GET",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            if (data != null) {
+                                response($.map($.parseJSON(data.d), function (item) {
+                                    return {
+                                        label: item.Nombre,
+                                        id: item.Codigo,
+                                    };
+                                }))
+                            }
+                            else
+                                response(data);
+
+                            contLoading.hide();
+                            enBusqueda = false;
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                            contLoading.hide();
+                            enBusqueda = false;
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                            contLoading.hide();
+                            enBusqueda = false;
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    $("#ctl00_cphCuerpoPagina_codLocalidad").val(i.item.id);
+                    $("#ctl00_cphCuerpoPagina_txtNombreLocalidad").val(i.item.label);
+                },
+                appendTo: $("#ctl00_cphCuerpoPagina_txtNombreLocalidad").parent().parent(),
+                minLength: 3,
+                delay: 400
+            });
+        };
+
+        function ObtenerLocalizacion() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(locationSuccess);
+            }
+        };
+
+        function locationSuccess(position) {
+            $("#ctl00_cphCuerpoPagina_hidLatitud").val(position.coords.latitude);
+            $("#ctl00_cphCuerpoPagina_hidLongitud").val(position.coords.longitude);
+        }
+    </script>
+
+
+    <script type="text/javascript">
+
+        function isIE() {
+            // IE 10 and IE 11
+            return /Trident\/|MSIE/.test(window.navigator.userAgent);
+        }
+
+        let showBrowserAlert = (function () {
+            is_IE = isIE();
+
+            if (is_IE) {
+                window.location = "../Otros/NavegadorNoCompatible.aspx";
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', showBrowserAlert);
+    </script>
+
+    <title>
+	Buscador farmacias de guardia
+</title><link rel="apple-touch-icon-precomposed" sizes="57x57" href="ContentDGS/imgs/icono/apple-touch-icon-57x57.png" /><link rel="apple-touch-icon-precomposed" sizes="114x114" href="ContentDGS/imgs/icono/apple-touch-icon-114x114.png" /><link rel="apple-touch-icon-precomposed" sizes="72x72" href="ContentDGS/imgs/icono/apple-touch-icon-72x72.png" /><link rel="apple-touch-icon-precomposed" sizes="144x144" href="ContentDGS/imgs/icono/apple-touch-icon-144x144.png" /><link rel="apple-touch-icon-precomposed" sizes="60x60" href="ContentDGS/imgs/icono/apple-touch-icon-60x60.png" /><link rel="apple-touch-icon-precomposed" sizes="120x120" href="ContentDGS/imgs/icono/apple-touch-icon-120x120.png" /><link rel="apple-touch-icon-precomposed" sizes="76x76" href="ContentDGS/imgs/icono/apple-touch-icon-76x76.png" /><link rel="apple-touch-icon-precomposed" sizes="152x152" href="ContentDGS/imgs/icono/apple-touch-icon-152x152.png" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-196x196.png" sizes="196x196" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-96x96.png" sizes="96x96" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-32x32.png" sizes="32x32" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-16x16.png" sizes="16x16" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-128.png" sizes="128x128" /><meta name="application-name" content=" " /><meta name="msapplication-TileColor" content="#FFFFFF" /><meta name="msapplication-TileImage" content="~/ContentDGS/imgs/icono/mstile-144x144.png" /><meta name="msapplication-square70x70logo" content="~/ContentDGS/imgs/icono/mstile-70x70.png" /><meta name="msapplication-square150x150logo" content="~/ContentDGS/imgs/icono/mstile-150x150.png" /><meta name="msapplication-wide310x150logo" content="~/ContentDGS/imgs/icono/mstile-310x150.png" /><meta name="msapplication-square310x310logo" content="~/ContentDGS/imgs/icono/mstile-310x310.png" /></head>
+<body>
+    <form name="aspnetForm" method="post" action="./" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="4v5Kb3L+AwNIM5F2wHxn+iDMsMY96XqX3usMMTh6qR/kGK022p5PchWNU5IgXR4MyrsgMNAXbdsWG3iRRXUxWNPnY+3nnjD0AbkkwmAFXHpVHqPT3Ez59U3OYveHONdz7Psat3Pen8SjWC48uT3uLPLV4cmEgL+MZ5b5FaBBu4hRQ3h0LLDcyLaFc0QIJWd+Gs25x/4iO4j3vBJrwxhVEVjK1OGvy4Y02F+HXVbeRW6SeGSDQB/qmuLX2pfY3kkkL/X8LuaxoPHVWHIsfuZOgvE0QtGeEl33W21m10Fck3+aTg0V8lSl1iXuosgafcJLzfZQ4w0sM9IldAQSIw2S7kMNCJmEHOThpX6hSoNej3hgba4Qe+pOtiBd5D9TbyImbLz1qzQetE+S8KxSQQTc5umFLubiNh0+QWl8GA5H5i8okaTgtVMaNTXZgkMqFFIYWeBYD/h2/A9+vTikLya0rE9oFIxbEW7VTvpym30n/wU4XNRXrMb2ykhf3Ec3XfGtwoMsRR0nUeA+Xqs0YRasUwXXR/MYyuQ4Et9AEnR5vhTmleJLPoVk1TiK6RddA9uRLu+URp9gPozT3SbQRbzqheI+1g+mo+aB7hrLywyx+DMKsMvP8C37yAxnqjVZAJuMTT19ESWXWZRhpBuy" />
+
+<link href="/FarmaciasGuardia/WebResource.axd?d=-kvXYVYE2pp2mqp2OAAPmSMFTmXRGd-Skhl658RpY1pA6dXcYabRx70slvdYTi2TzVbB8Dxrrkpe-oAjqLvKp6uE8d88VMEX2W1uWeHVjytiNqJvxMLItxawKhnTy4GN9oYzLEEOkWnNziv_vi3mZoFK5s-YSWq2rcD_XvnL-m6XCKcf0&t=639057132620000000" type="text/css" rel="stylesheet" />
+<script src="/FarmaciasGuardia/WebResource.axd?d=pKvMRbtUdimgYvfnyPZ7o6f6WLBfIbgdMtKklJxmYt1VRoaMLs2Q0AciwtphmyYTXjVhzlAH20LOsGbmDe49sBywLgmwGgJQSgl171J0VrSkDSCVKkH08Yy2_yTvO50kKipjtyYPielBrEOhRLNzU6ZQ918CAmaFoSpgzltfC8UdMySlSnScId4RxZE1&amp;t=639057132620000000" type="text/javascript"></script>
+<script src="/FarmaciasGuardia/WebResource.axd?d=X_ZubM5jptuOAOSPbB8FNrp85py-r2PTuc_Fos0el7jMtdi2_WhWjPF1maPYHN4hoURwrFyDXmyNSc0DHukhEueHbDrkCxUlOO5dUA-MhJkaz1tp2y71j1cVTsUNlyZejEFHyJxu6ZbEz_B1974xE3DUB7_CUM8IcucxFR4nmw1q2fypJNn6VCGOzm41&amp;t=639057132620000000" type="text/javascript"></script>
+<script src="/FarmaciasGuardia/ScriptResource.axd?d=NJmAwtEo3IqsnaWRpdFh2MRxrqFa4oXjE6wRXsr268BGvXzfD8DajMFJ5pCl6N2DQM4vY5QGNMhCSMT5YuXANfusmKKBZsmVI_WofPeq-noUg01nJoh1ParEj0ugOHZOPOLXPw2&amp;t=1aa034c7" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="821E92AD" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="hzNCKZkvRf6Le+7nzHDyX7IE0OW92AxpDK3JzBV+iE8HqHASSEwZlB2yXzos5UesQ8JvsshJyI3cbd3iQolnfDiiEF6ypoCZsAJ/FkO+a1xxE1AmV8jn+MxSxhRIUolMZDDOgogFvcoxUoLc2s7BKIx8GjSZQ9DmsOO0QOXf0jy3BVXrBxhfGOdLm5X9vgZJ65lCUcN3l2B1wAMgDiKRvA3t/Wyls5R3B2VSNS1cudQz+3WbQ5Zvx55rxs4Y2rwfesxWG7rXOe3DkG6oMkAnEVap6+ZCTx01FUNvzbcMqr1gNbKbAOHUqcxT55RY+x8BE1jc5g==" />
+        <div id="divCargando">
+            <div id="foo">
+            </div>
+        </div>
+
+        <nav class="navbar navbar-light" style="background-color: #f0f8fb;">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="http://www.navarra.es/home_es/Temas/Portal+de+la+Salud/Profesionales/Informacion+tecnica/Farmacias/">
+                    <img id="ctl00_logoFarmacia" class="d-inline-block align-top" alt="Logo FarmaciasDeGuardia" src="/FarmaciasGuardia/ContentDGS/imgs/LogoFarmaciasDeGuardiaPeque.png" border="0" />
+                </a>
+                <a class="navbar-brand" href="http://www.navarra.es/home_es/Temas/Portal+de+la+Salud/Profesionales/Informacion+tecnica/Farmacias/" target="_blank">
+                    <img src="/FarmaciasGuardia/ContentDGS/imgs/logoGNSalud.png" class="d-none d-md-inline-block align-top" alt="Logo Gobierno" />
+                </a>
+            </div>
+        </nav>
+
+        
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        LoadVieneDe();
+    });
+
+    $(document).ready(function () {
+        if (typeof (Sys) !== 'undefined') {
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+        }
+        function EndRequestHandler(sender, args) {
+            LoadVieneDe();
+        }
+    });
+
+    function LoadVieneDe() {
+        if (typeof (Storage) !== "undefined") {
+            var prueba = JSON.parse(localStorage.getItem("vieneDeCta"));
+            $("#ctl00_idioma_hidVieneDe").val(prueba);
+        }
+    };
+</script>
+
+<nav class="nav nav-pills mt-2 mx-2 d-flex navbar-light">
+    <input type="hidden" name="ctl00$idioma$hidVieneDe" id="ctl00_idioma_hidVieneDe" />
+    <div class="navbar p-0" id="MenuApp">
+        <input type="submit" name="ctl00$idioma$btnEs" value="ES" id="ctl00_idioma_btnEs" class="d-flex text-sm-center nav-link my-0 py-0 fw-bold" />
+        <input type="submit" name="ctl00$idioma$btnEu" value="EU" id="ctl00_idioma_btnEu" class="d-flex text-sm-center nav-link my-0 py-0" />
+    </div>
+</nav>
+
+
+        <div class="container mt-4 mb-5 mb-sm-0">
+            <div id="ctl00_divEntradillaApp" class="row cabecera mx-0">
+                <div class="col">
+                    <h2>Buscador farmacias de guardia</h2>
+                </div>
+            </div>
+
+            
+
+            <div id="notificacionesMaster">
+                
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+    </symbol>
+    <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+    </symbol>
+    <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+    </symbol>
+</svg>
+
+<div id="ctl00_ucNotificaciones_updNotificaciones">
+	
+        
+
+        
+
+        
+    
+</div>
+
+            </div>
+
+            
+    <input type="hidden" name="ctl00$cphCuerpoPagina$hidLatitud" id="ctl00_cphCuerpoPagina_hidLatitud" />
+    <input type="hidden" name="ctl00$cphCuerpoPagina$hidLongitud" id="ctl00_cphCuerpoPagina_hidLongitud" />
+    <input type="hidden" name="ctl00$cphCuerpoPagina$hidVieneDe" id="ctl00_cphCuerpoPagina_hidVieneDe" />
+    <div id="ctl00_cphCuerpoPagina_divBuscador" class="card">
+        <div class="card-header">Filtros de búsqueda</div>
+        <div class="card-body">
+            <div class="row">
+                <input type="hidden" name="ctl00$cphCuerpoPagina$codLocalidad" id="ctl00_cphCuerpoPagina_codLocalidad" />
+                <label class="col-md-auto col-form-label" for="ctl00_cphCuerpoPagina_txtNombreLocalidad"><span class="obligatorio">*</span> Localidad:</label>
+                <div class="col-md">
+                    <input name="ctl00$cphCuerpoPagina$txtNombreLocalidad" type="text" maxlength="255" id="ctl00_cphCuerpoPagina_txtNombreLocalidad" class="form-control" divloading="divLoadingTxtLocalidad" />
+                </div>
+                <div class="col-md-auto col-info px-0">
+                    <img src="/FarmaciasGuardia/ContentDGS/imgs/loading.gif" alt="Cargando" width="20" id="divLoadingTxtLocalidad" style="display: none;" />
+                </div>
+                <label class="col-md-auto col-form-label" for="ctl00_cphCuerpoPagina_txtNombreLocalidad"><span class="obligatorio">*</span> Fecha de guardia:</label>
+                <div class="col-md">
+                    <div id="ctl00_cphCuerpoPagina_dtpFecha" class="input-group date">
+	<input id="ctl00_cphCuerpoPagina_dtpFecha" name="ctl00$cphCuerpoPagina$dtpFecha$ctl00_cphCuerpoPagina_dtpFecha_txt" type="text" value="15/12/2026" id="ctl00_cphCuerpoPagina_dtpFecha_ctl00_cphCuerpoPagina_dtpFecha_txt" class="form-control " />    <div class="input-group-append">
+	        <span class="input-group-text"><span class="glyphicon glyphicon-calendar"></span></span>
+	    </div>
+	<script type="text/javascript">
+	$(function () {
+	      $('#ctl00_cphCuerpoPagina_dtpFecha').datetimepicker({locale: 'es-ES', format: 'DD/MM/yyyy' });
+	  if (typeof (Sys) !== 'undefined') {
+	      Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+	  }
+	  function EndRequestHandler(sender, args) {
+	      $('#ctl00_cphCuerpoPagina_dtpFecha').datetimepicker({locale: 'es-ES', format: 'DD/MM/yyyy' });
+	  }
+	});
+	</script>
+
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2 mb-4">
+        <div class="col-sm col-lg-3 order-3 order-md-1 d-grid mx-auto ">
+            <input type="submit" name="ctl00$cphCuerpoPagina$btnLimpiar" value="Limpiar" id="ctl00_cphCuerpoPagina_btnLimpiar" class="btn btn-1" />
+        </div>
+        <div class="col-sm col-lg-3 order-1 order-md-2 text-md-end text-lg-center d-grid mx-auto">
+            <input type="submit" name="ctl00$cphCuerpoPagina$btnBuscar" value="Buscar por localidad" id="ctl00_cphCuerpoPagina_btnBuscar" class="btn btn-default" />
+        </div>
+         <div class="col-sm col-lg-3 order-2 order-md-3 text-end d-grid mx-auto" >
+            <input type="submit" name="ctl00$cphCuerpoPagina$btnBuscarCercanas" value="Buscar farmacias cercanas" id="ctl00_cphCuerpoPagina_btnBuscarCercanas" class="btn btn-default btn" />
+        </div>
+    </div>
+
+    
+
+    <div class="row">
+        
+    </div>
+
+        </div>
+    </form>
+</body>
+</html>

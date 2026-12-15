@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+X-Powered-By: JSP/2.2
+Server: GlassFish Server Open Source Edition 3.1.2.2
+Set-Cookie: JSESSIONID=OMITIDO; Path=/; HttpOnly
+Content-Type: text/html;charset=ISO-8859-1
+Transfer-Encoding: chunked
+Date: Tue, 15 Dec 2026 15:36:28 GMT
+

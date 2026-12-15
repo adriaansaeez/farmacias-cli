@@ -1,0 +1,760 @@
+
+
+<!DOCTYPE html>
+<html xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta name="description" content="&lt;%= Resources.EntradillasYTitulos.FarmaciasDeGuardiaNavarra%>" /><link href="/FarmaciasGuardia/Content/themes/base/jquery-ui.min.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/bootstrap.min.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/themes/base/autocomplete.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/DataTables/css/jquery.dataTables.min.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/Content/DataTables/css/responsive.bootstrap.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/DGSDataTable.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/Fonts.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/Site.css" rel="stylesheet"/>
+<link href="/FarmaciasGuardia/ContentDGS/css/Check.css" rel="stylesheet"/>
+<script src="/FarmaciasGuardia/Scripts/jquery-3.7.1.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/moment.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/moment-with-locales.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/jquery.dataTables.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/dataTables.responsive.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/responsive.bootstrap.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/DataTables/dataTables.buttons.min.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/dataTableDefault.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/ordenacionEspecial.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/datatableMoment.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/DataTablesPlugins/dataTables.checkboxes.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/jquery-ui-1.14.1.min.js"></script>
+<script src="/FarmaciasGuardia/Scripts/bootstrap.bundle.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/Varios.js"></script>
+<script src="/FarmaciasGuardia/ScriptsDGS/session-timeout.js"></script>
+
+    <script type="text/javascript">
+        var contLoading;
+        var vieneDeCta;
+
+        $.sessionTimeout({
+            keepAlive: false,
+            redirUrl: getAbsolutePath() + 'Otros/SesionCaducada.aspx',
+            warnAfter: 0,
+            redirAfter: 1000000
+        });
+
+        $(document).ready(function () {
+            LoadAutoComplete();
+            ObtenerLocalizacion();
+        });
+
+        $(document).ready(function () {
+            if (typeof (Sys) !== 'undefined') {
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+            }
+            function EndRequestHandler(sender, args) {
+                LoadAutoComplete();
+                ObtenerLocalizacion();
+            }
+
+            if (typeof (Storage) !== "undefined") {
+                vieneDeCta = "ctaFarmaciaDeGuardia.aspx";
+                localStorage.setItem("vieneDeCta", JSON.stringify(vieneDeCta));
+                var prueba = JSON.parse(localStorage.getItem("vieneDeCta"));
+                $("#ctl00_cphCuerpoPagina_hidVieneDe").val(prueba);
+            }
+        });
+
+        function LoadAutoComplete() {
+            $("#ctl00_cphCuerpoPagina_txtNombreLocalidad").autocomplete({
+                source: function (request, response) {
+                    var texto;
+                    $("#ctl00_cphCuerpoPagina_codLocalidad").val("");
+
+                    if (this.element.attr("divLoading") != '') {
+                        contLoading = $('#' + this.element.attr("divLoading"));
+                        contLoading.show();
+                    }
+
+                    texto = request.term;// + '%';
+                    texto = texto.replace(String.fromCharCode(92), String.fromCharCode(92, 92));
+                    texto = texto.replace(/'/g, "\\'");
+                    enBusqueda = true;
+
+                    $.ajax({
+                        url: '/FarmaciasGuardia/Servicio/ctaLocalidad.aspx/ObtenerLocalidad',
+                        data: { nombre: JSON.stringify(texto) },
+                        dataType: "json",
+                        type: "GET",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (data) {
+                            if (data != null) {
+                                response($.map($.parseJSON(data.d), function (item) {
+                                    return {
+                                        label: item.Nombre,
+                                        id: item.Codigo,
+                                    };
+                                }))
+                            }
+                            else
+                                response(data);
+
+                            contLoading.hide();
+                            enBusqueda = false;
+                        },
+                        error: function (response) {
+                            alert(response.responseText);
+                            contLoading.hide();
+                            enBusqueda = false;
+                        },
+                        failure: function (response) {
+                            alert(response.responseText);
+                            contLoading.hide();
+                            enBusqueda = false;
+                        }
+                    });
+                },
+                select: function (e, i) {
+                    $("#ctl00_cphCuerpoPagina_codLocalidad").val(i.item.id);
+                    $("#ctl00_cphCuerpoPagina_txtNombreLocalidad").val(i.item.label);
+                },
+                appendTo: $("#ctl00_cphCuerpoPagina_txtNombreLocalidad").parent().parent(),
+                minLength: 3,
+                delay: 400
+            });
+        };
+
+        function ObtenerLocalizacion() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(locationSuccess);
+            }
+        };
+
+        function locationSuccess(position) {
+            $("#ctl00_cphCuerpoPagina_hidLatitud").val(position.coords.latitude);
+            $("#ctl00_cphCuerpoPagina_hidLongitud").val(position.coords.longitude);
+        }
+    </script>
+
+
+    <script type="text/javascript">
+
+        function isIE() {
+            // IE 10 and IE 11
+            return /Trident\/|MSIE/.test(window.navigator.userAgent);
+        }
+
+        let showBrowserAlert = (function () {
+            is_IE = isIE();
+
+            if (is_IE) {
+                window.location = "../Otros/NavegadorNoCompatible.aspx";
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', showBrowserAlert);
+    </script>
+
+    <title>
+
+</title><link rel="apple-touch-icon-precomposed" sizes="57x57" href="ContentDGS/imgs/icono/apple-touch-icon-57x57.png" /><link rel="apple-touch-icon-precomposed" sizes="114x114" href="ContentDGS/imgs/icono/apple-touch-icon-114x114.png" /><link rel="apple-touch-icon-precomposed" sizes="72x72" href="ContentDGS/imgs/icono/apple-touch-icon-72x72.png" /><link rel="apple-touch-icon-precomposed" sizes="144x144" href="ContentDGS/imgs/icono/apple-touch-icon-144x144.png" /><link rel="apple-touch-icon-precomposed" sizes="60x60" href="ContentDGS/imgs/icono/apple-touch-icon-60x60.png" /><link rel="apple-touch-icon-precomposed" sizes="120x120" href="ContentDGS/imgs/icono/apple-touch-icon-120x120.png" /><link rel="apple-touch-icon-precomposed" sizes="76x76" href="ContentDGS/imgs/icono/apple-touch-icon-76x76.png" /><link rel="apple-touch-icon-precomposed" sizes="152x152" href="ContentDGS/imgs/icono/apple-touch-icon-152x152.png" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-196x196.png" sizes="196x196" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-96x96.png" sizes="96x96" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-32x32.png" sizes="32x32" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-16x16.png" sizes="16x16" /><link rel="icon" type="image/png" href="ContentDGS/imgs/icono/favicon-128.png" sizes="128x128" /><meta name="application-name" content=" " /><meta name="msapplication-TileColor" content="#FFFFFF" /><meta name="msapplication-TileImage" content="~/ContentDGS/imgs/icono/mstile-144x144.png" /><meta name="msapplication-square70x70logo" content="~/ContentDGS/imgs/icono/mstile-70x70.png" /><meta name="msapplication-square150x150logo" content="~/ContentDGS/imgs/icono/mstile-150x150.png" /><meta name="msapplication-wide310x150logo" content="~/ContentDGS/imgs/icono/mstile-310x150.png" /><meta name="msapplication-square310x310logo" content="~/ContentDGS/imgs/icono/mstile-310x310.png" /></head>
+<body>
+    <form name="aspnetForm" method="post" action="./" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+<link href="/FarmaciasGuardia/WebResource.axd?d=-kvXYVYE2pp2mqp2OAAPmSMFTmXRGd-Skhl658RpY1pA6dXcYabRx70slvdYTi2TzVbB8Dxrrkpe-oAjqLvKp6uE8d88VMEX2W1uWeHVjytiNqJvxMLItxawKhnTy4GN9oYzLEEOkWnNziv_vi3mZoFK5s-YSWq2rcD_XvnL-m6XCKcf0&t=639057132620000000" type="text/css" rel="stylesheet" />
+<script src="/FarmaciasGuardia/WebResource.axd?d=pKvMRbtUdimgYvfnyPZ7o6f6WLBfIbgdMtKklJxmYt1VRoaMLs2Q0AciwtphmyYTXjVhzlAH20LOsGbmDe49sBywLgmwGgJQSgl171J0VrSkDSCVKkH08Yy2_yTvO50kKipjtyYPielBrEOhRLNzU6ZQ918CAmaFoSpgzltfC8UdMySlSnScId4RxZE1&amp;t=639057132620000000" type="text/javascript"></script>
+<script src="/FarmaciasGuardia/WebResource.axd?d=X_ZubM5jptuOAOSPbB8FNrp85py-r2PTuc_Fos0el7jMtdi2_WhWjPF1maPYHN4hoURwrFyDXmyNSc0DHukhEueHbDrkCxUlOO5dUA-MhJkaz1tp2y71j1cVTsUNlyZejEFHyJxu6ZbEz_B1974xE3DUB7_CUM8IcucxFR4nmw1q2fypJNn6VCGOzm41&amp;t=639057132620000000" type="text/javascript"></script>
+<script src="/FarmaciasGuardia/ScriptResource.axd?d=NJmAwtEo3IqsnaWRpdFh2MRxrqFa4oXjE6wRXsr268BGvXzfD8DajMFJ5pCl6N2DQM4vY5QGNMhCSMT5YuXANfusmKKBZsmVI_WofPeq-noUg01nJoh1ParEj0ugOHZOPOLXPw2&amp;t=1aa034c7" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="821E92AD" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="u1TyqcPiuh5x7q4ArnXTT3hH9fjFg4oFchP09xenTJoAYeAKac+OkrJH76DmyhoLbpJ/DV8j+za65zjntGjpAtX671xBfK2rXBjqGKStD4qee2YZymHdpFlLOW8Awac0XaTLQCBhKdeVuQzuIQuUchhqpK9osIQ7g5gVEG58UcrZ6C+HlrM9BiyZzp/SMsevDcKt6K9IFjZD1RiHt1SOkoqgR+aum1BE5pzz9BuMtbPqiHB+F4TAXW5yF1nIaHou2XwTK8YKySWwOCTPdD6vOS1uxVoVzMTSzAqCy5YpwvU3ourmjKxz/eHP+Q5jPSLXCuHVpg==" />
+        <div id="divCargando">
+            <div id="foo">
+            </div>
+        </div>
+
+        <nav class="navbar navbar-light" style="background-color: #f0f8fb;">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="http://www.navarra.es/home_es/Temas/Portal+de+la+Salud/Profesionales/Informacion+tecnica/Farmacias/">
+                    <img id="ctl00_logoFarmacia" class="d-inline-block align-top" alt="Logo FarmaciasDeGuardia" src="/FarmaciasGuardia/ContentDGS/imgs/LogoFarmaciasDeGuardiaPeque.png" border="0" />
+                </a>
+                <a class="navbar-brand" href="http://www.navarra.es/home_es/Temas/Portal+de+la+Salud/Profesionales/Informacion+tecnica/Farmacias/" target="_blank">
+                    <img src="/FarmaciasGuardia/ContentDGS/imgs/logoGNSalud.png" class="d-none d-md-inline-block align-top" alt="Logo Gobierno" />
+                </a>
+            </div>
+        </nav>
+
+        
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        LoadVieneDe();
+    });
+
+    $(document).ready(function () {
+        if (typeof (Sys) !== 'undefined') {
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+        }
+        function EndRequestHandler(sender, args) {
+            LoadVieneDe();
+        }
+    });
+
+    function LoadVieneDe() {
+        if (typeof (Storage) !== "undefined") {
+            var prueba = JSON.parse(localStorage.getItem("vieneDeCta"));
+            $("#ctl00_idioma_hidVieneDe").val(prueba);
+        }
+    };
+</script>
+
+<nav class="nav nav-pills mt-2 mx-2 d-flex navbar-light">
+    <input type="hidden" name="ctl00$idioma$hidVieneDe" id="ctl00_idioma_hidVieneDe" />
+    <div class="navbar p-0" id="MenuApp">
+        <input type="submit" name="ctl00$idioma$btnEs" value="ES" id="ctl00_idioma_btnEs" class="d-flex text-sm-center nav-link my-0 py-0 fw-bold" />
+        <input type="submit" name="ctl00$idioma$btnEu" value="EU" id="ctl00_idioma_btnEu" class="d-flex text-sm-center nav-link my-0 py-0" />
+    </div>
+</nav>
+
+
+        <div class="container mt-4 mb-5 mb-sm-0">
+            <div id="ctl00_divEntradillaApp" class="row cabecera mx-0">
+                <div class="col">
+                    <h2></h2>
+                </div>
+            </div>
+
+            
+
+            <div id="notificacionesMaster">
+                
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+    </symbol>
+    <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+    </symbol>
+    <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+    </symbol>
+</svg>
+
+<div id="ctl00_ucNotificaciones_updNotificaciones">
+	
+        
+
+        
+
+        
+    
+</div>
+
+            </div>
+
+            
+    <input type="hidden" name="ctl00$cphCuerpoPagina$hidLatitud" id="ctl00_cphCuerpoPagina_hidLatitud" />
+    <input type="hidden" name="ctl00$cphCuerpoPagina$hidLongitud" id="ctl00_cphCuerpoPagina_hidLongitud" />
+    <input type="hidden" name="ctl00$cphCuerpoPagina$hidVieneDe" id="ctl00_cphCuerpoPagina_hidVieneDe" />
+    <div id="ctl00_cphCuerpoPagina_divBuscador" class="card">
+        <div class="card-header">Filtros de búsqueda</div>
+        <div class="card-body">
+            <div class="row">
+                <input type="hidden" name="ctl00$cphCuerpoPagina$codLocalidad" id="ctl00_cphCuerpoPagina_codLocalidad" value="733" />
+                <label class="col-md-auto col-form-label" for="ctl00_cphCuerpoPagina_txtNombreLocalidad"><span class="obligatorio">*</span> Localidad:</label>
+                <div class="col-md">
+                    <input name="ctl00$cphCuerpoPagina$txtNombreLocalidad" type="text" value="Pamplona / Iruña" maxlength="255" id="ctl00_cphCuerpoPagina_txtNombreLocalidad" class="form-control" divloading="divLoadingTxtLocalidad" />
+                </div>
+                <div class="col-md-auto col-info px-0">
+                    <img src="/FarmaciasGuardia/ContentDGS/imgs/loading.gif" alt="Cargando" width="20" id="divLoadingTxtLocalidad" style="display: none;" />
+                </div>
+                <label class="col-md-auto col-form-label" for="ctl00_cphCuerpoPagina_txtNombreLocalidad"><span class="obligatorio">*</span> Fecha de guardia:</label>
+                <div class="col-md">
+                    <div id="ctl00_cphCuerpoPagina_dtpFecha" class="input-group date">
+	<input id="ctl00_cphCuerpoPagina_dtpFecha" name="ctl00$cphCuerpoPagina$dtpFecha$ctl00_cphCuerpoPagina_dtpFecha_txt" type="text" value="15/12/2026" id="ctl00_cphCuerpoPagina_dtpFecha_ctl00_cphCuerpoPagina_dtpFecha_txt" class="form-control " />    <div class="input-group-append">
+	        <span class="input-group-text"><span class="glyphicon glyphicon-calendar"></span></span>
+	    </div>
+	<script type="text/javascript">
+	$(function () {
+	      $('#ctl00_cphCuerpoPagina_dtpFecha').datetimepicker({locale: 'es-ES', format: 'DD/MM/yyyy' });
+	  if (typeof (Sys) !== 'undefined') {
+	      Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+	  }
+	  function EndRequestHandler(sender, args) {
+	      $('#ctl00_cphCuerpoPagina_dtpFecha').datetimepicker({locale: 'es-ES', format: 'DD/MM/yyyy' });
+	  }
+	});
+	</script>
+
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2 mb-4">
+        <div class="col-sm col-lg-3 order-3 order-md-1 d-grid mx-auto ">
+            <input type="submit" name="ctl00$cphCuerpoPagina$btnLimpiar" value="Limpiar" id="ctl00_cphCuerpoPagina_btnLimpiar" class="btn btn-1" />
+        </div>
+        <div class="col-sm col-lg-3 order-1 order-md-2 text-md-end text-lg-center d-grid mx-auto">
+            <input type="submit" name="ctl00$cphCuerpoPagina$btnBuscar" value="Buscar por localidad" id="ctl00_cphCuerpoPagina_btnBuscar" class="btn btn-default" />
+        </div>
+         <div class="col-sm col-lg-3 order-2 order-md-3 text-end d-grid mx-auto" >
+            <input type="submit" name="ctl00$cphCuerpoPagina$btnBuscarCercanas" value="Buscar farmacias cercanas" id="ctl00_cphCuerpoPagina_btnBuscarCercanas" class="btn btn-default btn" />
+        </div>
+    </div>
+
+    <div id="ctl00_cphCuerpoPagina_divEntradilla" class="row">
+        <div class="col">
+            <div class="intro">
+                <h2 id="ctl00_cphCuerpoPagina_ltTitulo" class="introtitulo">Farmacias de guardia de la zona <b>Pamplona y comarca/Iruñerria</b>.</h2>
+                <span id="ctl00_cphCuerpoPagina_spnEntradilla" class="introDetalle"><p>Fuera del horario habitual con receta médica (D.F. 88/2024).<br><b>Guardia de presencia física</b> en Pamplona, Ansoáin, Barañáin, Berriozar, Burlada, Huarte, Mutilva, Villava y Zizur Mayor.<br>El resto, fuera del horario habitual, localización del farmacéutico a través del teléfono <b>948 226 000</b>.</p></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>A. Aragon Marin</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl00_h3Dia" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16">
+                                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
+                                        </svg>
+                                    </h3>
+
+                                    
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Pamplona / Iruña
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 10 a 21 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948 125901
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=P%c2%ba+Enamorados%2c+31%2c+Pamplona+%2f+Iru%c3%b1a%2c+Navarra' target="_blank">
+                                        Pº Enamorados, 31. Rochapea
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>A. Marfil García</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    
+
+                                    
+
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl01_h3Mixto" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16">
+                                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
+                                        </svg>
+                                        &nbsp;
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16">
+                                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                                        </svg>
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Pamplona / Iruña
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 10 a 21 h y De 21 a 10 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948 245030
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=C%2f+Yanguas+y+Miranda%2c+17%2c+Pamplona+%2f+Iru%c3%b1a%2c+Navarra' target="_blank">
+                                        C/ Yanguas y Miranda, 17
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>B. Arriazu Aranceta</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl02_h3Dia" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16">
+                                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
+                                        </svg>
+                                    </h3>
+
+                                    
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Pamplona / Iruña
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 10 a 21 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948 252401
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=Avda+Bayona%2c+37%2c+Pamplona+%2f+Iru%c3%b1a%2c+Navarra' target="_blank">
+                                        Avda Bayona, 37
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>N. Fdez. de Arcaya Gainza</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl03_h3Dia" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16">
+                                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
+                                        </svg>
+                                    </h3>
+
+                                    
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Pamplona / Iruña
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 10 a 21 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948 163215
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=C%2f+Concejo+de+Olaz%2c+14%2c+Pamplona+%2f+Iru%c3%b1a%2c+Navarra' target="_blank">
+                                        C/ Concejo de Olaz, 14. Mendillorri - Fase 2
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>G. Menéndez García</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    
+
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl04_h3Noche" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16">
+                                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                                        </svg>
+                                    </h3>
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Pamplona / Iruña
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 21 a 10 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948 198191
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=C%2f+Irunlarrea%2c+19%2c+Pamplona+%2f+Iru%c3%b1a%2c+Navarra' target="_blank">
+                                        C/ Irunlarrea, 19. Próx. Virgen del Camino. Mendebaldea
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>G. Borras Trias</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    
+
+                                    
+
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl05_h3Mixto" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16">
+                                            <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
+                                        </svg>
+                                        &nbsp;
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16">
+                                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                                        </svg>
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Artica / Artika
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 10 a 21 h y De 21 a 10 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948 307609
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=C%2f+Madres+de+la+Plaza+de+Mayo%2c+32%2c+Artica+%2f+Artika%2c+Navarra' target="_blank">
+                                        C/ Madres de la Plaza de Mayo, 32. Nuevo Artica
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>J.J. Lozano Bernal</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    
+
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl06_h3Noche" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16">
+                                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                                        </svg>
+                                    </h3>
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Mutilva / Mutiloa
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 21 a 10 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    644798814
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=Pl+Valle+de+Aranguren%2c+15%2c+Mutilva+%2f+Mutiloa%2c+Navarra' target="_blank">
+                                        Pl Valle de Aranguren, 15bajoC
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-md-6 mb-3 d-flex align-items-stretch" >
+                    <div class="card" >
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-9 d-flex align-items-center">
+                                    <h3>L. Marfil Tapia</h3>
+                                </div>
+                                <div class="col-3 d-flex flex-row-reverse align-items-center align-middle">
+                                    
+
+                                    <h3 id="ctl00_cphCuerpoPagina_rptResultados_ctl07_h3Noche" class="d-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16">
+                                            <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+                                        </svg>
+                                    </h3>
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <b>Localidad: </b>
+                                    Sarriguren
+                                </div>
+                                <div class="col-12">
+                                    <b>Horario: </b>
+                                    De 21 a 10 h
+                                </div>
+                                <div class="col-12">
+                                    <b>Teléfono: </b>
+                                    948787058
+                                </div>
+                                <div class="col-12">
+                                    <b>Dirección: </b>
+                                    <a href='https://maps.google.com/?q=Avda+Erripaga%c3%b1a%2c+24%2c+Sarriguren%2c+Navarra' target="_blank">
+                                        Avda Erripagaña, 24. Ripagaina. Rotonda LIDL y ALDI
+                                        <i class="glyphicon glyphicon-map-marker"></i>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <b>Guardia presencial: </b>
+                                    No 
+                                </div>
+                                
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+    </div>
+
+        </div>
+    </form>
+</body>
+</html>

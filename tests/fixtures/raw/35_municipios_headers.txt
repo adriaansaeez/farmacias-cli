@@ -1,0 +1,24 @@
+HTTP/2 200 
+content-type: application/json; charset=UTF-8
+date: Tue, 15 Dec 2026 15:41:12 GMT
+x-xss-protection: 1; mode=block
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+set-cookie: AWSALB=OMITIDO; Expires=Tue, 22 Dec 2026 15:41:10 GMT; Path=/
+set-cookie: AWSALBCORS=OMITIDO; Expires=Tue, 22 Dec 2026 15:41:10 GMT; Path=/; SameSite=None
+set-cookie: PHPSESSID=OMITIDO; path=/
+server: Apache
+pragma: no-cache
+x-robots-tag: noindex
+x-content-type-options: nosniff
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+referrer-policy: no-referrer-when-downgrade
+x-frame-options: SAMEORIGIN
+content-security-policy: frame-ancestors 'self';
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=0, no-store, private
+x-cache: Miss from cloudfront
+via: 1.1 de349bd2105a0a744704f391ff854e62.cloudfront.net (CloudFront)
+x-amz-cf-pop: IAD89-P1
+x-amz-cf-id: hTzTsDn7scehaum0SAWL6dhkdtoDt0xAcBklEHRz_xQCqPQMt70fcQ==
+
