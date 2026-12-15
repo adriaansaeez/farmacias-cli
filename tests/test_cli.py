@@ -37,3 +37,10 @@ def test_errores_van_a_stderr_con_codigo():
     assert r.exit_code == 2
     r = runner.invoke(app, ["medicamento"])
     assert r.exit_code == 2
+
+
+def test_guardia_solo_municipio_cli():
+    r = runner.invoke(app, ["guardia", "-m", "Alicante", "--fecha", "2026-12-24"])
+    assert r.exit_code == 0, r.stderr
+    out = json.loads(r.stdout)
+    assert out["provincia"]["codigo"] == "03" and out["municipio_ine"]["codigo"] == "03014"

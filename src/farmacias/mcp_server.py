@@ -50,6 +50,8 @@ def provincias() -> dict[str, Any]:
 
 
 @server.tool(annotations=_LECTURA)
-def farmacias_guardia(provincia: str, fecha: str | None = None, municipio: str | None = None) -> dict[str, Any]:
-    """Farmacias de guardia de una provincia (código INE o nombre) en una fecha YYYY-MM-DD (hoy si se omite)."""
+def farmacias_guardia(municipio: str | None = None, provincia: str | None = None,
+                      fecha: str | None = None) -> dict[str, Any]:
+    """Farmacias de guardia de un municipio (basta el nombre: la provincia se deduce) o de una provincia (código
+    INE o nombre), en una fecha YYYY-MM-DD (hoy si se omite)."""
     return _safe(lambda: guardias.guardia(provincia, fecha, municipio))

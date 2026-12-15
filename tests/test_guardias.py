@@ -222,3 +222,42 @@ def test_coincide_por_palabras():
 
 def test_norm_articulos():
     assert comun.norm("ACEBRON, EL") == comun.norm("El Acebrón")
+
+
+# --- Solo con el municipio ---------------------------------------------------------------------------
+
+def test_basta_el_municipio():
+    t, llamadas = transporte({"Provincia_pNew.asp?id=29": raw("cgcof_29_form.html"),
+                              "GuardiasNew.asp": raw("cgcof_29_resultado_marbella.html")})
+    r = guardias.guardia(None, "2026-12-15", "marbella", transport=t)
+    assert r["provincia"]["codigo"] == "29" and r["municipio_ine"] == {"codigo": "29069", "nombre": "Marbella"}
+    assert r["total"] == 6
+
+
+def test_municipio_con_articulo_o_bilingue():
+    from farmacias.territorio import provincia_de_municipio
+    assert provincia_de_municipio("Las Rozas de Madrid")[0]["codigo"] == "28"
+    assert provincia_de_municipio("Alacant")[0]["codigo"] == "03"
+    assert provincia_de_municipio("el bonillo")[1]["nombre"] == "Bonillo, El"
+
+
+def test_municipio_en_varias_provincias_pide_provincia():
+    with pytest.raises(UsageError) as e:
+        guardias.guardia(None, "2026-12-15", "Arroyomolinos")
+    assert {c["provincia"] for c in e.value.details["candidatas"]} == {"Cáceres", "Madrid"}
+    r = guardias.guardia("caceres", "2026-12-15", "Arroyomolinos")
+    assert r["municipio_ine"]["codigo"].startswith("10")
+
+
+def test_municipio_desconocido_sugiere():
+    from farmacias.errors import NotFound
+    with pytest.raises(NotFound) as e:
+        guardias.guardia(None, "2026-12-15", "Marbela")
+    with pytest.raises(NotFound) as e:
+        guardias.guardia(None, "2026-12-15", "Rozas")
+    assert e.value.details["parecidos"]
+
+
+def test_sin_municipio_ni_provincia():
+    with pytest.raises(UsageError):
+        guardias.guardia(None, "2026-12-15", None)
