@@ -28,15 +28,15 @@ motores comunes. El directorio de farmacias sí puede salir de fuentes nacionale
 - El CGCOF sí aloja un motor propio para algunas provincias:
   `https://farmaciasguardia.farmaceuticos.com/web_guardias/publico/Provincia_pNew.asp?id=<INE prov>`
   (formulario fecha + zona + población; ASP clásico, sin API). Usado por:
-  **Málaga (29), Zaragoza (50), Ávila (05), Burgos (09), Salamanca (37), Badajoz (06), La Rioja (26),
-  Ceuta (51), Melilla (52)**. Un solo adaptador → 9 provincias. Pendiente: capturar el HTML del
-  formulario y de la respuesta (WebFetch no lo da; hay que hacerlo con curl/navegador).
+  **Málaga (29), Zaragoza (50), Burgos (09), Salamanca (37), Badajoz (06), La Rioja (26),
+  Ceuta (51), Melilla (52)**. Un solo adaptador → 8 provincias. También tiene formulario de Ávila (05),
+  pero responde «Datos no disponibles»: el colegio de Ávila publica sus guardias en su propia web.
 
 ### 2.2 Motores compartidos entre colegios
 
-- `https://farmaciasdeguardia.cofcam.es/` → **Albacete, Cuenca, Toledo** (un adaptador, 3 provincias).
-- Familia "GESCOF/cms" (ASP) → Asturias, Guadalajara (probablemente comparten software).
-- Familia "Paginas/Farmacias_Guardia.asp" → Granada, Jaén.
+- API de `farmaciasdeguardia.cofcam.es` → **Albacete, Ciudad Real, Cuenca, Guadalajara, Toledo**.
+- Plugin de WordPress «vcomm» → **Almería, Las Palmas, Sevilla** (versión nueva) y **Cádiz, Ourense** (antigua).
+- `Paginas/Farmacias_Guardia.asp` → Granada y Jaén, pero solo lleva a un PDF por localidad.
 
 ### 2.3 Datos abiertos (lo más fiable, poco territorio)
 
@@ -50,8 +50,8 @@ motores comunes. El directorio de farmacias sí puede salir de fuentes nacionale
 
 Lista completa de URLs por provincia en `farmaguardias.es/fuentes/` (verificada el 15/12/2026), por
 ejemplo Alicante `cofalicante.com/farmacias-de-guardia/`, Valencia `micof.es/ver/124/?buscarGuardia=1`,
-Madrid `cofm.es/es/buscador-de-farmacias/`, Barcelona `farmaguia.net`, Bizkaia, Gipuzkoa, Álava (este
-último pedía login según la investigación inicial). Cada uno requiere un adaptador.
+Madrid `cofm.es/es/buscador-de-farmacias/`, Barcelona `farmaguia.net`, Bizkaia, Gipuzkoa, Álava (que
+no pide login). Cada uno tiene su adaptador.
 
 ### 2.5 Agregadores privados (referencia, no fuente)
 
@@ -59,17 +59,23 @@ Madrid `cofm.es/es/buscador-de-farmacias/`, Barcelona `farmaguia.net`, Bizkaia, 
 colegios. Confirman que la vía es "un adaptador por familia de portal". No se usarán como fuente
 (términos de uso, datos de terceros), solo para contrastar resultados en tests.
 
-### Estimación de cobertura por adaptadores
+### 2.6 Estado de los adaptadores (15/12/2026)
 
-| Adaptador | Provincias |
+47 de 52 provincias devuelven turnos leídos de su web oficial; el detalle por provincia está en el README y cómo se
+consulta cada una, en `tests/fixtures/raw/<código>_NOTAS.md`.
+
+| Situación | Provincias |
 |---|---|
-| CGCOF `web_guardias` | 9 |
-| COFCAM | 3 |
-| Castellón (Opendatasoft) | 1 |
-| Madrid ciudad (datos abiertos) + COFM para el resto de la Comunidad | 1 |
-| Familias ASP compartidas (por confirmar) | ~4 |
-| **Subtotal con ~5 adaptadores** | **~18 de 52** |
-| Resto: un adaptador por colegio | ~34 |
+| Provincia entera, según lo que publica la web | 40 |
+| Todo menos la capital (zonas en PDF) | Santa Cruz de Tenerife |
+| Solo la capital | Segovia, Zamora, Jaén, Huelva |
+| Capital y la noche de hoy en otras nueve poblaciones | Ávila |
+| Solo las abiertas en este momento | Cáceres |
+| Sin lectura: 403 (Barcelona), captcha (Lugo), servicio caído (León), PDF no fiable (Granada, Palencia) | 5 |
+
+Los PDF se leen con `pypdf` conservando las columnas, y solo los que se pueden comprobar enteros: si un día no encaja con
+el formato esperado, se devuelve el enlace oficial en vez de adivinar. Quedan fuera los PDF de los pueblos de Huelva, Jaén,
+Segovia y Ávila (un formato por localidad).
 
 ## 3. Directorio de farmacias (no guardias)
 
@@ -92,11 +98,9 @@ colegios. Confirman que la vía es "un adaptador por familia de portal". No se u
 
 - Los portales de colegios cambian sin aviso → tests de contrato por adaptador y comando `fuentes`
   que diga qué adaptador falla.
-- Algunas webs bloquean robots o piden login (Álava) → marcar como "no disponible" con el enlace oficial.
+- Algunas webs bloquean robots o piden captcha (Barcelona, Lugo) → marcar como "no disponible" con el enlace oficial.
 - Datos sanitarios personales fuera de alcance (RGPD): solo datos administrativos de farmacias.
 
 ## Pendiente de comprobar en vivo (con curl, fuera de WebFetch)
 
-1. HTML del formulario y respuesta de `web_guardias/publico/Provincia_pNew.asp`.
-2. Columnas del CSV de Madrid y de Castellón.
-3. Conteo de `amenity=pharmacy` en España en Overpass (≈22 000 farmacias reales como referencia).
+1. Conteo de `amenity=pharmacy` en España en Overpass (≈22 000 farmacias reales como referencia).
