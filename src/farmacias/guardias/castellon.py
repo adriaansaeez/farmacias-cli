@@ -1,5 +1,5 @@
-"""Provincia de Castellón: datos abiertos de la Diputación (Opendatasoft, CC BY) para hoy y, para otras fechas, el
-buscador del Colegio. Ver tests/fixtures/raw/castellon_fechas_NOTAS.md."""
+"""Provincia de Castellón: datos abiertos de la Diputación (Opendatasoft, CC BY) para hoy y, para otras fechas o si
+el fichero aún es el de ayer, el buscador del Colegio. Ver tests/fixtures/raw/castellon_fechas_NOTAS.md."""
 
 from __future__ import annotations
 
@@ -26,7 +26,10 @@ def filas(contenido: bytes, dia: dt.date) -> list[dict[str, Any]]:
     out = []
     for r in csv.DictReader(io.StringIO(contenido.decode("utf-8-sig", errors="replace")), delimiter=";"):
         horario = (r.get("horario") or "").strip()
-        sin_fecha = horario[10:].strip() if horario[:2].isdigit() and horario[2:3] == "/" else horario
+        con_fecha = horario[:2].isdigit() and horario[2:3] == "/"
+        if con_fecha and horario[:10] != dia.strftime("%d/%m/%Y"):
+            continue
+        sin_fecha = horario[10:].strip() if con_fecha else horario
         horas = hhmm(sin_fecha)
         t = tramo(dia, *(horas[:2] if len(horas) >= 2 else (None, None)))
         lat, _, lon = (r.get("coordenadas") or "").partition(",")
@@ -55,8 +58,9 @@ def del_colegio(datos: Any, dia: dt.date) -> list[dict[str, Any]]:
 def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
               transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     with client(transport) as c:
-        if dia == hoy():
-            farmacias = filas(get_bytes(c, CSV_URL, fuente=FUENTE), dia)
+        # De madrugada el fichero de la Diputación todavía trae las guardias de ayer: entonces se pregunta al Colegio.
+        farmacias = filas(get_bytes(c, CSV_URL, fuente=FUENTE), dia) if dia == hoy() else []
+        if farmacias:
             fuente = {"nombre": FUENTE, "url": CSV_URL, "licencia": LICENCIA}
         else:
             farmacias = del_colegio(pedir_json(
