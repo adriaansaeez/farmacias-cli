@@ -44,8 +44,7 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
               transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     avisos = ["Esta fuente no publica el nombre de la farmacia: id_fuente es su número en el colegio."]
     if municipio and not coincide(municipio, "Madrid"):
-        # De madrugada el Colegio sigue publicando la guardia que empezó ayer: también se acepta ayer.
-        if dia not in (hoy(), hoy() - dt.timedelta(days=1)):
+        if dia != hoy():
             raise SinCobertura("Fuera de Madrid capital, el Colegio solo publica las guardias de hoy.")
         return cofm.consultar(prov, dia, municipio, transport)
     if not municipio:

@@ -8,7 +8,7 @@ import pytest
 
 from farmacias import guardias
 from farmacias.errors import UpstreamError, UsageError
-from farmacias.guardias import asturias, castellon, cgcof, comun, madrid
+from farmacias.guardias import asturias, castellon, cgcof, cofm, comun, madrid
 
 RAW = Path(__file__).parent / "fixtures" / "raw"
 DIA = dt.date(2026, 12, 15)
@@ -35,6 +35,7 @@ def fijar_ahora(monkeypatch, momento: dt.datetime):
     for mod in (comun, castellon, asturias, madrid, guardias):
         monkeypatch.setattr(mod, "hoy", lambda: momento.date(), raising=False)
     monkeypatch.setattr(guardias, "_ahora", lambda: momento)
+    monkeypatch.setattr(cofm, "ahora", lambda: momento)
 
 
 @pytest.fixture
@@ -160,6 +161,26 @@ def test_madrid_otro_municipio_de_madrugada_sigue_la_de_ayer(monkeypatch):
     assert f["direccion"].startswith("CL ESTUDIANTES, 4") and f["abierta_ahora"]
 
 
+def test_madrid_de_madrugada_sin_publicar_las_de_hoy(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 17, 0, 7))
+    t, _ = transporte({"cofm.es/rest/farmacias": raw("cofm_2026-12-17_madrugada.json")})
+    r = guardias.guardia("madrid", None, "Getafe", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 1 and r["farmacias"][0]["abierta_ahora"]
+    assert r["farmacias"][0]["horario"]["inicio"] == "2026-12-16T09:30"
+    assert any("todavía no ha publicado" in a for a in r["avisos"])
+    # Sin las de hoy, un municipio sin ninguna abierta es «no lo sé», no una lista vacía.
+    r = guardias.guardia("madrid", None, "Aranjuez", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
+
+
+def test_madrid_guardia_de_dos_dias_en_un_solo_tramo(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 17, 14, 10))
+    t, _ = transporte({"cofm.es/rest/farmacias": raw("cofm_2026-12-17.json")})
+    r = guardias.guardia("madrid", None, "Getafe", transport=t)
+    assert r["total"] == 1 and r["farmacias"][0]["abierta_ahora"]
+    assert r["farmacias"][0]["horario"]["fin"] == "2026-12-18T09:30"
+
+
 def test_madrid_otro_municipio_otra_fecha_da_enlace(hoy_es_15):
     t, llamadas = transporte({})
     r = guardias.guardia("madrid", "2026-12-20", "Tres Cantos", transport=t)
@@ -181,6 +202,22 @@ def test_castellon_capital_con_el_nombre_de_la_diputacion(hoy_es_15):
     t, _ = transporte({"dipcas.opendatasoft.com": raw("castellon_guardias.csv")})
     r = guardias.guardia("castellon", None, "Castelló de la Plana", transport=t)
     assert r["total"] == 1 and r["farmacias"][0]["municipio"] == "Castellón"
+
+
+def test_castellon_fichero_de_ayer_pregunta_al_colegio(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 17, 0, 7))
+    t, llamadas = transporte({"dipcas.opendatasoft.com": raw("castellon_2026-12-16.csv"),
+                              "cofcastellon.org/Farmacias": raw("castellon_todos_2026-12-16.json")})
+    r = guardias.guardia("castellon", None, "Castelló de la Plana", transport=t)
+    assert llamadas[-1].method == "POST" and b"fecha=17%2F12%2F2026" in llamadas[-1].content
+    assert not any("LIDON" in f["direccion"] for f in r.get("farmacias") or [])
+
+
+def test_castellon_ares_del_maestrat(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 16, 14, 10))
+    t, _ = transporte({"dipcas.opendatasoft.com": raw("castellon_2026-12-16.csv")})
+    r = guardias.guardia("castellon", None, "Ares del Maestrat", transport=t)
+    assert r["total"] == 1 and r["farmacias"][0]["municipio"] == "Ares del Maestre"
 
 
 def test_castellon_otra_fecha_por_el_colegio(hoy_es_15):

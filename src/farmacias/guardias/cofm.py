@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from ..http import client, pedir_json
-from .comun import del_municipio, farmacia, no_vacia
+from .comun import SinCobertura, ahora, del_municipio, farmacia, no_vacia
 
 API = "https://www.cofm.es/rest/farmacias/es?direccion="
 FUENTE = "Colegio Oficial de Farmacéuticos de Madrid"
@@ -33,7 +33,18 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str,
               transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     with client(transport) as c:
         datos = pedir_json(c, API, fuente=FUENTE)
-    del_dia = [f for f in no_vacia(parsear(datos), FUENTE) if f["horario"]["inicio"].startswith(dia.isoformat())]
-    farmacias, avisos = del_municipio(del_dia, municipio, prov)
+    # Valen también las que empezaron ayer y siguen abiertas: dos días seguidos de guardia salen en un solo tramo, y
+    # pasada la medianoche el Colegio tarda en publicar las de hoy. Hasta entonces no se puede decir que en un
+    # municipio no haya ninguna.
+    todas = no_vacia(parsear(datos), FUENTE)
+    de_hoy = any(f["horario"]["inicio"].startswith(dia.isoformat()) for f in todas)
+    ya = ahora().isoformat(timespec="minutes")
+    validas = [f for f in todas if f["horario"]["inicio"].startswith(dia.isoformat()) or f["horario"]["fin"] > ya]
+    farmacias, avisos = del_municipio(validas, municipio, prov)
+    if not de_hoy and not farmacias:
+        raise SinCobertura("El Colegio todavía no ha publicado las guardias que empiezan hoy.")
+    if not de_hoy:
+        avisos.append("El Colegio todavía no ha publicado las guardias que empiezan hoy: solo salen las que empezaron "
+                      "ayer y siguen abiertas.")
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": avisos + ["Esta fuente no publica el nombre de la farmacia: id_fuente es su número en el colegio."]}
