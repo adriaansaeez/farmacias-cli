@@ -151,6 +151,15 @@ def test_madrid_otro_municipio_por_el_colegio(hoy_es_15):
     assert f["horario"]["inicio"] == "2026-12-15T09:30" and f["horario"]["fin"] == "2026-12-16T09:30"
 
 
+def test_madrid_otro_municipio_de_madrugada_sigue_la_de_ayer(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 16, 3, 0))
+    t, _ = transporte({"cofm.es/rest/farmacias": raw("cofm_farmacias_2026-12-15.json")})
+    r = guardias.guardia("madrid", None, "Getafe", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 1
+    f = r["farmacias"][0]
+    assert f["direccion"].startswith("CL ESTUDIANTES, 4") and f["abierta_ahora"]
+
+
 def test_madrid_otro_municipio_otra_fecha_da_enlace(hoy_es_15):
     t, llamadas = transporte({})
     r = guardias.guardia("madrid", "2026-12-20", "Tres Cantos", transport=t)
@@ -166,6 +175,12 @@ def test_castellon_hoy(hoy_es_15):
     f = r["farmacias"][0]
     assert f["nombre"] == "FARMACIA MARTI BENICASIM, C.B." and f["lat"] == pytest.approx(40.0533142)
     assert f["horario"]["inicio"] == "2026-12-15T09:00" and f["horario"]["fin"] == "2026-12-16T09:00"
+
+
+def test_castellon_capital_con_el_nombre_de_la_diputacion(hoy_es_15):
+    t, _ = transporte({"dipcas.opendatasoft.com": raw("castellon_guardias.csv")})
+    r = guardias.guardia("castellon", None, "Castelló de la Plana", transport=t)
+    assert r["total"] == 1 and r["farmacias"][0]["municipio"] == "Castellón"
 
 
 def test_castellon_otra_fecha_por_el_colegio(hoy_es_15):

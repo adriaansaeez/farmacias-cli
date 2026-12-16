@@ -15,11 +15,11 @@ API = "https://www.cofm.es/rest/farmacias/es?direccion="
 FUENTE = "Colegio Oficial de Farmacéuticos de Madrid"
 
 
-def parsear(datos: Any, dia: dt.date) -> list[dict[str, Any]]:
+def parsear(datos: Any) -> list[dict[str, Any]]:
     out = []
     for d in datos or []:
         h = re.match(r"(\S+) (\S+?)-(\d{4}-\S+) (\S+)$", d.get("horarioGuardia") or "")
-        if not d.get("guardia") or not h or h.group(1) != dia.isoformat():
+        if not d.get("guardia") or not h:
             continue
         out.append(farmacia(
             direccion=d.get("direccion"), municipio=d.get("poblacion"), codigo_postal=d.get("codigoPostal"),
@@ -33,6 +33,7 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str,
               transport: httpx.BaseTransport | None = None) -> dict[str, Any]:
     with client(transport) as c:
         datos = pedir_json(c, API, fuente=FUENTE)
-    farmacias, avisos = del_municipio(no_vacia(parsear(datos, dia), FUENTE), municipio, prov)
+    del_dia = [f for f in no_vacia(parsear(datos), FUENTE) if f["horario"]["inicio"].startswith(dia.isoformat())]
+    farmacias, avisos = del_municipio(del_dia, municipio, prov)
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
             "avisos": avisos + ["Esta fuente no publica el nombre de la farmacia: id_fuente es su número en el colegio."]}
