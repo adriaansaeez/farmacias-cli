@@ -114,6 +114,7 @@ ALIAS = {
     ("03", "alcosser"): "Alcocer de Planes", ("03", "beneixama"): "Benejama", ("03", "fageca"): "Facheca",
     ("03", "el castell de guadalest"): "Guadalest", ("03", "l atzubia"): "Adsubia",
     ("03", "la vall de gallinera"): "Vall de Gallinera", ("07", "vilafranca de bonany"): "Villafranca",
+    ("12", "castello de la plana"): "Castellón",
     ("10", "arroyomolinos"): "Arroyomolinos de Montánchez", ("10", "la aldea del obispo"): "Aldea del Obispo",
     ("10", "casares de las hurdes"): "Casares de Hurdes", ("10", "torre de don miguel"): "Torre de D. Miguel",
     ("10", "torrecillas de la tiesa"): "Torrecilla de la Tiesa", ("10", "casas del castanar"): "Casas del Casta?ar",
