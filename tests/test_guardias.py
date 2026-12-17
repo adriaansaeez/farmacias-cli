@@ -181,6 +181,13 @@ def test_madrid_guardia_de_dos_dias_en_un_solo_tramo(monkeypatch):
     assert r["farmacias"][0]["horario"]["fin"] == "2026-12-18T09:30"
 
 
+def test_madrid_no_da_como_de_hoy_una_guardia_que_empieza_manana(hoy_es_15):
+    # Sintético: la captura del 15/12 con una guardia más de Getafe que empieza el 16.
+    t, _ = transporte({"cofm.es/rest/farmacias": raw("cofm_sintetico_guardia_manana.json")})
+    r = guardias.guardia("madrid", None, "Getafe", transport=t)
+    assert r["total"] == 1 and "99999" not in {f["id_fuente"] for f in r["farmacias"]}
+
+
 def test_madrid_otro_municipio_otra_fecha_da_enlace(hoy_es_15):
     t, llamadas = transporte({})
     r = guardias.guardia("madrid", "2026-12-20", "Tres Cantos", transport=t)

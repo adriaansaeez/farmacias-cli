@@ -39,7 +39,8 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str,
     todas = no_vacia(parsear(datos), FUENTE)
     de_hoy = any(f["horario"]["inicio"].startswith(dia.isoformat()) for f in todas)
     ya = ahora().isoformat(timespec="minutes")
-    validas = [f for f in todas if f["horario"]["inicio"].startswith(dia.isoformat()) or f["horario"]["fin"] > ya]
+    validas = [f for f in todas if f["horario"]["inicio"][:10] <= dia.isoformat()
+               and (f["horario"]["inicio"].startswith(dia.isoformat()) or f["horario"]["fin"] > ya)]
     farmacias, avisos = del_municipio(validas, municipio, prov)
     if not de_hoy and not farmacias:
         raise SinCobertura("El Colegio todavía no ha publicado las guardias que empiezan hoy.")
