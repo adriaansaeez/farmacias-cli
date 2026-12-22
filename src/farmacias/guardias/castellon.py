@@ -26,10 +26,10 @@ def filas(contenido: bytes, dia: dt.date) -> list[dict[str, Any]]:
     out = []
     for r in csv.DictReader(io.StringIO(contenido.decode("utf-8-sig", errors="replace")), delimiter=";"):
         horario = (r.get("horario") or "").strip()
-        con_fecha = horario[:2].isdigit() and horario[2:3] == "/"
-        if con_fecha and horario[:10] != dia.strftime("%d/%m/%Y"):
+        # Una fila sin fecha no se sabe de qué día es: no se da como de hoy.
+        if horario[:10] != dia.strftime("%d/%m/%Y"):
             continue
-        sin_fecha = horario[10:].strip() if con_fecha else horario
+        sin_fecha = horario[10:].strip()
         horas = hhmm(sin_fecha)
         t = tramo(dia, *(horas[:2] if len(horas) >= 2 else (None, None)))
         lat, _, lon = (r.get("coordenadas") or "").partition(",")

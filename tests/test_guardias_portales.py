@@ -326,16 +326,19 @@ def test_cantabria_fuera_del_calendario():
 def test_murcia_otra_fecha_por_calendario():
     t, llamadas = transporte({"/calendar": raw("30_calendario_farmacia94.json"),
                               "api/pharmacies": raw("30_region_2026-12-15.json")})
-    r = guardias.guardia("murcia", "2026-12-16", "Fortuna", transport=t)
-    assert r["cobertura"] == "turnos" and "/calendar" in str(llamadas[-1].url)
+    # El calendario capturado (farmacia 94) llega hasta 2025.
+    r = guardias.guardia("murcia", "2025-12-16", "Fortuna", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 2 and "/calendar" in str(llamadas[-1].url)
+    r = guardias.guardia("murcia", "2031-01-01", "Fortuna", transport=t)  # fuera del calendario
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
     r = guardias.guardia("murcia", "2026-12-16", "Murcia", transport=t)  # demasiadas farmacias
     assert r["cobertura"] == "enlace_oficial" and "demasiadas" in r["aviso"]
 
 
-def test_municipio_sin_farmacia_propia_dice_donde_hay():
+def test_municipio_que_no_aparece_es_no_lo_se_y_dice_donde_hay():
     t, _ = transporte({"cofbizkaia.eus": raw("48_provincia_2026-12-15.html")})
     r = guardias.guardia("bizkaia", None, "Ubide", transport=t)
-    assert r["farmacias"] == [] and any("Las hay en" in a for a in r["avisos"])
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None and "Las hay en" in r["aviso"]
 
 
 def test_poblacion_que_no_esta_en_la_web():

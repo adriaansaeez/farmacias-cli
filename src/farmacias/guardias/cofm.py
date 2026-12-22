@@ -48,4 +48,5 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str,
         avisos.append("El Colegio todavía no ha publicado las guardias que empiezan hoy: solo salen las que empezaron "
                       "ayer y siguen abiertas.")
     return {"farmacias": farmacias, "fuente": {"nombre": FUENTE, "url": prov["guardias_url"]},
+            "incluye_noche_anterior": True,
             "avisos": avisos + ["Esta fuente no publica el nombre de la farmacia: id_fuente es su número en el colegio."]}

@@ -115,6 +115,7 @@ ALIAS = {
     ("03", "el castell de guadalest"): "Guadalest", ("03", "l atzubia"): "Adsubia",
     ("03", "la vall de gallinera"): "Vall de Gallinera", ("07", "vilafranca de bonany"): "Villafranca",
     ("12", "ares del maestrat"): "Ares del Maestre", ("12", "castello de la plana"): "Castellón",
+    ("30", "fuente alamo de murcia"): "Fuente Alamo",
     ("10", "arroyomolinos"): "Arroyomolinos de Montánchez", ("10", "la aldea del obispo"): "Aldea del Obispo",
     ("10", "casares de las hurdes"): "Casares de Hurdes", ("10", "torre de don miguel"): "Torre de D. Miguel",
     ("10", "torrecillas de la tiesa"): "Torrecilla de la Tiesa", ("10", "casas del castanar"): "Casas del Casta?ar",
@@ -171,7 +172,7 @@ def elegir(opciones: list[tuple[str, str]], municipio: str | None, prov: dict[st
 
 def del_municipio(farmacias: list[dict[str, Any]], municipio: str | None,
                   prov: dict[str, str]) -> tuple[list[dict[str, Any]], list[str]]:
-    """Filtra una lista de toda la provincia. Si el municipio no tiene ninguna, el aviso dice dónde sí las hay."""
+    """Filtra una lista de toda la provincia. Si el municipio no aparece, «no lo sé», con dónde sí las hay."""
     if not municipio:
         return farmacias, []
     vs = variantes(municipio, prov["codigo"])
@@ -184,9 +185,10 @@ def del_municipio(farmacias: list[dict[str, Any]], municipio: str | None,
                  if any(coincide(v, f["municipio"] or "") or coincide(v, f["zona"] or "") for v in vs)]
     if suyas or not farmacias:
         return suyas, []
+    # Sin coincidencias no se sabe si no tiene guardia o si la fuente escribe el nombre de otra manera.
     otros = sorted({f["municipio"] for f in farmacias if f["municipio"]})
-    return [], [f"{municipio} no tiene farmacia de guardia propia en esta fuente para esa fecha. "
-                f"Las hay en: {', '.join(otros)}."]
+    raise SinCobertura(f"No encuentro {municipio} en la fuente para esa fecha: puede que no tenga farmacia de guardia "
+                       f"propia o que la fuente lo escriba de otra manera. Las hay en: {', '.join(otros)}.")
 
 
 def campos_ocultos(soup: Any) -> dict[str, str]:
