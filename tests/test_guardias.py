@@ -136,11 +136,12 @@ def test_de_madrugada_incluye_las_de_ayer_que_siguen_abiertas(monkeypatch):
     assert not any(f["abierta_ahora"] for f in r["farmacias"] if f["horario"]["inicio"] == "2026-12-15T09:30")
 
 
-def test_con_fecha_explicita_no_mezcla_dias(monkeypatch):
+def test_con_fecha_de_hoy_de_madrugada_tambien_incluye_las_de_ayer(monkeypatch):
     fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 2, 0))
     t, _ = transporte({"datos.madrid.es": raw("madrid_guardias.csv")})
-    r = guardias.guardia("madrid", "2026-12-15", transport=t)
-    assert r["total"] == 63
+    assert guardias.guardia("madrid", "2026-12-15", transport=t)["total"] == 87
+    # Otra fecha no mezcla días.
+    assert guardias.guardia("madrid", "2026-12-16", transport=t)["total"] == 71
 
 
 def test_madrid_otro_municipio_por_el_colegio(hoy_es_15):
@@ -397,10 +398,10 @@ def test_cofcam_sin_data_da_enlace():
     assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
 
 
-def test_cofcam_data_vacia_es_turnos():
+def test_cofcam_provincia_sin_ninguna_no_es_ninguna_de_guardia():
     t, _ = transporte({"api.php": b'{"success": true, "total": 0, "data": []}'})
     r = guardias.guardia("toledo", "2026-12-15", "Toledo", transport=t)
-    assert r["cobertura"] == "turnos" and r["total"] == 0
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
 
 
 def test_de_madrugada_si_falla_ayer_lo_avisa(monkeypatch):
@@ -416,3 +417,41 @@ def test_de_madrugada_si_falla_ayer_lo_avisa(monkeypatch):
     r = guardias.guardia("malaga", None, "Marbella", transport=httpx.MockTransport(handler))
     assert r["cobertura"] == "turnos" and r["total"] == 6
     assert any("empezaron ayer" in a for a in r["avisos"])
+
+
+def test_cofcam_pide_toda_la_provincia_y_encuentra_el_acebron(hoy_es_15):
+    # Sintético: una guardia en «ACEBRON, EL», que la API no encuentra si se le pide «EL ACEBRÓN».
+    t, llamadas = transporte({"api.php": raw("cofcam_sintetico_acebron.json")})
+    r = guardias.guardia("cuenca", None, "El Acebrón", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 1 and "localidad" not in str(llamadas[0].url)
+    r = guardias.guardia("cuenca", None, "Tarancón", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and "No encuentro Tarancón" in r["aviso"]
+
+
+def test_de_madrugada_si_ayer_queda_fuera_de_la_fuente_lo_avisa(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 8, 0))
+    t, _ = transporte({"api/pharmacies": raw("30_region_2026-12-15.json")})
+    r = guardias.guardia("murcia", None, None, transport=t)
+    assert r["cobertura"] == "turnos"
+    assert any("No he podido leer las guardias que empezaron ayer" in a for a in r["avisos"])
+
+
+def test_fuente_alamo_de_murcia(hoy_es_15):
+    t, _ = transporte({"api/pharmacies": raw("30_region_2026-12-15.json")})
+    r = guardias.guardia("murcia", None, "Fuente Álamo de Murcia", transport=t)
+    assert r["cobertura"] == "turnos" and r["total"] == 1
+
+
+def test_madrid_otro_municipio_un_dia_pasado_es_no_lo_se(monkeypatch):
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 17, 14, 10))
+    t, _ = transporte({"cofm.es/rest/farmacias": raw("cofm_2026-12-17.json")})
+    r = guardias.guardia("madrid", "2026-12-16", "Getafe", transport=t)
+    assert r["cobertura"] == "enlace_oficial" and r["farmacias"] is None
+
+
+def test_canarias_usa_su_hora_para_abierta_ahora(monkeypatch):
+    # 22:30 en Madrid son las 21:30 en Canarias: la guardia sintética de 9:30 a 22:00 sigue abierta.
+    fijar_ahora(monkeypatch, dt.datetime(2026, 12, 15, 22, 30))
+    t, _ = transporte({"admin-ajax": raw("35_sintetico_telde.json"), "buscador": raw("35_form.html")})
+    r = guardias.guardia("las palmas", None, "Telde", transport=t)
+    assert r["fecha"] == "2026-12-15" and r["farmacias"][0]["abierta_ahora"] is True

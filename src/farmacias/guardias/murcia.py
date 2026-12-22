@@ -69,10 +69,15 @@ def consultar(prov: dict[str, str], dia: dt.date, municipio: str | None,
         vs = variantes(municipio or "", prov["codigo"])
         suyas = [d for d in datos or [] if any(coincide(v, (d.get("municipality") or "").partition(" - ")[2])
                                                or coincide(v, d.get("town") or "") for v in vs)]
+        # Sin farmacias que coincidan no se sabe si no tiene o si la fuente escribe el nombre de otra manera.
+        if not suyas:
+            raise SinCobertura(f"No encuentro {municipio} entre las farmacias de la Región de Murcia.")
         if len(suyas) > MAX_CALENDARIOS:
             raise SinCobertura(f"Para otra fecha hay que mirar el calendario de las {len(suyas)} farmacias de "
                                f"{municipio}, y son demasiadas peticiones.")
         farmacias = []
         for d in suyas:
             farmacias += de_calendario(d, pedir_json(c, f"{API}/{d['id']}/calendar", fuente=FUENTE), dia)
+    if not farmacias:
+        raise SinCobertura(f"Los calendarios de las farmacias de {municipio} no traen guardias para el {dia}.")
     return {"farmacias": farmacias, "fuente": fuente, "avisos": []}

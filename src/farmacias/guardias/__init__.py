@@ -21,7 +21,7 @@ from . import (
     alava, alicante, asturias, avila, balears, bizkaia, caceres, cantabria, castellon, cgcof, cofcam, cordoba,
     coruna, gipuzkoa, girona, huelva, huesca, jaen, lleida, madrid, murcia, navarra, pontevedra, segovia,
     soria, tarragona, tenerife, teruel, valencia, valladolid, vcomm, zamora)
-from .comun import HORAS_SUPUESTAS, MADRID, FormatoDesconocido, SinCobertura, hoy
+from .comun import HORAS_SUPUESTAS, MADRID, FormatoDesconocido, SinCobertura
 
 ADAPTADORES: list[ModuleType] = [
     cgcof, cofcam, vcomm, madrid, castellon, asturias, alava, alicante, avila, balears, bizkaia, caceres,
@@ -37,6 +37,8 @@ MOTIVOS = {
     "27": "El buscador de Lugo exige un captcha, y esta herramienta no los resuelve.",
     "34": "Palencia publica un PDF por zona que no se puede leer con seguridad.",
 }
+
+CANARIAS = {"35", "38"}
 
 # Antes de esta hora siguen abiertas guardias que empezaron ayer (los turnos cambian entre las 9:00 y las 10:00).
 HORA_CAMBIO_TURNO = dt.time(10, 0)
@@ -62,13 +64,14 @@ def guardia(provincia: str | None = None, fecha: str | None = None, municipio: s
         p, municipio_ine = provincia_de_municipio(municipio)
     else:
         raise UsageError("Indica el municipio (--municipio), la provincia (--provincia) o los dos.")
+    ahora = _ahora_en(p["codigo"])
     if fecha:
         try:
             dia = dt.date.fromisoformat(fecha)
         except ValueError as e:
             raise UsageError("La fecha va en formato YYYY-MM-DD.") from e
     else:
-        dia = hoy()
+        dia = ahora.date()
     base: dict[str, Any] = {
         "provincia": {"codigo": p["codigo"], "nombre": p["nombre"], "comunidad": p["comunidad"]},
         "municipio": municipio,
@@ -89,9 +92,8 @@ def guardia(provincia: str | None = None, fecha: str | None = None, municipio: s
         else:
             farmacias = r["farmacias"]
             avisos = list(r.get("avisos") or [])
-            ahora = _ahora()
-            if (fecha is None and ahora.time() < HORA_CAMBIO_TURNO
-                    and not getattr(modulo, "INCLUYE_NOCHE_ANTERIOR", False)):
+            if (dia == ahora.date() and ahora.time() < HORA_CAMBIO_TURNO
+                    and not getattr(modulo, "INCLUYE_NOCHE_ANTERIOR", False) and not r.get("incluye_noche_anterior")):
                 de_ayer, aviso_ayer = _de_ayer_aun_abiertas(modulo, p, dia, municipio, transport, ahora)
                 farmacias = de_ayer + farmacias
                 if aviso_ayer:
@@ -128,6 +130,11 @@ def _ahora() -> dt.datetime:
     return dt.datetime.now(MADRID).replace(tzinfo=None)
 
 
+def _ahora_en(provincia: str) -> dt.datetime:
+    """La hora de pared de la provincia: Canarias va una hora por detrás de la península todo el año."""
+    return _ahora() - dt.timedelta(hours=1) if provincia in CANARIAS else _ahora()
+
+
 def _abierta(f: dict[str, Any], ahora: dt.datetime) -> bool | None:
     """True/False si se sabe por el horario; None si la fuente no da horas (p. ej. guardias localizadas)."""
     h = f["horario"]
@@ -145,11 +152,10 @@ def _de_ayer_aun_abiertas(modulo: ModuleType, p: dict[str, str], dia: dt.date, m
     """
     try:
         r = modulo.consultar(p, dia - dt.timedelta(days=1), municipio, transport=transport)
-    except SinCobertura:
-        return [], None
-    except CLIError as e:
+    except (SinCobertura, CLIError) as e:
+        motivo = e.motivo if isinstance(e, SinCobertura) else e.message
         return [], ("No he podido leer las guardias que empezaron ayer y pueden seguir abiertas ahora "
-                    f"({e.message}). Puede faltar la de esta noche: consulta guardias_url o llama antes.")
+                    f"({motivo}). Puede faltar la de esta noche: consulta guardias_url o llama antes.")
     out = []
     for f in r["farmacias"]:
         h = f["horario"]
